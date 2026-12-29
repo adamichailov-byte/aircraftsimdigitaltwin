@@ -140,7 +140,10 @@ for(const m of items.filter(m=>m.kind==='Seats')){
 finish(context)
 const structural=m=>m.source==='fuselageStructure.xml'
 const center=m=>new T.Vector3(m.pos[0],m.pos[2]+m.size[2]/2,m.pos[1])
-let current='mainDeck_row7L',mode='orbit',links=false,solo=false,dirty=true,heading=0,pitch=0
+const modes={engineering:['orbit','plan','walk','structure'],systems:['systems','electrical'],manufacturing:['manufacturing','progress']}
+const workspaceFor=view=>view==='systems'||view==='electrical'?'systems':view==='manufacturing'||view==='progress'?'manufacturing':'engineering'
+const lastView={engineering:'orbit',systems:'systems',manufacturing:'manufacturing'}
+let current='mainDeck_row7L',baseSelection='mainDeck_row7L',mode='orbit',links=false,solo=false,dirty=true,heading=0,pitch=0
 const neighbors=id=>model.edges.filter(e=>e.a===id||e.b===id).map(e=>({id:e.a===id?e.b:e.a,rel:e.a===id?e.kind:e.reverse,evidence:e.evidence}))
 const normal=new T.Vector3(-.68,1,1).normalize()
 function look(p,dir,r){
@@ -175,36 +178,61 @@ function walkLook(){
  dirty=true
 }
 function setMode(next){
- $('header small').textContent=next==='systems'?'CPACS 3.5 · Passenger systems':'CPACS 3.5 · Engineering'
+ const space=workspaceFor(next)
+ if(!modes[space].includes(next))return
  const previous=mode
  mode=next
+ lastView[space]=next
  cam.fov=next==='walk'?66:38;cam.updateProjectionMatrix()
  document.querySelector('main').classList.toggle('systems',mode==='systems')
- const workspace=mode==='systems'?'systems':['manufacturing','progress'].includes(mode)?'work':'engineering'
- for(const b of $('#workspace').children)b.classList.toggle('active',b.id===workspace)
+ $('section').classList.toggle('assembly',mode==='manufacturing'||mode==='progress')
+ $('section').classList.toggle('progressMode',mode==='progress')
+ $('section').classList.toggle('power',isSystem(mode))
+ for(const b of $('#workspace').children){
+   const on=b.dataset.workspace===space
+   b.classList.toggle('active',on)
+   if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ }
+ for(const group of document.querySelectorAll('#subnav .tabgroup'))group.classList.toggle('active',group.dataset.space===space)
+ for(const b of document.querySelectorAll('#subnav [data-mode]')){
+   const on=b.dataset.mode===mode
+   b.classList.toggle('active',on)
+   b.setAttribute('aria-selected',String(on))
+ }
+ $('#passengerTools').hidden=mode!=='systems'
+ $('#cameraTools').hidden=mode==='systems'
  $('#tag').style.display='none'
  if(previous==='systems'){
    $('#search').value='';$('#search').oninput=tree
    $('#tree').replaceChildren()
  }
- $('section').classList.toggle('assembly',mode==='manufacturing'||mode==='progress')
- $('section').classList.toggle('progressMode',mode==='progress')
  $('#info').scrollTop=0
- $('section').classList.toggle('power',isSystem(mode))
  $('#related').hidden=isSystem(mode)
  controls.enabled=mode!=='walk';controls.enableRotate=mode!=='plan'
  solo=false;links=false
  if(mode==='systems'){
    fixtures.show(null,update)
-   $('section').append($('#detailbar'))
+   $('#viewport').append($('#detailbar'))
+   $('#treeContext').textContent='Passenger systems'
    explorer.enter()
    return
  }
- if((mode==='structure')!==structural(model.nodes[current]))current=mode==='structure'?'Fuselage_paxPanelL21':'mainDeck_row7L'
- if(isSystem(mode)){
-   if(!model.nodes[current].system)current=neighbors(current).find(e=>e.rel==='Overhead light')?.id||'LT-07L'
- }else if(isSystem(previous))current=mode==='structure'?'Fuselage_paxPanelL21':'mainDeck_row7L'
+ if(space==='engineering'){
+   if(mode==='structure'){
+     if(!structural(model.nodes[current]))current='Fuselage_paxPanelL21'
+   }else if(!model.nodes[current]||structural(model.nodes[current])||previous==='systems'||isSystem(previous)){
+     current=baseSelection&&model.nodes[baseSelection]&&!structural(model.nodes[baseSelection])?baseSelection:'mainDeck_row7L'
+   }
+   if(!structural(model.nodes[current]))baseSelection=current
+ }else if(!model.nodes[current]?.system){
+   const fallback=model.nodes[current]?neighbors(current).find(e=>e.rel==='Overhead light')?.id:null
+   current=fallback||'LT-07L'
+ }
  fit();update()
+}
+function openWorkspace(space){
+ if(workspaceFor(mode)===space)return
+ setMode(lastView[space])
 }
 function select(id,zoom=false){
  if(mode==='systems')return explorer.select(id,zoom)
@@ -223,7 +251,9 @@ function select(id,zoom=false){
  if(!next)return
  if(!!next.system!==(isSystem(mode)))setMode(next.system?'electrical':'orbit')
  if(structural(next)!==structural(model.nodes[current]))setMode(structural(next)?'structure':'orbit')
- current=id;update()
+ current=id
+ if(['orbit','plan','walk','structure'].includes(mode)&&!structural(next))baseSelection=id
+ update()
  $('#info').scrollTop=0
  if(zoom)focus()
 }
@@ -251,6 +281,7 @@ function tree(){
 }
 function update(){
  tree()
+ $('#treeContext').textContent={electrical:'Lighting distribution',manufacturing:'Cabin components',progress:'Cabin components',structure:'Partial structure'}[mode]||'CPACS cabin model'
  const m=model.nodes[current],near=neighbors(current)
  const power=isSystem(mode)
  const manufacturingMode=mode==='manufacturing'
@@ -297,14 +328,13 @@ function update(){
    if(power)o.material.color.lerp(new T.Color(0xc5d3da),.7)
  })
  context.visible=mode!=='walk'&&mode!=='structure'&&!solo&&!detail
- $('#views').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id===mode))
  $('#related').setAttribute('aria-pressed',links)
  $('#hint').textContent=mode==='walk'?'Drag to look · W / S or scroll to move · Esc to exit':mode==='plan'?'Right drag to pan · Scroll to zoom':'Drag to orbit · Right drag to pan · Scroll to zoom'
  $('#status').innerHTML=items.length+' components &nbsp; / &nbsp; '+model.edges.length+' relationships <span>Metres &nbsp; · &nbsp; '+(mode==='structure'?'Partial structural example':'52 seats · 13 rows')+'</span>'
  const rows={'Centre X':m.pos[0].toFixed(3)+' m','Deck Y':m.pos[1].toFixed(3)+' m','Deck Z':m.pos[2].toFixed(3)+' m',...m.props}
  if(m.placementOrigin)rows['Origin X']=m.placementOrigin[0].toFixed(3)+' m'
  if(['Seats','Galleys','Lavatories','Passages'].includes(m.kind))rows['L × W × H']=m.size.join(' × ')+' m'
- $('section').append($('#detailbar'))
+ $('#viewport').append($('#detailbar'))
  $('#info').innerHTML='<h3>'+m.kind+'</h3><h2>'+m.title+'</h2><code>'+m.id+'</code><div class="row"><button id="focus">Focus</button><button id="solo">'+(solo?'Show all':'Isolate')+'</button></div><hr><h3>Properties</h3><dl>'+Object.entries(rows).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><hr><h3>Relationships · '+near.length+'</h3><div id="links"></div><hr><h3>Source</h3><code>'+m.source+'<br>'+m.tag+'</code><p>Spatial matches describe proximity only. Geometry is illustrative.</p>'
  if(mode==='progress'){
    drawProgress(model,cabin,current,select,launch,update)
@@ -329,7 +359,7 @@ function update(){
    for(const id of assembly.taskFor(current).hardware){
      const b=document.createElement('button')
      const f=model.manufacturing.hardware[id]
-     b.textContent=f.kind+' | '+id
+     b.textContent=f.kind+' · '+id
      b.onclick=()=>{
        if(f.owner!==fixtures.owner())select(f.owner)
        if(!fixtures.active())$('#hardware').click()
@@ -391,14 +421,12 @@ function zoom(k){
 $('#plus').onclick=()=>zoom(.8);$('#minus').onclick=()=>zoom(1.25)
 $('#fit').onclick=()=>{if(fixtures.active())return $('#hardware').click();solo=false;update();fit()}
 $('#related').onclick=()=>{links=!links;update()}
-$('#reset').onclick=()=>{current='mainDeck_row7L';$('#tree').replaceChildren();$('#search').value='';setMode('orbit');$('#info').scrollTop=0}
+$('#reset').onclick=()=>{current=baseSelection='mainDeck_row7L';$('#tree').replaceChildren();$('#search').value='';setMode('orbit');$('#info').scrollTop=0}
 $('#search').oninput=tree
-$('#systems').onclick=()=>setMode('systems')
-$('#engineering').onclick=()=>setMode('orbit')
-$('#work').onclick=()=>setMode('manufacturing')
-$('#about').onclick=()=>$('dialog').showModal()
+for(const b of $('#workspace').children)b.onclick=()=>openWorkspace(b.dataset.workspace)
+for(const b of document.querySelectorAll('#subnav [data-mode]'))b.onclick=()=>setMode(b.dataset.mode)
+$('#about').onclick=()=>$('#notes').showModal()
 $('#export').href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}))
-for(const b of $('#views').children)b.onclick=()=>setMode(b.id)
 const ray=new T.Raycaster(),tag=$('#tag')
 function hit(e){
  const r=canvas.getBoundingClientRect()
@@ -446,7 +474,7 @@ canvas.addEventListener('pointerup',e=>{
 canvas.ondblclick=e=>select(hit(e),true)
 canvas.addEventListener('wheel',e=>{if(mode==='walk'){e.preventDefault();zoom(e.deltaY<0?.8:1.2)}},{passive:false})
 window.onkeydown=e=>{
- if(e.target.tagName==='INPUT'||$('dialog[open]'))return
+ if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||$('dialog[open]'))return
  if(e.key==='Escape')setMode('orbit')
  if(mode==='walk'){
    if(['w','ArrowUp'].includes(e.key))zoom(.8)

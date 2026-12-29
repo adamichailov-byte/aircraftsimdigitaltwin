@@ -184,7 +184,11 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
    }
    if(!el.childElementCount)el.textContent='No matching air components'
    const active=el.querySelector('.active')
-   if(active&&!filter)el.parentElement.scrollTop=Math.max(0,active.offsetTop-el.parentElement.clientHeight/2)
+   if(active&&!filter){
+     const pane=el.parentElement,top=pane.querySelector('.paneTop').getBoundingClientRect().height
+     const p=pane.getBoundingClientRect(),r=active.getBoundingClientRect()
+     pane.scrollTop+=r.top-p.top-(top+Math.max(0,(pane.clientHeight-top-r.height)/2))
+   }
  }
  function draw(key,filter,value){
    const changed=key!==id

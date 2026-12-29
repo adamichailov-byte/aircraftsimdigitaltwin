@@ -189,7 +189,11 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
    }
    if(!el.childElementCount)el.textContent='No matching passenger units'
    const d=el.querySelector('details[open]')
-   if(d&&!filter)el.parentElement.scrollTop=Math.max(0,d.offsetTop-100)
+   if(d&&!filter){
+     const pane=el.parentElement,top=pane.querySelector('.paneTop').getBoundingClientRect().height
+     const p=pane.getBoundingClientRect(),r=d.querySelector('summary').getBoundingClientRect()
+     pane.scrollTop+=r.top-p.top-top
+   }
  }
  function path(key,type){
    const edges=type==='air'?model.air.ducts.filter(e=>e.circuit==='supply'):
