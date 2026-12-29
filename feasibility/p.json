@@ -1,0 +1,2617 @@
+{
+  "sha": "38b5ac6632f8751a3f30fa0eff6ab7c5c106a4a1",
+  "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/38b5ac6632f8751a3f30fa0eff6ab7c5c106a4a1",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bde8d28cde162dcd58a7c9ab8bb0bf132d305b68",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/bde8d28cde162dcd58a7c9ab8bb0bf132d305b68"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8d5d87cdd34d3040aacf6d1c73a46006000d279",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/a8d5d87cdd34d3040aacf6d1c73a46006000d279"
+    },
+    {
+      "path": ".github/workflows/build_docs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc68e6a10839af53c1d3d8c38eec398b20a6a34d",
+      "size": 3045,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cc68e6a10839af53c1d3d8c38eec398b20a6a34d"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60b3c93f6faa37a91aab87e93ec9df50478a6c34",
+      "size": 765,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/60b3c93f6faa37a91aab87e93ec9df50478a6c34"
+    },
+    {
+      "path": ".github/workflows/generate_libs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9c4f86861bba6ad7d348a38acbb9c6c237708cf",
+      "size": 2912,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f9c4f86861bba6ad7d348a38acbb9c6c237708cf"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c47714284f1f9bdfac3cf624722259e3c831e87",
+      "size": 3967,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2c47714284f1f9bdfac3cf624722259e3c831e87"
+    },
+    {
+      "path": "clean.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5b7cbc22b955f1c2c7dd92073719e05c338227e",
+      "size": 33,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f5b7cbc22b955f1c2c7dd92073719e05c338227e"
+    },
+    {
+      "path": "development",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ccd3cc5abd8b49c20366cb26d0273be0fd93e5a6",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/ccd3cc5abd8b49c20366cb26d0273be0fd93e5a6"
+    },
+    {
+      "path": "development/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f52e45a8b20fc33de260ba483245eb548293d01c",
+      "size": 1167,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f52e45a8b20fc33de260ba483245eb548293d01c"
+    },
+    {
+      "path": "development/buildDocumentation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f1137e6cb133b8a7c1a4403297abfc32cd1268e",
+      "size": 5048,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/5f1137e6cb133b8a7c1a4403297abfc32cd1268e"
+    },
+    {
+      "path": "development/developmentGuidelines.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0fc15d2ae094df1e07e2da70d988aa1f8f37286",
+      "size": 54719,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c0fc15d2ae094df1e07e2da70d988aa1f8f37286"
+    },
+    {
+      "path": "development/developmentProcess.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fef8e138c0140659e678aef90642653e36f5829b",
+      "size": 3229,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fef8e138c0140659e678aef90642653e36f5829b"
+    },
+    {
+      "path": "development/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0bb2e3711d245f8d6e9636b5205dfb7d4eb768b7",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/0bb2e3711d245f8d6e9636b5205dfb7d4eb768b7"
+    },
+    {
+      "path": "development/images/analysisTemplate.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27f86728acf9909503604eb03c7938ac79f9e493",
+      "size": 26280,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/27f86728acf9909503604eb03c7938ac79f9e493"
+    },
+    {
+      "path": "development/images/centralized.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "243b66f9c4349bfac4c16b53843a99c16ab00c53",
+      "size": 43787,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/243b66f9c4349bfac4c16b53843a99c16ab00c53"
+    },
+    {
+      "path": "development/images/dataHierarchy.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "263a08436f25b427e1afea8e90d6d384fe7fea6c",
+      "size": 274314,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/263a08436f25b427e1afea8e90d6d384fe7fea6c"
+    },
+    {
+      "path": "development/images/dataHierarchy.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b88032975264191af938e1c63dab3d859be375d2",
+      "size": 1163054,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b88032975264191af938e1c63dab3d859be375d2"
+    },
+    {
+      "path": "development/images/develop_guide_name_description_usage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f76b7b8b82e5fbbf47cef2a66e12475eca0f451",
+      "size": 50318,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8f76b7b8b82e5fbbf47cef2a66e12475eca0f451"
+    },
+    {
+      "path": "development/images/develop_guide_name_description_usage.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6565fc8b8de79e2bda690184dd33bfaefc5c4f88",
+      "size": 51002,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6565fc8b8de79e2bda690184dd33bfaefc5c4f88"
+    },
+    {
+      "path": "development/images/develop_guide_name_description_usage2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe34e865aed7d3d450c711c6691ab67b8d8abfc",
+      "size": 5624,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1fe34e865aed7d3d450c711c6691ab67b8d8abfc"
+    },
+    {
+      "path": "development/images/parentUID.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f0145342c7022173b83e69d49b7375c287fc69b",
+      "size": 36192,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2f0145342c7022173b83e69d49b7375c287fc69b"
+    },
+    {
+      "path": "development/images/parentUID1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86545b76f2716a34738c94b43ebd458d1a03db61",
+      "size": 12757,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/86545b76f2716a34738c94b43ebd458d1a03db61"
+    },
+    {
+      "path": "development/images/parentUID2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec45f1e52d14cc9a60a98d23f5fa774cab40bd5",
+      "size": 5942,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2ec45f1e52d14cc9a60a98d23f5fa774cab40bd5"
+    },
+    {
+      "path": "development/images/releaseProcess.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4ad0889912af7ceca44709174dadb2eaa49d05f",
+      "size": 123331,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c4ad0889912af7ceca44709174dadb2eaa49d05f"
+    },
+    {
+      "path": "development/known_issues.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6497e7ce3475a0bf9900bc031adf8a36609f957f",
+      "size": 147,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6497e7ce3475a0bf9900bc031adf8a36609f957f"
+    },
+    {
+      "path": "development/project_developments.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bca48a0ad434d9f0f6bef522fec6dedc55f79c2",
+      "size": 3413,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3bca48a0ad434d9f0f6bef522fec6dedc55f79c2"
+    },
+    {
+      "path": "development/release.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e43c3378e2bf214bac379786dc50e331d36df98",
+      "size": 3553,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2e43c3378e2bf214bac379786dc50e331d36df98"
+    },
+    {
+      "path": "development/repository.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1f2ae29b42ebda0bdc542d8cc34ff38abb4c814",
+      "size": 907,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a1f2ae29b42ebda0bdc542d8cc34ff38abb4c814"
+    },
+    {
+      "path": "development/tools.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bcbb974e0261c6c02cb0318725dd012275f9096",
+      "size": 2144,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6bcbb974e0261c6c02cb0318725dd012275f9096"
+    },
+    {
+      "path": "documentation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f07df9bc07a460446a771785b9f94ecdfa120c5d",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/f07df9bc07a460446a771785b9f94ecdfa120c5d"
+    },
+    {
+      "path": "documentation/equations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66728df955ea290c6d99b18465d9cfe65cc9b14e",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/66728df955ea290c6d99b18465d9cfe65cc9b14e"
+    },
+    {
+      "path": "documentation/equations/G_E_nu_relation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "690804a4cf30a338be42ce3d59d5956a4ca40722",
+      "size": 645,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/690804a4cf30a338be42ce3d59d5956a4ca40722"
+    },
+    {
+      "path": "documentation/equations/Q_EngineeringConstants_orthotropicShell.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56502b36a9c3a152a1362c6b571e363199c74c58",
+      "size": 2041,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/56502b36a9c3a152a1362c6b571e363199c74c58"
+    },
+    {
+      "path": "documentation/equations/Q_EngineeringConstants_orthotropicShell.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c9f5aa2e1584a5f769aa53394a86cdd264d67c",
+      "size": 220,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/00c9f5aa2e1584a5f769aa53394a86cdd264d67c"
+    },
+    {
+      "path": "documentation/equations/aeroAxes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74525770cefea3071a61ed23f43f983b3030d29b",
+      "size": 8746,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/74525770cefea3071a61ed23f43f983b3030d29b"
+    },
+    {
+      "path": "documentation/equations/aeroAxes.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45ab11b072f950548f309a288ca64462abb495e5",
+      "size": 256,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/45ab11b072f950548f309a288ca64462abb495e5"
+    },
+    {
+      "path": "documentation/equations/aeroCoefficients.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a51d096eb4df01f04d0deeb61f073895635de4",
+      "size": 9121,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c8a51d096eb4df01f04d0deeb61f073895635de4"
+    },
+    {
+      "path": "documentation/equations/aeroCoefficients.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bce631e99a2bd5e710cef454ef6806b68018bd1",
+      "size": 428,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0bce631e99a2bd5e710cef454ef6806b68018bd1"
+    },
+    {
+      "path": "documentation/equations/componentSegmentEta.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f06c8cb5622e10c25c30b20ec9ef693eb71a2e7d",
+      "size": 5047,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f06c8cb5622e10c25c30b20ec9ef693eb71a2e7d"
+    },
+    {
+      "path": "documentation/equations/componentSegmentEta.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0d70906c6ff1f9c086102e4fc66e62cee467369",
+      "size": 167,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d0d70906c6ff1f9c086102e4fc66e62cee467369"
+    },
+    {
+      "path": "documentation/equations/componentSegmentToSegment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a9134bc380c0686a877bcf99f5debad4385f8e9",
+      "size": 2982,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3a9134bc380c0686a877bcf99f5debad4385f8e9"
+    },
+    {
+      "path": "documentation/equations/componentSegmentToSegment.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b50c02ab871f02ac8c53f1b3974f22436578c718",
+      "size": 104,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b50c02ab871f02ac8c53f1b3974f22436578c718"
+    },
+    {
+      "path": "documentation/equations/controlSurfaceDeflection.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e60b137c018d884c27fa441591f57b46b790d17",
+      "size": 4370,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6e60b137c018d884c27fa441591f57b46b790d17"
+    },
+    {
+      "path": "documentation/equations/controlSurfaceDeflection.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8048af7376708adbd99b446f99ab89b7a1f8188",
+      "size": 101,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b8048af7376708adbd99b446f99ab89b7a1f8188"
+    },
+    {
+      "path": "documentation/equations/controlSurfaceHingePoint.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2abb3e1cbcbbef3055cf79ed1a2a90c6c349d94f",
+      "size": 3059,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2abb3e1cbcbbef3055cf79ed1a2a90c6c349d94f"
+    },
+    {
+      "path": "documentation/equations/controlSurfaceHingePoint.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "356bee0762fe2cf333d30f5520b4f4f06b295005",
+      "size": 94,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/356bee0762fe2cf333d30f5520b4f4f06b295005"
+    },
+    {
+      "path": "documentation/equations/cst2D_classFunction.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ca60d999d634714a06a0f05a1ad1cee160b6a9e",
+      "size": 2403,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4ca60d999d634714a06a0f05a1ad1cee160b6a9e"
+    },
+    {
+      "path": "documentation/equations/cst2D_classFunction.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0c968e18ba3b642be1d15fdb69203f908cc3e98",
+      "size": 48,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a0c968e18ba3b642be1d15fdb69203f908cc3e98"
+    },
+    {
+      "path": "documentation/equations/cst2D_shapeFunction.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3190ab0ea7b21fbcd156fcd91b52a71ee280efbe",
+      "size": 5415,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3190ab0ea7b21fbcd156fcd91b52a71ee280efbe"
+    },
+    {
+      "path": "documentation/equations/cst2D_shapeFunction.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cffe707044ae984dbc848336c35a6cc1e0fae93c",
+      "size": 90,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cffe707044ae984dbc848336c35a6cc1e0fae93c"
+    },
+    {
+      "path": "documentation/equations/cst2D_surfaces.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dcdc4ad5822732c70d40e51e41ae0109df0cbe2",
+      "size": 8319,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0dcdc4ad5822732c70d40e51e41ae0109df0cbe2"
+    },
+    {
+      "path": "documentation/equations/cst2D_surfaces.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb05d54676b5bb07130656d7be06f5d7a1b47fe6",
+      "size": 245,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cb05d54676b5bb07130656d7be06f5d7a1b47fe6"
+    },
+    {
+      "path": "documentation/equations/ductPoint.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5e9006ce1bee3992c444551fea30262105d1ec4",
+      "size": 3298,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b5e9006ce1bee3992c444551fea30262105d1ec4"
+    },
+    {
+      "path": "documentation/equations/ductPoint.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ec2c995b89e5e899fa87b5aca2ba33d71430a0f",
+      "size": 73,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8ec2c995b89e5e899fa87b5aca2ba33d71430a0f"
+    },
+    {
+      "path": "documentation/equations/guideCurvePoint.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db28a1e72b7fd172e9de3ab3caf1272ed72ddc27",
+      "size": 8812,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/db28a1e72b7fd172e9de3ab3caf1272ed72ddc27"
+    },
+    {
+      "path": "documentation/equations/guideCurvePoint.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df5c53a863a59ca947deebfc9d283b8d0e6a52ee",
+      "size": 180,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/df5c53a863a59ca947deebfc9d283b8d0e6a52ee"
+    },
+    {
+      "path": "documentation/equations/momentTransfer.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ac011efb09e9e8a2ef36610c44d8b5ef3dc189a",
+      "size": 2377,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8ac011efb09e9e8a2ef36610c44d8b5ef3dc189a"
+    },
+    {
+      "path": "documentation/equations/momentTransfer.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05956b5a292279f322e3cd09c575aa75fc02f7a9",
+      "size": 60,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/05956b5a292279f322e3cd09c575aa75fc02f7a9"
+    },
+    {
+      "path": "documentation/equations/nacaProfile4Digit.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60a8ac5c186e375095fb1cc1c154a96649619260",
+      "size": 24755,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/60a8ac5c186e375095fb1cc1c154a96649619260"
+    },
+    {
+      "path": "documentation/equations/nacaProfile4Digit.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b298af0c0ff4d7bf117304313151c032fdad59c",
+      "size": 525,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2b298af0c0ff4d7bf117304313151c032fdad59c"
+    },
+    {
+      "path": "documentation/equations/nu_E_othotropicMaterial.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53d9554bb8e4413d88ed37ffbceb7d240addfd0f",
+      "size": 599,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/53d9554bb8e4413d88ed37ffbceb7d240addfd0f"
+    },
+    {
+      "path": "documentation/equations/nu_E_othotropicMaterial.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9a93d2423d3803b305f154f7785cc25cb149a6f",
+      "size": 41,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c9a93d2423d3803b305f154f7785cc25cb149a6f"
+    },
+    {
+      "path": "documentation/equations/positioningVector.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a69fb6c005759b01fb01368ad6994d182dd25782",
+      "size": 2807,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a69fb6c005759b01fb01368ad6994d182dd25782"
+    },
+    {
+      "path": "documentation/equations/positioningVector.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ad73d46916f85d91299d82d9246467aad073e4",
+      "size": 78,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b1ad73d46916f85d91299d82d9246467aad073e4"
+    },
+    {
+      "path": "documentation/equations/profilePoint.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4a9092d3f643f3f7c8e3726830ae49f07fe7ece",
+      "size": 2900,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c4a9092d3f643f3f7c8e3726830ae49f07fe7ece"
+    },
+    {
+      "path": "documentation/equations/profilePoint.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25f28b7db7d564934a028794a522f3e99c8213ef",
+      "size": 71,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/25f28b7db7d564934a028794a522f3e99c8213ef"
+    },
+    {
+      "path": "documentation/equations/rectangleProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acac4ecb536b62adec7b3924d9ea67a27ccc5af5",
+      "size": 4639,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/acac4ecb536b62adec7b3924d9ea67a27ccc5af5"
+    },
+    {
+      "path": "documentation/equations/rectangleProfile.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b00cb7b944e4918e775970451f5ea431904f1ee",
+      "size": 100,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/5b00cb7b944e4918e775970451f5ea431904f1ee"
+    },
+    {
+      "path": "documentation/equations/segmentEtaXsi.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a61a78846fefa438a3066f1c1704fc2112ce17e4",
+      "size": 4160,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a61a78846fefa438a3066f1c1704fc2112ce17e4"
+    },
+    {
+      "path": "documentation/equations/segmentEtaXsi.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "024d4bf07faa4ea422887254faa6e95e3017be14",
+      "size": 162,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/024d4bf07faa4ea422887254faa6e95e3017be14"
+    },
+    {
+      "path": "documentation/equations/strain_stress_orthotropicShell.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2720c0b1423315450b2e84ac60f41899fdb34c93",
+      "size": 2621,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2720c0b1423315450b2e84ac60f41899fdb34c93"
+    },
+    {
+      "path": "documentation/equations/strain_stress_orthotropicShell.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c855c7d2b5d1edfda61fb16cf7e8d1a33bf078c4",
+      "size": 304,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c855c7d2b5d1edfda61fb16cf7e8d1a33bf078c4"
+    },
+    {
+      "path": "documentation/equations/strain_stress_orthotropicSolid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d9c5e00c8b0a65c6dc556ab827284547128e226",
+      "size": 5237,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1d9c5e00c8b0a65c6dc556ab827284547128e226"
+    },
+    {
+      "path": "documentation/equations/strain_stress_orthotropicSolid.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31ea1c97bec229a0eb8719855882bb34a5695c48",
+      "size": 680,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/31ea1c97bec229a0eb8719855882bb34a5695c48"
+    },
+    {
+      "path": "documentation/equations/stress_strain_anisotropicShell.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf021c17b79947bde3349fe55de04ebe8627cc1a",
+      "size": 5012,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cf021c17b79947bde3349fe55de04ebe8627cc1a"
+    },
+    {
+      "path": "documentation/equations/stress_strain_anisotropicShell.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31939196e01c9779934336736f83b34693c4bd9",
+      "size": 463,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e31939196e01c9779934336736f83b34693c4bd9"
+    },
+    {
+      "path": "documentation/equations/stress_strain_anisotropicSolid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa30e9b23610227ab94f6790a9e22c47bdaaf84f",
+      "size": 9080,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/aa30e9b23610227ab94f6790a9e22c47bdaaf84f"
+    },
+    {
+      "path": "documentation/equations/stress_strain_anisotropicSolid.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fae824d885dae925a862d0078e1aa13279b25d0",
+      "size": 910,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7fae824d885dae925a862d0078e1aa13279b25d0"
+    },
+    {
+      "path": "documentation/equations/stress_strain_orthotropicShell.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b4be5e209bd197422d06ac3d66ceb2ab4d6fa9",
+      "size": 4935,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d4b4be5e209bd197422d06ac3d66ceb2ab4d6fa9"
+    },
+    {
+      "path": "documentation/equations/stress_strain_orthotropicShell.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "041e42cf7a75e0443b43dd130f0b77156c77a20d",
+      "size": 414,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/041e42cf7a75e0443b43dd130f0b77156c77a20d"
+    },
+    {
+      "path": "documentation/equations/stripLoads.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9c006a9ec518d71f857975c7f77cd30d03d4e01",
+      "size": 6778,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e9c006a9ec518d71f857975c7f77cd30d03d4e01"
+    },
+    {
+      "path": "documentation/equations/stripLoads.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faf2d6021fae12df1b22871b688dba9b4f111337",
+      "size": 216,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/faf2d6021fae12df1b22871b688dba9b4f111337"
+    },
+    {
+      "path": "documentation/equations/superEllipseProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b216360e5fa84924984a41ac455fc5f02925b97d",
+      "size": 12027,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b216360e5fa84924984a41ac455fc5f02925b97d"
+    },
+    {
+      "path": "documentation/equations/superEllipseProfile.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca8cb817504a25dd9e9dfc3c44ea7abab398c004",
+      "size": 284,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ca8cb817504a25dd9e9dfc3c44ea7abab398c004"
+    },
+    {
+      "path": "documentation/equations/transformationParent.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7e1f3c334228c72e1837ec406ce3d49e280d17b",
+      "size": 4200,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b7e1f3c334228c72e1837ec406ce3d49e280d17b"
+    },
+    {
+      "path": "documentation/equations/transformationParent.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5d98bc236ef20325809fc6cc88da1db00e85df8",
+      "size": 81,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d5d98bc236ef20325809fc6cc88da1db00e85df8"
+    },
+    {
+      "path": "documentation/equations/transformationPoint.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b547d0d25c986de3d5c7ef0e839f33bed0b559",
+      "size": 3328,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b9b547d0d25c986de3d5c7ef0e839f33bed0b559"
+    },
+    {
+      "path": "documentation/equations/transformationPoint.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab122e2aef587ae8071b05d31048bb11bf1f5321",
+      "size": 61,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ab122e2aef587ae8071b05d31048bb11bf1f5321"
+    },
+    {
+      "path": "documentation/equations/vesselIsotensoidDome.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8c104e5d08f05ff11feb2e4a9177d0112715889",
+      "size": 4155,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e8c104e5d08f05ff11feb2e4a9177d0112715889"
+    },
+    {
+      "path": "documentation/equations/vesselIsotensoidDome.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce7708b0202e7950231db7117abf2462422e4780",
+      "size": 121,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ce7708b0202e7950231db7117abf2462422e4780"
+    },
+    {
+      "path": "documentation/equations/vesselTorisphericalDome.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea2a02f01f4ffb2706c109d2a54e211ccaea6ec6",
+      "size": 4469,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ea2a02f01f4ffb2706c109d2a54e211ccaea6ec6"
+    },
+    {
+      "path": "documentation/equations/vesselTorisphericalDome.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a28f3fa2d73c15508ac06c1c19f1e48aae334b79",
+      "size": 98,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a28f3fa2d73c15508ac06c1c19f1e48aae334b79"
+    },
+    {
+      "path": "documentation/figures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4aafedc298bd2d3eb29bd6a3e9f2c4d059db8c74",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/4aafedc298bd2d3eb29bd6a3e9f2c4d059db8c74"
+    },
+    {
+      "path": "documentation/figures/DOE OPT Hierarchy.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bd4f802b9ddbfe3cc6062768f3d166144edbfa9",
+      "size": 40980,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4bd4f802b9ddbfe3cc6062768f3d166144edbfa9"
+    },
+    {
+      "path": "documentation/figures/DOE OPT Hierarchy.xmind",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12f7a2d5986febbd047184314be06054468bc034",
+      "size": 161328,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/12f7a2d5986febbd047184314be06054468bc034"
+    },
+    {
+      "path": "documentation/figures/GuideCurveDocumentation.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c25bbd1567714b34bb40e7dcdd098326478b24a",
+      "size": 50043,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6c25bbd1567714b34bb40e7dcdd098326478b24a"
+    },
+    {
+      "path": "documentation/figures/aeroAxesSide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67abd160b2cd01931351077d457afb3fa9db1f29",
+      "size": 29729,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/67abd160b2cd01931351077d457afb3fa9db1f29"
+    },
+    {
+      "path": "documentation/figures/aeroAxesTop.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f91c5ad47d26f5d6d4b0be1d06bb94ffdbea387",
+      "size": 50223,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2f91c5ad47d26f5d6d4b0be1d06bb94ffdbea387"
+    },
+    {
+      "path": "documentation/figures/aeroCaseBreakdown.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19865c32ed8685f45f6990f760e30d65726d282c",
+      "size": 86007,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/19865c32ed8685f45f6990f760e30d65726d282c"
+    },
+    {
+      "path": "documentation/figures/aeroCaseStripLoads.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ada4d942849e935ab5aa31a051384871db826c2",
+      "size": 33779,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8ada4d942849e935ab5aa31a051384871db826c2"
+    },
+    {
+      "path": "documentation/figures/basicPrinciple.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbafffbe6b95fcfbb149d68e27402df73fa1f588",
+      "size": 81502,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cbafffbe6b95fcfbb149d68e27402df73fa1f588"
+    },
+    {
+      "path": "documentation/figures/basicPrinciple.vsd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52de2b3be850de3f6632ec979437aad575690024",
+      "size": 1048576,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/52de2b3be850de3f6632ec979437aad575690024"
+    },
+    {
+      "path": "documentation/figures/bodyFixCoordSys.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c9b45f54cb005360ef4f9d2113936a7698dc5fc",
+      "size": 66537,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1c9b45f54cb005360ef4f9d2113936a7698dc5fc"
+    },
+    {
+      "path": "documentation/figures/bodyFixCoordSys2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "733e5629019b70d01cab1590291deb3ee55a6d8d",
+      "size": 73023,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/733e5629019b70d01cab1590291deb3ee55a6d8d"
+    },
+    {
+      "path": "documentation/figures/cargoContainer.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4869cd4318bd8932b50354402eecbf909f6cdfa7",
+      "size": 10524,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4869cd4318bd8932b50354402eecbf909f6cdfa7"
+    },
+    {
+      "path": "documentation/figures/cargoContainer.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07069a2ff61957ef02eeb4d33e332810b55c1eaa",
+      "size": 34959,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/07069a2ff61957ef02eeb4d33e332810b55c1eaa"
+    },
+    {
+      "path": "documentation/figures/centerFuselageArea.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9ae0016f20747f0e1f08794f586621c9a92626d",
+      "size": 85710,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b9ae0016f20747f0e1f08794f586621c9a92626d"
+    },
+    {
+      "path": "documentation/figures/componentHierarchy.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb7cb6777f91b823b175275a2cc76dd18373169b",
+      "size": 104504,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bb7cb6777f91b823b175275a2cc76dd18373169b"
+    },
+    {
+      "path": "documentation/figures/componentSegmentEta.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19e981ce0f6e302bde5599d1a71ea21997728999",
+      "size": 79293,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/19e981ce0f6e302bde5599d1a71ea21997728999"
+    },
+    {
+      "path": "documentation/figures/componentSegmentEtaXsi.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4e2b790c8b6ccc4c0764b6f9ae4d5416670da6",
+      "size": 118108,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fc4e2b790c8b6ccc4c0764b6f9ae4d5416670da6"
+    },
+    {
+      "path": "documentation/figures/componentSegments.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3567ebe36be802409d07d29840302135576161b",
+      "size": 61975,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f3567ebe36be802409d07d29840302135576161b"
+    },
+    {
+      "path": "documentation/figures/controlSurfaceActuator.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9b4fe6e9be3fdfec47bfcab2430f5fe8c1ac05a",
+      "size": 56207,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d9b4fe6e9be3fdfec47bfcab2430f5fe8c1ac05a"
+    },
+    {
+      "path": "documentation/figures/controlSurfaceCutOutPlanform.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14ee7884d04d5d37832bb3f3b97d723442787521",
+      "size": 85185,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/14ee7884d04d5d37832bb3f3b97d723442787521"
+    },
+    {
+      "path": "documentation/figures/controlSurfaceCutOutSections.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8941fbb3c2007f114c0011c832dc6ba99b4cea4d",
+      "size": 95608,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8941fbb3c2007f114c0011c832dc6ba99b4cea4d"
+    },
+    {
+      "path": "documentation/figures/controlSurfacePath.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fef62cd08e3628803c1e935cd0d9f9c490a32be",
+      "size": 97616,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4fef62cd08e3628803c1e935cd0d9f9c490a32be"
+    },
+    {
+      "path": "documentation/figures/controlSurfacePlanform.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e09f9903fa42344d61bc55c2ed8e1700df8d43d",
+      "size": 74138,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4e09f9903fa42344d61bc55c2ed8e1700df8d43d"
+    },
+    {
+      "path": "documentation/figures/controlSurfaceSections.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e86865525d0b404670501d8410263cc2cc368e38",
+      "size": 125204,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e86865525d0b404670501d8410263cc2cc368e38"
+    },
+    {
+      "path": "documentation/figures/controlSurfaceTrackTypes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91e6c4a7c1ffa7e4e1b93adfc087be6b1c4c618d",
+      "size": 205911,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/91e6c4a7c1ffa7e4e1b93adfc087be6b1c4c618d"
+    },
+    {
+      "path": "documentation/figures/controls.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e797ac1ba5dabfe3b8d815815a36165812ea8015",
+      "size": 25676,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e797ac1ba5dabfe3b8d815815a36165812ea8015"
+    },
+    {
+      "path": "documentation/figures/controls.vsd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45241f25fb5bbc93ab9297e301e9dda359fe9677",
+      "size": 84480,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/45241f25fb5bbc93ab9297e301e9dda359fe9677"
+    },
+    {
+      "path": "documentation/figures/cst2D_airfoil.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b21bb05bf8e1ba18a9cdc828c178145da931853c",
+      "size": 72842,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b21bb05bf8e1ba18a9cdc828c178145da931853c"
+    },
+    {
+      "path": "documentation/figures/cst2D_construction.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1392ec6caf2894f1ae2ed3e66d04bcc6d12436b9",
+      "size": 80864,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1392ec6caf2894f1ae2ed3e66d04bcc6d12436b9"
+    },
+    {
+      "path": "documentation/figures/curvePointListXYZ.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1080a9c2b8cbce54fbcbd80fb9fcccb650d24e92",
+      "size": 88144,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1080a9c2b8cbce54fbcbd80fb9fcccb650d24e92"
+    },
+    {
+      "path": "documentation/figures/dataHierarchy.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb6ce58dfde97f308730f260e9c5622d01c4e4c6",
+      "size": 145784,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fb6ce58dfde97f308730f260e9c5622d01c4e4c6"
+    },
+    {
+      "path": "documentation/figures/datasetAccess.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d90b62a5ed8f81533d1f736bc1d67e01b611c11f",
+      "size": 226282,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d90b62a5ed8f81533d1f736bc1d67e01b611c11f"
+    },
+    {
+      "path": "documentation/figures/deckCabinGeometry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fab7ecddd9e2bdd6a707fd4731ec3516f445191b",
+      "size": 71635,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fab7ecddd9e2bdd6a707fd4731ec3516f445191b"
+    },
+    {
+      "path": "documentation/figures/deckLayout.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe7618239ef102af2a6259f38888e03dc294b23b",
+      "size": 57668,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fe7618239ef102af2a6259f38888e03dc294b23b"
+    },
+    {
+      "path": "documentation/figures/ductIntake.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cf4aa03c5ca94914549025eb567474504c2dfad",
+      "size": 94992,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7cf4aa03c5ca94914549025eb567474504c2dfad"
+    },
+    {
+      "path": "documentation/figures/earthFixCoordSys.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7345cbbb85b11260557d8f7b7e566ba9c764f68",
+      "size": 61184,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e7345cbbb85b11260557d8f7b7e566ba9c764f68"
+    },
+    {
+      "path": "documentation/figures/eulerAnglesInCoordSys.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4e4aece406bdc08f17cc482a0bbea5f0d50a5d0",
+      "size": 60851,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c4e4aece406bdc08f17cc482a0bbea5f0d50a5d0"
+    },
+    {
+      "path": "documentation/figures/flightEnvelope.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db8dbd2aacfc72603e33059a97dc318b8925a532",
+      "size": 70565,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/db8dbd2aacfc72603e33059a97dc318b8925a532"
+    },
+    {
+      "path": "documentation/figures/floorBeamProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68673cf9ec12763e9c7cadf0b6c43ffc51bf6485",
+      "size": 37641,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/68673cf9ec12763e9c7cadf0b6c43ffc51bf6485"
+    },
+    {
+      "path": "documentation/figures/floorPanel.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1b24f8f074aa7d016e41f8d4fe1787e493a66a6",
+      "size": 29613,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e1b24f8f074aa7d016e41f8d4fe1787e493a66a6"
+    },
+    {
+      "path": "documentation/figures/fuelTankVessels.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9abcddf9326aed0e244c7bc1e43a6c27aa2d4639",
+      "size": 68452,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9abcddf9326aed0e244c7bc1e43a6c27aa2d4639"
+    },
+    {
+      "path": "documentation/figures/fuselageCutOut.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c02b4a1ba600e50ced1d40393d69663c10623a0",
+      "size": 77421,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4c02b4a1ba600e50ced1d40393d69663c10623a0"
+    },
+    {
+      "path": "documentation/figures/fuselageFloor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b0e5e8e91584d76e0b6821ad4bd0facc3a203eb",
+      "size": 74808,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9b0e5e8e91584d76e0b6821ad4bd0facc3a203eb"
+    },
+    {
+      "path": "documentation/figures/fuselageGeometry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "624d1338fee75688e54e9a51bb132e0f293cd929",
+      "size": 67466,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/624d1338fee75688e54e9a51bb132e0f293cd929"
+    },
+    {
+      "path": "documentation/figures/fuselageLoftPitch.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8470b74ce7d1bda5825a3f5152f4a13bca3d41d",
+      "size": 49613,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a8470b74ce7d1bda5825a3f5152f4a13bca3d41d"
+    },
+    {
+      "path": "documentation/figures/fuselageParts.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b40c71b68fd0f4243edc833468290feed065f901",
+      "size": 74927,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b40c71b68fd0f4243edc833468290feed065f901"
+    },
+    {
+      "path": "documentation/figures/fuselageProfileTransformation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f895f5d2448bb56dc781c372d6180e2eb98ed306",
+      "size": 57924,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f895f5d2448bb56dc781c372d6180e2eb98ed306"
+    },
+    {
+      "path": "documentation/figures/fuselageStructure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3833d44ce8b6ded4753a6f01e25417bec1d48c7f",
+      "size": 35558,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3833d44ce8b6ded4753a6f01e25417bec1d48c7f"
+    },
+    {
+      "path": "documentation/figures/fuselageWall.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffc46561d95b5a725c9fc9b37ab79faf5cf0fdc6",
+      "size": 46028,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ffc46561d95b5a725c9fc9b37ab79faf5cf0fdc6"
+    },
+    {
+      "path": "documentation/figures/geomBlock.VSD",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23e0c05d8c97ad5abd8a16c5caf8981ea80c177b",
+      "size": 64512,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/23e0c05d8c97ad5abd8a16c5caf8981ea80c177b"
+    },
+    {
+      "path": "documentation/figures/geometryBaseTypes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "650876498c860a744b509406e44af92f4be0eef7",
+      "size": 265095,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/650876498c860a744b509406e44af92f4be0eef7"
+    },
+    {
+      "path": "documentation/figures/geometryBaseTypes.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb63534a28fe1095e7bd86f5346eeab0f2640617",
+      "size": 59618,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bb63534a28fe1095e7bd86f5346eeab0f2640617"
+    },
+    {
+      "path": "documentation/figures/guideCurveCircumference.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6105d34348b17f8c3ca6c29f040e9e705d2a6487",
+      "size": 39205,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6105d34348b17f8c3ca6c29f040e9e705d2a6487"
+    },
+    {
+      "path": "documentation/figures/guideCurveCoordinates.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b4f2b0893cff253b470b95c5819d21ce12f5ec1",
+      "size": 84221,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6b4f2b0893cff253b470b95c5819d21ce12f5ec1"
+    },
+    {
+      "path": "documentation/figures/guideCurveProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "490b9a99876e81404d0f5ec0b1c1c56896080b8c",
+      "size": 75066,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/490b9a99876e81404d0f5ec0b1c1c56896080b8c"
+    },
+    {
+      "path": "documentation/figures/guideCurveSegments.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63895334353ccee64d26fed8b7a78b0d75824b2d",
+      "size": 54817,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/63895334353ccee64d26fed8b7a78b0d75824b2d"
+    },
+    {
+      "path": "documentation/figures/landingGearPiston.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f525aa2aa8e37d45aeff1def09d768250ea73e6",
+      "size": 51075,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7f525aa2aa8e37d45aeff1def09d768250ea73e6"
+    },
+    {
+      "path": "documentation/figures/landingGears.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2f77d9fa32fa38b16d4277927ecf7027e0d03a6",
+      "size": 89118,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b2f77d9fa32fa38b16d4277927ecf7027e0d03a6"
+    },
+    {
+      "path": "documentation/figures/landingGearsComponents.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b30517ca1b404f25729f0f7a416b9d1601850d5",
+      "size": 82633,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0b30517ca1b404f25729f0f7a416b9d1601850d5"
+    },
+    {
+      "path": "documentation/figures/loadApplicationPoints.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8377f938b150d2b70662e3a5b41a7dcefe93512b",
+      "size": 113586,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8377f938b150d2b70662e3a5b41a7dcefe93512b"
+    },
+    {
+      "path": "documentation/figures/loadProcess.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed58686cdbf6c7db5aa0f3d1da3de80c11303975",
+      "size": 94412,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ed58686cdbf6c7db5aa0f3d1da3de80c11303975"
+    },
+    {
+      "path": "documentation/figures/loadSets.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cae073216c584aead2f6aac7d13b90c7d52c7c22",
+      "size": 99339,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cae073216c584aead2f6aac7d13b90c7d52c7c22"
+    },
+    {
+      "path": "documentation/figures/material_coordinates.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51b800e6ac703489edf54f91c5eacb3f589bd7b7",
+      "size": 13496,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/51b800e6ac703489edf54f91c5eacb3f589bd7b7"
+    },
+    {
+      "path": "documentation/figures/material_postFailureOption1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38c79ba7a457aa2b53849efb80cb63e0fc2e4ab5",
+      "size": 115397,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/38c79ba7a457aa2b53849efb80cb63e0fc2e4ab5"
+    },
+    {
+      "path": "documentation/figures/material_postFailureOption2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff4722b3f826a1d6564e34b64ad90b848e2294db",
+      "size": 103834,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ff4722b3f826a1d6564e34b64ad90b848e2294db"
+    },
+    {
+      "path": "documentation/figures/missionDefinition.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b00725cac2c18bb26886036ee9143cf286bfcea",
+      "size": 99872,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3b00725cac2c18bb26886036ee9143cf286bfcea"
+    },
+    {
+      "path": "documentation/figures/missionProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec815c4389909c596fa7fc0d5518e3ea12c4a627",
+      "size": 125873,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ec815c4389909c596fa7fc0d5518e3ea12c4a627"
+    },
+    {
+      "path": "documentation/figures/nacaProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d08e5b1694f5599983a86c2d60939c0b926e270",
+      "size": 89835,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9d08e5b1694f5599983a86c2d60939c0b926e270"
+    },
+    {
+      "path": "documentation/figures/nacelle.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efe465c1ac45147fbb26d5220606b728c72a193d",
+      "size": 602005,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/efe465c1ac45147fbb26d5220606b728c72a193d"
+    },
+    {
+      "path": "documentation/figures/nacelle.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c1785f33f5fe141c77a4eff3241554d565e8b03",
+      "size": 1843381,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7c1785f33f5fe141c77a4eff3241554d565e8b03"
+    },
+    {
+      "path": "documentation/figures/nacelle_centerCowl.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c9ba081a9edb0c10c8b8f79e6f86b24f39c8fc2",
+      "size": 709582,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7c9ba081a9edb0c10c8b8f79e6f86b24f39c8fc2"
+    },
+    {
+      "path": "documentation/figures/nacelle_guideCurve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce5432f77fa6e62a96b893d3da4db5313fbced1c",
+      "size": 15013,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ce5432f77fa6e62a96b893d3da4db5313fbced1c"
+    },
+    {
+      "path": "documentation/figures/nacelle_guideCurves.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c140458c239c672d4584ff2b6cc695509def8ce1",
+      "size": 840550,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c140458c239c672d4584ff2b6cc695509def8ce1"
+    },
+    {
+      "path": "documentation/figures/nacelle_rotationCurve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44f4bdb2702c90cdd451beaeb93347fe107cc272",
+      "size": 278523,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/44f4bdb2702c90cdd451beaeb93347fe107cc272"
+    },
+    {
+      "path": "documentation/figures/nacelle_sections.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f1b81bca981579e161bb06f33a3616943a5c036",
+      "size": 1008175,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1f1b81bca981579e161bb06f33a3616943a5c036"
+    },
+    {
+      "path": "documentation/figures/paramamSbot_GeneralDataflow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5303bcd2f74a5f15113bc25f5695176fa15f2447",
+      "size": 121906,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/5303bcd2f74a5f15113bc25f5695176fa15f2447"
+    },
+    {
+      "path": "documentation/figures/paramamSbot_GeneralWorkflow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6748b6e44a32c6c4ef5f5da89d6ba8e49ac34593",
+      "size": 70497,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6748b6e44a32c6c4ef5f5da89d6ba8e49ac34593"
+    },
+    {
+      "path": "documentation/figures/paramamSbot_Thick1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b09a3294868e97996f54215f1d4af574511f4db",
+      "size": 74173,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9b09a3294868e97996f54215f1d4af574511f4db"
+    },
+    {
+      "path": "documentation/figures/paramamSbot_wingAnsysLc.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e58504dbd029b5392f4681e8f9bd47dd38652fba",
+      "size": 177286,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e58504dbd029b5392f4681e8f9bd47dd38652fba"
+    },
+    {
+      "path": "documentation/figures/positioningVector.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86d384d80fb5ffecf85c730f359b9ec85b56c53f",
+      "size": 74854,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/86d384d80fb5ffecf85c730f359b9ec85b56c53f"
+    },
+    {
+      "path": "documentation/figures/powerBreakdownSankey.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbf5087afaa16d3225cf25ddca988f66e4eaefdb",
+      "size": 74014,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fbf5087afaa16d3225cf25ddca988f66e4eaefdb"
+    },
+    {
+      "path": "documentation/figures/pressureBulkhead.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5438eb5e0caaa22522142bd9694bba20d9160fa",
+      "size": 72636,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e5438eb5e0caaa22522142bd9694bba20d9160fa"
+    },
+    {
+      "path": "documentation/figures/profileGeometry2D.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd2f0c649ce3a36825ab007a008e8280e64ff1c9",
+      "size": 74519,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fd2f0c649ce3a36825ab007a008e8280e64ff1c9"
+    },
+    {
+      "path": "documentation/figures/profileGeometry2DNacelle.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16ff5b5d5c304ad8e6bf8f16c567944481d9e83c",
+      "size": 36177,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/16ff5b5d5c304ad8e6bf8f16c567944481d9e83c"
+    },
+    {
+      "path": "documentation/figures/profilePointOrder.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6c3cdcbcbfc9847b9aed96807d5d49dec5951bc",
+      "size": 73048,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c6c3cdcbcbfc9847b9aed96807d5d49dec5951bc"
+    },
+    {
+      "path": "documentation/figures/rectangleProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "654535ae6d51fbfcad07fb21df485cdac1385fee",
+      "size": 30396,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/654535ae6d51fbfcad07fb21df485cdac1385fee"
+    },
+    {
+      "path": "documentation/figures/ribRotation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5e7d69b8b8e2d6a18f6e27e02de0a3f817e4147",
+      "size": 55270,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e5e7d69b8b8e2d6a18f6e27e02de0a3f817e4147"
+    },
+    {
+      "path": "documentation/figures/rotorBlade_cs01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e20be34e65ee404f486f2760d391872428597e3",
+      "size": 87076,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3e20be34e65ee404f486f2760d391872428597e3"
+    },
+    {
+      "path": "documentation/figures/rotor_cs01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9a9a4917ac601fb842e10bcfffb9df9b534bb1d",
+      "size": 194213,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f9a9a4917ac601fb842e10bcfffb9df9b534bb1d"
+    },
+    {
+      "path": "documentation/figures/rotor_transformations01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5f35f08d51bcc2a89f6af577b1df2ff0527825a",
+      "size": 51374,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f5f35f08d51bcc2a89f6af577b1df2ff0527825a"
+    },
+    {
+      "path": "documentation/figures/segmentEtaXsi.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "603801fa6c5cc6304cc46aad9587fb1c0b0bc56e",
+      "size": 127422,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/603801fa6c5cc6304cc46aad9587fb1c0b0bc56e"
+    },
+    {
+      "path": "documentation/figures/sparCrossSection.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ff11307d0ede04a349c3b4d9b34e751e387c8f2",
+      "size": 98313,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7ff11307d0ede04a349c3b4d9b34e751e387c8f2"
+    },
+    {
+      "path": "documentation/figures/standardProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e371ea36a7d1c2f3f68e8083abf315806f1515c6",
+      "size": 43222,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e371ea36a7d1c2f3f68e8083abf315806f1515c6"
+    },
+    {
+      "path": "documentation/figures/standard_profiles.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac1b95fad052f900cf2229ed843ec2d69b85c30b",
+      "size": 87956,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ac1b95fad052f900cf2229ed843ec2d69b85c30b"
+    },
+    {
+      "path": "documentation/figures/stringerFramePosition.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76b8e163815653964a97b5a5326d1ef701ab7063",
+      "size": 65313,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/76b8e163815653964a97b5a5326d1ef701ab7063"
+    },
+    {
+      "path": "documentation/figures/stringerFrameProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "894be91cd414cdc336044411928c56f582a575aa",
+      "size": 33346,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/894be91cd414cdc336044411928c56f582a575aa"
+    },
+    {
+      "path": "documentation/figures/structuralAttachments.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91441e28440235f0817640ab8495a183e09e1bcd",
+      "size": 135268,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/91441e28440235f0817640ab8495a183e09e1bcd"
+    },
+    {
+      "path": "documentation/figures/structuralProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68f2f911d2075386493dee53d89701b170e3e97c",
+      "size": 51480,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/68f2f911d2075386493dee53d89701b170e3e97c"
+    },
+    {
+      "path": "documentation/figures/structuralProfileSheet.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85193f304cc3a67b96c969311deaf18092c09e17",
+      "size": 38541,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/85193f304cc3a67b96c969311deaf18092c09e17"
+    },
+    {
+      "path": "documentation/figures/superEllipseProfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92dd9362f588b1f4722cf4bc08c2daf53fa8b7d1",
+      "size": 48783,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/92dd9362f588b1f4722cf4bc08c2daf53fa8b7d1"
+    },
+    {
+      "path": "documentation/figures/symmetry1.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4ea69531a976c7cebf625d94cb1a83c6fba3e81",
+      "size": 163033,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c4ea69531a976c7cebf625d94cb1a83c6fba3e81"
+    },
+    {
+      "path": "documentation/figures/symmetry2.pptx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e019437c62bfe998865674293315813a25a8e66f",
+      "size": 514745,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e019437c62bfe998865674293315813a25a8e66f"
+    },
+    {
+      "path": "documentation/figures/symmetryInheritance.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5a8ff49518b554993a5e457698a8750523bcaeb",
+      "size": 44048,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c5a8ff49518b554993a5e457698a8750523bcaeb"
+    },
+    {
+      "path": "documentation/figures/systemArchitectureGraph.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08df55361dcf2fa6844cadb5beabd97dd81020b8",
+      "size": 57245,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/08df55361dcf2fa6844cadb5beabd97dd81020b8"
+    },
+    {
+      "path": "documentation/figures/systemElementCuboid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09b0fe8b00d1459b0f0ea133a5122874022d9826",
+      "size": 66918,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/09b0fe8b00d1459b0f0ea133a5122874022d9826"
+    },
+    {
+      "path": "documentation/figures/systemElementCylinderCone.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e21f13512da04ec3b1b9626a4a84f7045bd95ec8",
+      "size": 62663,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e21f13512da04ec3b1b9626a4a84f7045bd95ec8"
+    },
+    {
+      "path": "documentation/figures/systemElementEllipsoid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97fc3b5ce530156c07d421021a8753020be5d9bb",
+      "size": 92690,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/97fc3b5ce530156c07d421021a8753020be5d9bb"
+    },
+    {
+      "path": "documentation/figures/systemElementTorus.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "464bd3d0633fdd012e226e17df0fef99de541476",
+      "size": 184642,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/464bd3d0633fdd012e226e17df0fef99de541476"
+    },
+    {
+      "path": "documentation/figures/systemsLevels.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9755dbf405c32afc9669a8086b54e9ea1b260df5",
+      "size": 60090,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9755dbf405c32afc9669a8086b54e9ea1b260df5"
+    },
+    {
+      "path": "documentation/figures/toolInterfaces.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc3b899db1762c210c5db8f62f9d30dbed61afdb",
+      "size": 86322,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bc3b899db1762c210c5db8f62f9d30dbed61afdb"
+    },
+    {
+      "path": "documentation/figures/transformationOrder.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee6e15056906f6c89506cf642dabfb6ce1b30a72",
+      "size": 28093,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ee6e15056906f6c89506cf642dabfb6ce1b30a72"
+    },
+    {
+      "path": "documentation/figures/transformationRotation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e741a577cfc8e12c860fb1bcf7619870ad98d249",
+      "size": 45700,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e741a577cfc8e12c860fb1bcf7619870ad98d249"
+    },
+    {
+      "path": "documentation/figures/uidReferenceSymmetry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ffc218cb8a62307ce022df769e64d0da776e2a3",
+      "size": 46062,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3ffc218cb8a62307ce022df769e64d0da776e2a3"
+    },
+    {
+      "path": "documentation/figures/vesselDomeTypes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd1a99071d2a7d673c8d3b793029cb05e2e335e0",
+      "size": 39879,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/dd1a99071d2a7d673c8d3b793029cb05e2e335e0"
+    },
+    {
+      "path": "documentation/figures/vesselParameters.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65db1f54d5fd086cf024a2783871c71553c0c59a",
+      "size": 45171,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/65db1f54d5fd086cf024a2783871c71553c0c59a"
+    },
+    {
+      "path": "documentation/figures/wingCells.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "becd525f1f5e72e32199f6180f99ee43f5823712",
+      "size": 126237,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/becd525f1f5e72e32199f6180f99ee43f5823712"
+    },
+    {
+      "path": "documentation/figures/wingElementCoordinates.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c468eddff8e71e78a4888f4470a3408b4bfc3906",
+      "size": 57346,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c468eddff8e71e78a4888f4470a3408b4bfc3906"
+    },
+    {
+      "path": "documentation/figures/wingGeometry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ab392a53b6a895347958a5c055ddcf6bd837d69",
+      "size": 91759,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6ab392a53b6a895347958a5c055ddcf6bd837d69"
+    },
+    {
+      "path": "documentation/figures/wingParts.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0794519ad99b6fb8dfd6fa630fecf3d44dd17806",
+      "size": 91184,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0794519ad99b6fb8dfd6fa630fecf3d44dd17806"
+    },
+    {
+      "path": "documentation/figures/wingProfileTransformation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c8a86e2c1e80855a7bb7cbd0b4a8935c685bfe7",
+      "size": 26782,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0c8a86e2c1e80855a7bb7cbd0b4a8935c685bfe7"
+    },
+    {
+      "path": "documentation/figures/wingRibs.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "552046db03b44e49c04a59e2946deb9e78afa219",
+      "size": 132725,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/552046db03b44e49c04a59e2946deb9e78afa219"
+    },
+    {
+      "path": "documentation/figures/wingSpars.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8dda88e05214495e0da7dfd91751a62f79b0ffd",
+      "size": 119627,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d8dda88e05214495e0da7dfd91751a62f79b0ffd"
+    },
+    {
+      "path": "documentation/figures/wingSplitWingtip.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd0a6914f9518a4c0a51063752116c552c935564",
+      "size": 72375,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cd0a6914f9518a4c0a51063752116c552c935564"
+    },
+    {
+      "path": "documentation/figures/wingStringers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af5c039d0d3fe061223b5eafd53476b073a84154",
+      "size": 183913,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/af5c039d0d3fe061223b5eafd53476b073a84154"
+    },
+    {
+      "path": "documentation/figures/wingStructureSection.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46e9c21367f0cfdeb5570cd265d014fa23bd34d7",
+      "size": 35428,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/46e9c21367f0cfdeb5570cd265d014fa23bd34d7"
+    },
+    {
+      "path": "documentation/media.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76a66a1a66f8ee15d63325e1cf52fb042654cfa5",
+      "size": 45863,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/76a66a1a66f8ee15d63325e1cf52fb042654cfa5"
+    },
+    {
+      "path": "documentation/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fcb1c9959832758aa99f7149914a347f111dd662",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/fcb1c9959832758aa99f7149914a347f111dd662"
+    },
+    {
+      "path": "documentation/scripts/aeroPerformance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66d2931b58160750ecd86e011b910a4b9d8a8f38",
+      "size": 24024,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/66d2931b58160750ecd86e011b910a4b9d8a8f38"
+    },
+    {
+      "path": "documentation/scripts/componentHierarchy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c441a1e181d4cb3273b10930f02dd1d28be731db",
+      "size": 6636,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c441a1e181d4cb3273b10930f02dd1d28be731db"
+    },
+    {
+      "path": "documentation/scripts/componentSegment.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f3f2aae98fabdecbbb762ae08b33fb3357b7081",
+      "size": 17987,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3f3f2aae98fabdecbbb762ae08b33fb3357b7081"
+    },
+    {
+      "path": "documentation/scripts/controlSurface.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20639daaf3649112659cfad47ddf2109b2ec60a7",
+      "size": 54743,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/20639daaf3649112659cfad47ddf2109b2ec60a7"
+    },
+    {
+      "path": "documentation/scripts/controlSurfaceTrack.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "194e2a2091de14154dd0e5f2383e0d139bca8e1f",
+      "size": 31470,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/194e2a2091de14154dd0e5f2383e0d139bca8e1f"
+    },
+    {
+      "path": "documentation/scripts/cpacsStructure.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b93bb60671d1d4566dbbaded80b0f2da8a016d5f",
+      "size": 36268,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b93bb60671d1d4566dbbaded80b0f2da8a016d5f"
+    },
+    {
+      "path": "documentation/scripts/cst2D.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84de8defaaec904eca6ef74be8fc2d538f2c8550",
+      "size": 18884,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/84de8defaaec904eca6ef74be8fc2d538f2c8550"
+    },
+    {
+      "path": "documentation/scripts/curvePointListXYZ.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78f2dbcaa6a89f2c4c43c4472523a5a4492eea45",
+      "size": 14741,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/78f2dbcaa6a89f2c4c43c4472523a5a4492eea45"
+    },
+    {
+      "path": "documentation/scripts/deck.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9663e6d7192e06317c5dc02c7d9c01f9c82a686a",
+      "size": 31019,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9663e6d7192e06317c5dc02c7d9c01f9c82a686a"
+    },
+    {
+      "path": "documentation/scripts/duct.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "157c8930177c4729cb108be1406cd66ce7e683b8",
+      "size": 18718,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/157c8930177c4729cb108be1406cd66ce7e683b8"
+    },
+    {
+      "path": "documentation/scripts/example_xml.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ff5d839f92b88481704f719d037845060c7c5dc",
+      "size": 4356,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8ff5d839f92b88481704f719d037845060c7c5dc"
+    },
+    {
+      "path": "documentation/scripts/figure_style.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad593c6fa36c1b6ac305c7b0fa9caa6660526a47",
+      "size": 6890,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ad593c6fa36c1b6ac305c7b0fa9caa6660526a47"
+    },
+    {
+      "path": "documentation/scripts/flightEnvelope.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dda4128a29d4eef4a69ea023b59ad766c1b354be",
+      "size": 10125,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/dda4128a29d4eef4a69ea023b59ad766c1b354be"
+    },
+    {
+      "path": "documentation/scripts/fuelTank.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f70aea9f173c24a831b51a5633fd3d78410045c",
+      "size": 42773,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6f70aea9f173c24a831b51a5633fd3d78410045c"
+    },
+    {
+      "path": "documentation/scripts/fuselage.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c11082db912f881d22feb1d4cae0ccc351e0c13",
+      "size": 28205,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6c11082db912f881d22feb1d4cae0ccc351e0c13"
+    },
+    {
+      "path": "documentation/scripts/fuselageBulkheadWall.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bab747806123eebb45a1f4d617b03958844595d6",
+      "size": 29503,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bab747806123eebb45a1f4d617b03958844595d6"
+    },
+    {
+      "path": "documentation/scripts/fuselageCenterArea.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21ea5fa943239d1011812f25979f6b28f9d04fba",
+      "size": 10785,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/21ea5fa943239d1011812f25979f6b28f9d04fba"
+    },
+    {
+      "path": "documentation/scripts/fuselageCutOut.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6be46c1a3de42d2dd9f4e75bd14ae4e06a174d7",
+      "size": 17208,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/d6be46c1a3de42d2dd9f4e75bd14ae4e06a174d7"
+    },
+    {
+      "path": "documentation/scripts/fuselageFloor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94af9dc6cf92592a5a4be2fa31760966151edc96",
+      "size": 31975,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/94af9dc6cf92592a5a4be2fa31760966151edc96"
+    },
+    {
+      "path": "documentation/scripts/fuselageStructure.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58f8086b42eedf8ea07073105b5b354288f97426",
+      "size": 33475,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/58f8086b42eedf8ea07073105b5b354288f97426"
+    },
+    {
+      "path": "documentation/scripts/guideCurves.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60a718177b232454324704dcf4d01bd998afbd77",
+      "size": 28417,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/60a718177b232454324704dcf4d01bd998afbd77"
+    },
+    {
+      "path": "documentation/scripts/loadAnalysis.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "526417ca13e36a1bedbf8e20494815c126f72563",
+      "size": 62797,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/526417ca13e36a1bedbf8e20494815c126f72563"
+    },
+    {
+      "path": "documentation/scripts/nacaProfile.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f019a28847b0acc31a88aa60187332ed072a350",
+      "size": 10365,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1f019a28847b0acc31a88aa60187332ed072a350"
+    },
+    {
+      "path": "documentation/scripts/profileGeometry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deb799f0d0fa1b3dd801c9264794541a05f1d342",
+      "size": 17126,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/deb799f0d0fa1b3dd801c9264794541a05f1d342"
+    },
+    {
+      "path": "documentation/scripts/profileGeometry2D.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4cda400d07bb07a2c585b6735793620108d8591",
+      "size": 14196,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a4cda400d07bb07a2c585b6735793620108d8591"
+    },
+    {
+      "path": "documentation/scripts/standardProfile.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ce50dbb5660bc10f197e2cfe0620926957975aa",
+      "size": 16793,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6ce50dbb5660bc10f197e2cfe0620926957975aa"
+    },
+    {
+      "path": "documentation/scripts/structuralProfile.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1233d3714cef38969afda98b7755add18edfcfcf",
+      "size": 14804,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1233d3714cef38969afda98b7755add18edfcfcf"
+    },
+    {
+      "path": "documentation/scripts/symmetry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "857c8d05056a5c82137649b5dc803f1523052d54",
+      "size": 13538,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/857c8d05056a5c82137649b5dc803f1523052d54"
+    },
+    {
+      "path": "documentation/scripts/systemElements.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c13784ff41765b1da9adc50e2532a781100d8d1",
+      "size": 36490,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4c13784ff41765b1da9adc50e2532a781100d8d1"
+    },
+    {
+      "path": "documentation/scripts/systems.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebe1ea43ca28bc63c49be3e140a157e0b67e30c0",
+      "size": 35602,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ebe1ea43ca28bc63c49be3e140a157e0b67e30c0"
+    },
+    {
+      "path": "documentation/scripts/transformation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "559f67293b0aac80fae6255f4ca3dde2b488bf55",
+      "size": 16883,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/559f67293b0aac80fae6255f4ca3dde2b488bf55"
+    },
+    {
+      "path": "documentation/scripts/wing.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "243efb944d6ab75d8e7f1082a86df24c6e0e4a5b",
+      "size": 37695,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/243efb944d6ab75d8e7f1082a86df24c6e0e4a5b"
+    },
+    {
+      "path": "documentation/scripts/wingStructure.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af80031b12a552d0c6755602dd0235aac9d687ff",
+      "size": 63752,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/af80031b12a552d0c6755602dd0235aac9d687ff"
+    },
+    {
+      "path": "documentation/svgs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "706967a73f7a629b45522bf3cd857e96f645f761",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/706967a73f7a629b45522bf3cd857e96f645f761"
+    },
+    {
+      "path": "documentation/svgs/TrackType1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfda288ef327ad6b346313cee5fc04748a57e2ec",
+      "size": 12452,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cfda288ef327ad6b346313cee5fc04748a57e2ec"
+    },
+    {
+      "path": "documentation/svgs/TrackType2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3911ac56c3e5dab685c6322d118d58869b637494",
+      "size": 21414,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3911ac56c3e5dab685c6322d118d58869b637494"
+    },
+    {
+      "path": "documentation/svgs/TrackType2_SubType2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bed3b35fbcc5d811d4a4dbefb4128a5f14bf5fc",
+      "size": 18371,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7bed3b35fbcc5d811d4a4dbefb4128a5f14bf5fc"
+    },
+    {
+      "path": "documentation/svgs/TrackType3.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb044b59e0b7e5ce685bd5c0c65bb834567e40be",
+      "size": 26985,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bb044b59e0b7e5ce685bd5c0c65bb834567e40be"
+    },
+    {
+      "path": "documentation/svgs/TrackType4.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea8eb2850c60b71561691b7f6b3624fd9f7f3dc0",
+      "size": 32801,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ea8eb2850c60b71561691b7f6b3624fd9f7f3dc0"
+    },
+    {
+      "path": "documentation/svgs/TrackType4_SubType2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a4fb36e531cbfbc3d6ede621388b4b48cf80d99",
+      "size": 24855,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3a4fb36e531cbfbc3d6ede621388b4b48cf80d99"
+    },
+    {
+      "path": "documentation/svgs/cosys01.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d5175fedf3ad1c620d51c6df131a9e3f5ed6d9b",
+      "size": 278147,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7d5175fedf3ad1c620d51c6df131a9e3f5ed6d9b"
+    },
+    {
+      "path": "documentation/svgs/cosys02.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "904cde1d2916808fe2e964bf69b91ad3a652ed35",
+      "size": 328746,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/904cde1d2916808fe2e964bf69b91ad3a652ed35"
+    },
+    {
+      "path": "documentation/svgs/cosys1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82c51c52975275eb37ac0cb83e9b1096dd0e5993",
+      "size": 289558,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/82c51c52975275eb37ac0cb83e9b1096dd0e5993"
+    },
+    {
+      "path": "documentation/svgs/cosys2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a21d9b644a7d00be7bd292607b2c1d31b217f8b",
+      "size": 334919,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2a21d9b644a7d00be7bd292607b2c1d31b217f8b"
+    },
+    {
+      "path": "documentation/svgs/landingGears.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58bd5d9464efd4744c1b1b0774f8420ddb1898a8",
+      "size": 393822,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/58bd5d9464efd4744c1b1b0774f8420ddb1898a8"
+    },
+    {
+      "path": "documentation/svgs/landingGearsComponents.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42e07c3232256068b9c1d1f4858a22d4bd956e6c",
+      "size": 641858,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/42e07c3232256068b9c1d1f4858a22d4bd956e6c"
+    },
+    {
+      "path": "documentation/svgs/landingGearsPiston.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36b9678e079f20b00506643c2e83e4513ce39f18",
+      "size": 394176,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/36b9678e079f20b00506643c2e83e4513ce39f18"
+    },
+    {
+      "path": "documentation/svgs/material_directions.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdf6b6b0afbbb7a65b151dba1745b444fbe543a0",
+      "size": 29860,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/bdf6b6b0afbbb7a65b151dba1745b444fbe543a0"
+    },
+    {
+      "path": "documentation/svgs/standard_profiles.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f2b72ae2a411b8329e9930ea367becca72ec6e4",
+      "size": 238125,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7f2b72ae2a411b8329e9930ea367becca72ec6e4"
+    },
+    {
+      "path": "examples",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e79a0c411de668a2752d6d612dc00cb71fb60c6",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/2e79a0c411de668a2752d6d612dc00cb71fb60c6"
+    },
+    {
+      "path": "examples/P3-Wing-Model-VT-plus-Rudder.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5729c1014ce1bdc235b9a46f936934a05a27feb6",
+      "size": 28485,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/5729c1014ce1bdc235b9a46f936934a05a27feb6"
+    },
+    {
+      "path": "examples/aeroPerformance.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "728c8900624a93812d68c74501636845d73ca0da",
+      "size": 3170,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/728c8900624a93812d68c74501636845d73ca0da"
+    },
+    {
+      "path": "examples/aircraftGlobal.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ad9c0e0ad2a7d3f56f29c440538868d437b02ec",
+      "size": 5673,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2ad9c0e0ad2a7d3f56f29c440538868d437b02ec"
+    },
+    {
+      "path": "examples/basicWing.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de591ebf97039429293fe0d48d9e7d3904f23f08",
+      "size": 8086,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/de591ebf97039429293fe0d48d9e7d3904f23f08"
+    },
+    {
+      "path": "examples/canards.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f0c7125bb20906b3021555fedf549827f7d5832",
+      "size": 30959,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0f0c7125bb20906b3021555fedf549827f7d5832"
+    },
+    {
+      "path": "examples/configurationDefinition.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f68999523c442e7e430682231acc39f3118ec0b",
+      "size": 13259,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1f68999523c442e7e430682231acc39f3118ec0b"
+    },
+    {
+      "path": "examples/controlSurfaceCutOuts.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baa44802cd26c98bc6e2d9c8cb4ec4c55fffe737",
+      "size": 70957,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/baa44802cd26c98bc6e2d9c8cb4ec4c55fffe737"
+    },
+    {
+      "path": "examples/controlSurfaceShapes.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d255f172929a5be3dc11b303152b853fcb0fec2",
+      "size": 90225,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/4d255f172929a5be3dc11b303152b853fcb0fec2"
+    },
+    {
+      "path": "examples/controlSurfaceTracks.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17c7c7f52d7d8df6611b213713fc90736e61fb4b",
+      "size": 112239,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/17c7c7f52d7d8df6611b213713fc90736e61fb4b"
+    },
+    {
+      "path": "examples/controlSurfaces.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8c3df0ca9100400da097a31f9eb553e1377ffe6",
+      "size": 70803,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a8c3df0ca9100400da097a31f9eb553e1377ffe6"
+    },
+    {
+      "path": "examples/ducts.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5377aa69d47e70efb630a448cbcb6fb3a58e79cf",
+      "size": 50329,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/5377aa69d47e70efb630a448cbcb6fb3a58e79cf"
+    },
+    {
+      "path": "examples/fuelTanks.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e74f539a4466e1fac7dc2e385db3f9a3336ba912",
+      "size": 61812,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e74f539a4466e1fac7dc2e385db3f9a3336ba912"
+    },
+    {
+      "path": "examples/fuselageCutOuts.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1d81c8a653ed99a2c4e5147d168feb26ea09957",
+      "size": 50626,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a1d81c8a653ed99a2c4e5147d168feb26ea09957"
+    },
+    {
+      "path": "examples/fuselageDecks.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e6f8fd06fd3fe7ed56b6ff63404e9647e1880b",
+      "size": 83468,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/98e6f8fd06fd3fe7ed56b6ff63404e9647e1880b"
+    },
+    {
+      "path": "examples/fuselageGeometry.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71ae95bba4d5b85664cc78cfdccb0e72a5c99df3",
+      "size": 44873,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/71ae95bba4d5b85664cc78cfdccb0e72a5c99df3"
+    },
+    {
+      "path": "examples/fuselageProfiles.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af2f00c50e850666593741bc0dd9f99909db022b",
+      "size": 13979,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/af2f00c50e850666593741bc0dd9f99909db022b"
+    },
+    {
+      "path": "examples/fuselageProfiles_pointList.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c75c9bcd6771d4effd2c98e3e1f2788c70ff8157",
+      "size": 10623,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c75c9bcd6771d4effd2c98e3e1f2788c70ff8157"
+    },
+    {
+      "path": "examples/fuselageStructure.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba64681e73c35f0e69cfe0949fbb36b4e209c6c8",
+      "size": 156734,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/ba64681e73c35f0e69cfe0949fbb36b4e209c6c8"
+    },
+    {
+      "path": "examples/glider_schleicherASK21.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dc0be37a19b0d29c52c30dd55b34d6dde0c87e5",
+      "size": 61040,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2dc0be37a19b0d29c52c30dd55b34d6dde0c87e5"
+    },
+    {
+      "path": "examples/guideCurves.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f712fadaaa2360b670bd0c89fdc672867379fe4",
+      "size": 29476,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6f712fadaaa2360b670bd0c89fdc672867379fe4"
+    },
+    {
+      "path": "examples/helicopter_robinsonR22.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6604b970441349d34175212a40cfe730fb7bf8e",
+      "size": 61907,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b6604b970441349d34175212a40cfe730fb7bf8e"
+    },
+    {
+      "path": "examples/landingGears.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "030daa69f025b0edf57bd731f8a71a1d1e333c02",
+      "size": 88466,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/030daa69f025b0edf57bd731f8a71a1d1e333c02"
+    },
+    {
+      "path": "examples/loadAnalysis.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f25f6e0e23fd4a0223dc230fa198a3bcb892027",
+      "size": 553565,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0f25f6e0e23fd4a0223dc230fa198a3bcb892027"
+    },
+    {
+      "path": "examples/nacelleProfiles.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2b8888f0893d988b0f0c96e5a9637587087605d",
+      "size": 7592,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e2b8888f0893d988b0f0c96e5a9637587087605d"
+    },
+    {
+      "path": "examples/nacelles.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d3cdb3f80e79acadaf51aaaa0a3f46832f79d04",
+      "size": 46524,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9d3cdb3f80e79acadaf51aaaa0a3f46832f79d04"
+    },
+    {
+      "path": "examples/profileBasedStructuralElement.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7cb35f8cb79ba57c84112fb4a875cce305af341",
+      "size": 17658,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/b7cb35f8cb79ba57c84112fb4a875cce305af341"
+    },
+    {
+      "path": "examples/profiles_pointOrder.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6619d3be07b62e77bb7aff9014405d42e5f7e43e",
+      "size": 16424,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/6619d3be07b62e77bb7aff9014405d42e5f7e43e"
+    },
+    {
+      "path": "examples/python",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7ece559ee59ed95731660a61db02e89390c7461c",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/7ece559ee59ed95731660a61db02e89390c7461c"
+    },
+    {
+      "path": "examples/python/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f80fe2a9afd9392df0ebc781dbe95e0234861cc8",
+      "size": 886,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/f80fe2a9afd9392df0ebc781dbe95e0234861cc8"
+    },
+    {
+      "path": "examples/python/toolspecific_lxml.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26811ee5658bab441674c3018e7d8ac53cc3b834",
+      "size": 2935,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/26811ee5658bab441674c3018e7d8ac53cc3b834"
+    },
+    {
+      "path": "examples/python/toolspecific_tixi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a27c41e0cf542fd14020935d7f7e16460cb1e59a",
+      "size": 2836,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a27c41e0cf542fd14020935d7f7e16460cb1e59a"
+    },
+    {
+      "path": "examples/seat.stp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba2b6a575a30f6be8235816490d148140a6dbec",
+      "size": 1013723,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/1ba2b6a575a30f6be8235816490d148140a6dbec"
+    },
+    {
+      "path": "examples/simpleAircraft.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2541c590759a3b3e5218f4d9d41f7d15db58f52a",
+      "size": 106266,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/2541c590759a3b3e5218f4d9d41f7d15db58f52a"
+    },
+    {
+      "path": "examples/simpleSystems.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da49c21e65fd711e093024ed04211d8ce21bf20f",
+      "size": 26746,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/da49c21e65fd711e093024ed04211d8ce21bf20f"
+    },
+    {
+      "path": "examples/structuralProfiles.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3b170af0acbaa3a2711a68da62aff183e6e63a3",
+      "size": 4951,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a3b170af0acbaa3a2711a68da62aff183e6e63a3"
+    },
+    {
+      "path": "examples/systems_fuelCellPod.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cedf33d737aa68910e3fefb74f8e3d8c4d2eefab",
+      "size": 36852,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/cedf33d737aa68910e3fefb74f8e3d8c4d2eefab"
+    },
+    {
+      "path": "examples/toolspecific.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a5e1513f58f2932fab2a8d8c1726807f206f24f",
+      "size": 1131,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8a5e1513f58f2932fab2a8d8c1726807f206f24f"
+    },
+    {
+      "path": "examples/toolspecific_combined.xsd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bd757b41a5acb9e77cb1d4501db6e21397e0a48",
+      "size": 513,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/8bd757b41a5acb9e77cb1d4501db6e21397e0a48"
+    },
+    {
+      "path": "examples/transformation.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b2ddb1c67c10f3505842295d04a53a8f19489da",
+      "size": 52493,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0b2ddb1c67c10f3505842295d04a53a8f19489da"
+    },
+    {
+      "path": "examples/wingAirfoils_cst.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f8c6434792cf0a612fde2e6edbb3f67f73bd445",
+      "size": 9196,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0f8c6434792cf0a612fde2e6edbb3f67f73bd445"
+    },
+    {
+      "path": "examples/wingAirfoils_naca.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6062477123ad15fb0637342dae624246d63af72",
+      "size": 8295,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c6062477123ad15fb0637342dae624246d63af72"
+    },
+    {
+      "path": "examples/wingGeometry.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbb40a2309b9b24a3de4b1b1776c0a5787fb0e2a",
+      "size": 56212,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/dbb40a2309b9b24a3de4b1b1776c0a5787fb0e2a"
+    },
+    {
+      "path": "examples/wingStructure.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0312d4104da2938f4cb6fbb893db7b629beaaeeb",
+      "size": 97115,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/0312d4104da2938f4cb6fbb893db7b629beaaeeb"
+    },
+    {
+      "path": "examples/wing_cutOuts.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38c0a53ec0bbb0d63f1a317eebcba9d38e5f79b4",
+      "size": 15874,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/38c0a53ec0bbb0d63f1a317eebcba9d38e5f79b4"
+    },
+    {
+      "path": "examples/wing_explicitRibPositioning.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e225946d5ebeb1bd627f7eec2d1bd54e9fc209ab",
+      "size": 29758,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/e225946d5ebeb1bd627f7eec2d1bd54e9fc209ab"
+    },
+    {
+      "path": "examples/wings_symmetry.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9100a864e814b0344185d40124bbbdec480167e8",
+      "size": 15889,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9100a864e814b0344185d40124bbbdec480167e8"
+    },
+    {
+      "path": "license.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "490b5c70e94bec59c1400a1bd385a04b184ac7f6",
+      "size": 9138,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/490b5c70e94bec59c1400a1bd385a04b184ac7f6"
+    },
+    {
+      "path": "logo.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b685cd550ef9f96449427d7ba76ad631e74eab9",
+      "size": 15113,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/3b685cd550ef9f96449427d7ba76ad631e74eab9"
+    },
+    {
+      "path": "pixi.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30e592f63626f296f958a365bfb1d45031d8a6ad",
+      "size": 33744,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/30e592f63626f296f958a365bfb1d45031d8a6ad"
+    },
+    {
+      "path": "pixi.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a49ada94d68085f7072c6e1bbd14a41fb09124ae",
+      "size": 1497,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/a49ada94d68085f7072c6e1bbd14a41fb09124ae"
+    },
+    {
+      "path": "readme.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b12354f79d495ae01872aaad17d80f4b0bdb1d6",
+      "size": 3180,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/9b12354f79d495ae01872aaad17d80f4b0bdb1d6"
+    },
+    {
+      "path": "schema",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61aaabf9922a64c85510ac4c5e3eec74f4b1cc81",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/61aaabf9922a64c85510ac4c5e3eec74f4b1cc81"
+    },
+    {
+      "path": "schema/cpacs_schema.xsd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afbaa43e6b7ded07be17c984234c5d7fe40ce744",
+      "size": 3138996,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/afbaa43e6b7ded07be17c984234c5d7fe40ce744"
+    },
+    {
+      "path": "schema/toolspecific_template.xsd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2bbb49ed67835bf81219083f8f7b7748cc76d62",
+      "size": 10182,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/c2bbb49ed67835bf81219083f8f7b7748cc76d62"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "df4b565b2d5cef46993aca658a424751124c2227",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/df4b565b2d5cef46993aca658a424751124c2227"
+    },
+    {
+      "path": "scripts/doc_diff.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ba85e64553d0f1238e68e5d0fe853fc3fa1e8dd",
+      "size": 4949,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/7ba85e64553d0f1238e68e5d0fe853fc3fa1e8dd"
+    },
+    {
+      "path": "scripts/tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb180bbe8d67797835c5c7e6dc34c69265c326d4",
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/trees/cb180bbe8d67797835c5c7e6dc34c69265c326d4"
+    },
+    {
+      "path": "scripts/tests/test_examples.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe045afe3d48969b8cd31395fe8ac4c2ed4fd8ed",
+      "size": 6528,
+      "url": "https://api.github.com/repos/DLR-SL/CPACS/git/blobs/fe045afe3d48969b8cd31395fe8ac4c2ed4fd8ed"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cabin Atlas · RA-52</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e39;background:white;font:14px "Segoe UI",Arial,sans-serif;--teal:#00796f;--line:#dfe5e7;--muted:#586f7c}button,input{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:8px 11px;border-radius:6px;font-weight:500}button:hover{background:#eef3f4}button.active,button[aria-pressed=true]{background:#def4ef;color:#006559}button:focus-visible{outline:2px solid teal}header,footer,.row,.bar{display:flex;align-items:center;gap:9px}header{height:60px;border-bottom:1px solid var(--line);padding:0 22px;gap:14px}header b{font-size:18px;letter-spacing:-.6px}header span{border-left:1px solid #d5dee0;padding-left:18px;margin-left:6px;font-weight:600}small{color:var(--muted);font-size:12px}header small{margin-left:auto}main{display:grid;grid-template-columns:244px minmax(0,1fr) 302px;height:calc(100dvh - 91px)}aside{overflow:auto;padding:20px 16px;scrollbar-width:thin}h2{font-size:16px;margin:0 0 16px}h3{font-size:11px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin:0 0 12px}input{background:#f7f9fa;border:1px solid var(--line);padding:10px;width:100%;border-radius:6px;margin-bottom:14px}summary{cursor:pointer;font-weight:600;padding:10px 3px}summary small{float:right}details button,#links button{display:flex;align-items:center;width:100%;text-align:left;justify-content:space-between;padding:8px 10px;font-size:13px}details button{padding-left:20px}details button:before{content:"";width:7px;height:7px;border:1px solid #869ba4;border-radius:2px;margin-right:9px}details button.active:before{background:#009989;border-color:#009989}details button span{margin-right:auto}section{border-inline:1px solid var(--line);position:relative;overflow:hidden;background:linear-gradient(#edf2f5,#e0e8ed)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{position:absolute;left:50%;transform:translateX(-50%);background:white;border-radius:9px;padding:4px;gap:2px;box-shadow:0 2px 10px #14293915;border:1px solid #d7e1e5;white-space:nowrap;font-size:13px;max-width:98%;overflow:auto}#views{top:16px}#tools{bottom:40px}.bar button.active{background:#153c47;color:white}#hint{position:absolute;bottom:13px;width:100%;text-align:center;color:#526a76;font-size:12px;pointer-events:none}#tag{position:absolute;display:none;pointer-events:none;background:#123442;color:white;font-size:12px;padding:6px 9px;border-radius:5px}#info{padding:22px 18px}#info h2{font-size:23px;letter-spacing:-.6px;margin:6px 0}code{font:12px Consolas,monospace;overflow-wrap:anywhere;color:#46616c}hr{border:0;border-top:1px solid var(--line);margin:19px 0}.row button{flex:1;border:1px solid #cdd9de;font-size:13px}.row{margin-top:16px}dl{display:grid;grid-template-columns:auto auto;gap:9px;margin:0;font-size:13px}dt{color:var(--muted)}dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;font-weight:500}#links button{border-bottom:1px solid #edf0f1;padding:10px 2px;gap:8px}#links button span{color:#006e65;text-align:right}#links small{display:block;font-weight:400;margin-top:3px;font-size:11px}p{line-height:1.5;color:var(--muted);font-size:12px}footer{height:31px;border-top:1px solid var(--line);padding:0 18px;font-size:12px;color:var(--muted)}footer span{margin-left:auto}dialog{color:inherit;border:1px solid var(--line);border-radius:12px;width:430px;max-width:95%}dialog p{font-size:14px}dialog::backdrop{background:#142b4277}a{color:var(--teal)}
+@media(max-width:1050px){main{grid-template-columns:196px minmax(0,1fr) 252px}aside,#info{padding:14px 10px}.bar button{padding:8px 6px}#hint{font-size:10px}}
+@media(max-width:810px){main{height:auto;grid-template-columns:40% 60%}section{grid-column:1/3;grid-row:1;height:55dvh}aside{height:55dvh}header{padding:0 9px;gap:5px}header small,footer span{display:none}header span{font-size:12px;padding-left:8px}header button{margin-left:auto}header b{font-size:15px}footer{font-size:11px}.bar{font-size:12px}#info h2{font-size:18px}details button{padding-left:3px}}
+
+#electrical{font-weight:650;color:#006c65}#electrical.active{color:white}
+#diagram{display:none;position:absolute;bottom:0;width:100%;background:white;border-top:1px solid #bdcdd4;overflow:auto}
+.power{--dh:clamp(205px,34%,315px)}
+.power #diagram{display:flex;height:var(--dh);flex-direction:column}
+.power canvas{height:calc(100% - var(--dh))}
+.power #tools{bottom:calc(var(--dh) + 9px)}
+.power #hint{display:none}
+#diagram .heading{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+#schematic{overflow:auto;flex:1}
+#schematic svg{display:block;width:100%;height:100%;min-width:605px;min-height:154px}
+#schematic g{cursor:pointer;outline:none}
+#schematic rect{fill:#f2f6f8;stroke:#aabac2}
+#schematic text{font:600 12px Segoe UI,Arial;text-anchor:middle;fill:#3c525e}
+#schematic path{fill:none;stroke:#bdcbd1;stroke-width:1.25}
+#schematic .lit path,#schematic .picked path{stroke:#d05b00;stroke-width:2.5}
+#schematic .lit rect{fill:#ffedd4;stroke:#d97822}
+#schematic .picked rect{fill:#00736a;stroke:#00534f}
+#schematic .picked text{fill:white}
+#schematic g:hover rect,#schematic g:focus rect{stroke:#0c675e;stroke-width:2}
+#schematic g:hover path,#schematic g:focus path,#schematic .picked path{stroke:#00736a;stroke-width:3}
+#schematic g path.hit{stroke:transparent;stroke-width:7}
+#route button{display:block;width:100%;text-align:left;padding:6px 10px;border-left:3px solid #df791d;border-radius:0;font-size:13px}
+#route button small{float:right}
+#route button.active{border-color:#00736a}
+@media(max-width:810px){section.power{height:85dvh}}
+
+#manufacturing{font-weight:650}
+#sequence,.assembly #diagram{display:none}
+.assembly{--dh:clamp(275px,43%,385px)}
+.assembly #sequence{display:block;position:absolute;bottom:0;background:#f7f9fa;width:100%;height:var(--dh);overflow:auto;border-top:1px solid #b5c6cd}
+#sequence .heading{display:flex;justify-content:space-between;padding:10px 16px;gap:6px}
+.dependencies{display:grid;grid-template-columns:1.3fr .84fr 1fr;gap:12px;padding:0 15px 15px;align-items:start;min-width:520px}
+.dependencies h3{margin:0 0 8px;font-size:10px}
+.dependencies button{display:block;text-align:left;margin-bottom:5px;padding:6px 8px;border:1px solid #d9e2e6;background:white;width:100%;font-size:13px}
+.dependencies button:hover{border-color:#00796f;background:#ecfaf8}
+.dependencies small,.dependencies span,.here code{display:block;font-size:12px;margin-top:4px}
+.dependencies small{color:#00746b}
+.dependencies span{font-weight:400;line-height:1.25}.dependencies button small{margin-top:1px}.dependencies button span{margin-top:2px}
+.here{background:#164552;color:white;padding:12px;border-radius:7px;position:relative;overflow-wrap:anywhere}
+.here h3,.here code{color:#c9eeea}
+.here:before,.here:after{content:"›";position:absolute;top:34%;font-size:18px;color:#00796f}
+.here:before{left:-9px}.here:after{right:-9px}
+#operation p{font-size:13px;color:#374e59}
+#operation .op{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:13px;width:100%;padding:8px 5px;gap:4px}
+#operation .op small{font:11px Consolas,monospace}
+#parts button{background:#e4f1f0;color:#005f58;font:12px Consolas,monospace;margin:2px;padding:6px}
+#views{max-width:100%}
+@media(max-width:1150px){#views button{padding:7px 4px;font-size:12px}}
+@media(max-width:810px){section.assembly{height:95dvh}#views{flex-wrap:wrap;justify-content:center;width:98%}}
+
+#detailbar{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:white;border:1px solid #cfdbdf;box-shadow:0 2px 8px #1c344518;border-radius:7px;padding:5px 10px;white-space:nowrap;font-size:12px}
+#detailbar button,#hardware{background:#156258;color:white}
+#detailbar #sight{color:#254750;background:white}
+#check{color:#00675a;margin-left:9px;font-weight:600}
+#check[data-blocked=true]{color:#a23d09}
+#hardwareId{display:block;font:11px Consolas,monospace;color:#476270;margin:3px}
+#fixtureList{margin:12px 0}
+#fixtureList h3{margin-bottom:5px}
+#fixtureList button{display:block;text-align:left;font-size:12px;padding:5px;color:#006259}
+@media(max-width:1100px){#detailbar{max-width:96%;white-space:normal}#tools{max-width:98%}}
+#info #detailbar{position:static;margin:12px 0 0;transform:none;white-space:normal;background:#f6f9fa;box-shadow:none;padding:8px}
+#info #check{display:block;margin:6px 2px}
+#info #detailbar button{padding:7px}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#006d64"/><path fill="white" d="M4 17 14 12 15 5Q16 2 17 5L18 12 28 17V20L18 17 17 24 21 26V28L16 27 11 28V26L15 24 14 17 4 20Z"/></svg><b>Cabin Atlas</b><span>RA-52 &nbsp; / &nbsp; Main deck</span><nav id="workspace"><button id="systems">Systems</button><button id="engineering">Engineering</button><button id="work">Manufacturing</button></nav><small>CPACS 3.5 &nbsp; · &nbsp; Engineering</small><button id="about">Model notes</button></header>
+<main><aside><h2>Components</h2><input type="search" id="search" aria-label="Search by name or ID" placeholder="Search name or ID"><div id="tree"></div></aside>
+<section><canvas aria-label="Selectable three-dimensional cabin"></canvas>
+<div id="presets"><button data-preset="PSU-7L">Passenger services</button><button data-preset="VENT-7A">Air distribution</button><button data-preset="IFE-7A">Seatback IFE</button><button data-preset="USB-7A">USB-C</button><button data-preset="AP-F">Wi-Fi</button><button data-preset="LT-07L">Lighting</button><button data-preset="PDU">PDU</button></div>
+<div id="sysTools" class="bar"><b id="sysScope"></b><label for="spread">Explode</label><input id="spread" type="range" min="0" max="100"><output id="pct"></output><button id="sysFit">Fit</button><button id="sysReset">Assemble</button></div>
+<div id="systemMap"></div><div class="bar" id="views"><button id="orbit">Orbit</button><button id="plan">Plan</button><button id="walk">Walk</button><button id="structure">Structure</button><button id="electrical">Electrical</button><button id="manufacturing">Manufacturing</button><button id="progress">Progress</button></div>
+<div id="detailbar" hidden><button id="pose"></button><button id="sight">Reset view</button><span id="check"></span><span id="hardwareId"></span></div><div class="bar" id="tools"><button id="hardware" hidden>Access detail</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit cabin</button><button id="related">Show links</button><button id="reset">Reset</button></div>
+<div id="sequence"></div><div id="diagram"><div class="heading"><strong>Cabin lighting</strong><small>Orange · supply path &amp; loads &nbsp; / &nbsp; Teal · selection</small></div><div id="schematic"></div></div><div id="hint"></div><div id="tag"></div></section>
+<aside id="info"></aside></main><footer id="status"></footer>
+<dialog><form method="dialog"><button style="float:right">Close ×</button><h2>Model notes</h2></form>
+<p>Engineering → Walk opens the furnished cabin. In Systems, choose Explode seat pair to select physical subassemblies and lower or stow the trays. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry. The cabin layout comes from the CPACS example. Exploded offsets and hinge motion are visual aids only.</p><p>Systems shows illustrative power and wired media paths. Double-click a display for the exploded seat pair. Explode moves devices for legibility. Coordinates in the inspector are assembled positions. The local network has no internet backhaul in this model.</p><p>RA-52 is a demonstration name for the DLR CPACS short-range cabin example. Select objects in the view or explorer. Double-click to focus. Each green selection corresponds to a source occurrence. Blue marks directly linked objects when links are shown.</p>
+<p>Progress shares a junction box across its branch. Counts include shared tasks per light and count them once cabin-wide. Ready to connect requires both mounted endpoints and harness retention. Restart light retains the junction box. Reset only changes the view. Clear cabin progress removes saved work.</p><p>Manufacturing is a fictional planning example only. Supports and local hinged covers are illustrative. In Access detail, the indicator tests the sight line from the camera to one cable point against the cover only. It is not a clearance or inspection certification. Orange marks parts involved in the selected task. Explore prerequisites or successors to see why the order matters. The operations list is an index, not a mandatory sequence.</p><p>Passenger services groups an overhead assembly above each seat pair: two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Rear connections shows illustrative local runs to the air, lighting, call and oxygen paths. Vent and reading-light traces open the existing air and electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p><p>Electrical is a fictional single-line example. Select a light to trace its supply or distribution equipment to highlight downstream loads. Cable routes, hardware and lengths are illustrative. Return paths and protection are omitted.</p><p>CPACS labels indicate XML references. Spatial links are inferred from placement and do not prove a physical attachment. The structural example spans only part of the passenger floor. Open Structure to inspect it.</p>
+<p>Deck coordinates in metres use X aft, Y right and Z up. Positions are footprint centres at the base for cabin equipment. Seat detailing, wall, windows, floor finish, door thickness and structural profiles are illustrative. Passages show clear space. Use the source for exact definitions.</p>
+<p>Adapted from <a href="https://github.com/DLR-SL/CPACS/tree/38b5ac6632f8751a3f30fa0eff6ab7c5c106a4a1/examples" target="_blank" rel="noopener">DLR CPACS examples</a> under <a href="../license.txt">Apache 2.0</a>. <a href="node_modules/three/LICENSE">Three.js license</a></p>
+<a id="export" download="aircraft.json">Download aircraft data</a></dialog>
+<script>/*BUNDLE*/</script></html>

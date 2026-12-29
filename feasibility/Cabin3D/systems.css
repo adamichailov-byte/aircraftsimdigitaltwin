@@ -1,0 +1,40 @@
+#sysTools,#systemMap,#presets{display:none}
+#workspace{display:flex;gap:3px;background:#edf3f5;border-radius:8px;padding:3px;margin-left:auto}
+#workspace button{font-size:13px}
+#workspace .active{background:#153c47;color:white}
+.systems #views,.systems #tools,.systems #hint{display:none}
+.systems #systemMap{display:block;position:absolute;bottom:0;background:#fff;width:100%;height:161px;border-top:1px solid #d2dde1;padding:8px 15px;overflow:auto}
+.systems canvas{height:calc(100% - 161px)}
+.systems #presets{display:flex;position:absolute;inset:14px auto auto 50%;transform:translateX(-50%);background:white;padding:4px;border-radius:8px;box-shadow:0 2px 11px #1c34451a;white-space:nowrap;font-size:13px;max-width:98%;overflow:auto}
+.systems #sysTools{display:flex;align-items:center;gap:9px;bottom:175px;font-size:12px;padding:5px 9px}
+#spread{width:120px;padding:0;margin:0;accent-color:#00796f}
+#pct{width:34px}
+.sysPath,.mapTop,.sysPath>div,.sysActions,.peer{display:flex;align-items:center;gap:6px}
+.mapTop{justify-content:space-between;font-size:13px;margin-bottom:6px}
+.mapTop button{padding:6px 11px}
+.sysPath{font-size:12px;height:47px}
+.sysPath strong{width:55px;flex-shrink:0}
+.sysPath.power{color:#ab4800}
+.sysPath.data{color:#175fb4}
+.sysPath>div{overflow:auto;padding:2px 0;scrollbar-width:thin}
+.sysPath button{font:600 12px Consolas,monospace;padding:7px 10px;border:1px solid currentColor;white-space:nowrap;background:#f8fbfc}
+.sysPath button.active,.sysPath button:hover{color:white;background:#106c64}
+.sysPath.muted{opacity:.45}
+.sysActions,.peer{flex-wrap:wrap;margin:12px 0}
+.sysActions button,.peer button{font-size:12px;background:#eef4f6}
+.sysActions button:first-child,.peer button.active{background:#006d64;color:white}
+.peer h3{width:100%;margin:6px 0}
+.peer hr{width:100%;margin:7px 0}
+.systems #tree details button{padding:7px}
+@media(max-width:1000px){header small{display:none}.systems #sysTools{gap:2px}#spread{width:72px}}
+@media(max-width:810px){header span{display:none}#workspace button{padding:6px;font-size:11px}section.systems{height:75dvh}#workspace{margin-left:0}header #about{font-size:11px;padding:2px}.systems #presets button{font-size:11px;padding:7px}.systems #sysTools button{padding:6px}}
+.airKey{display:flex;gap:14px;font-size:12px}
+.airKey b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff850d;margin-right:5px}
+.airKey b:nth-child(2):before{background:#138abd}
+.airKey b:last-child:before{background:#886ac3}
+.sysPath.airReturn{color:#704fa6}
+.psuKey{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}
+.psuKey b{border-bottom:4px solid #148dc7;padding:3px}
+.psuKey b:nth-child(2){border-color:#e67d19}
+.psuKey b:nth-child(3){border-color:#6251bf}
+.psuKey b:last-child{border-color:#ffbd27}

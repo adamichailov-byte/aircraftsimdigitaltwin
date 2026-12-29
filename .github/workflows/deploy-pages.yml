@@ -1,4 +1,4 @@
-name: Deploy aircraft demo
+name: Deploy aircraft demos
 
 on:
   push:
@@ -33,6 +33,11 @@ jobs:
 
       - name: Build project site
         run: npm run build -- --base=/aircraftsimdigitaltwin/
+
+      - name: Stage Cabin Atlas
+        run: |
+          mkdir -p dist/cabin-atlas
+          cp feasibility/Cabin3D/CabinAtlas.html dist/cabin-atlas/index.html
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,416 @@
+import {passengerUnits} from './psu.js'
+import {airSystem} from './air.js'
+import {face} from './interior.js'
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+
+const $=s=>document.querySelector(s)
+const colors={power:0xe87218,data:0x156bea}
+const xyz=([x,y,z])=>new T.Vector3(x,z,y)
+
+export function systems(model,groups,context,cam,look,redraw){
+ const {devices,links}=model.systems
+ const all=Object.values(devices)
+ const seats=Object.values(model.nodes).filter(n=>n.kind==='Seats')
+ const world=new T.Scene(), equipment={}, pairs={}, paths=new T.Group()
+ const sunlight=new T.DirectionalLight(0xfff9eb,2.1)
+ sunlight.position.set(5,9,4)
+ world.add(new T.HemisphereLight(0xffffff,0xa2b5c9,1.85),sunlight,paths)
+ const shell=context.clone()
+ world.add(shell)
+ const clone=g=>{
+   const c=g.clone()
+   c.children.forEach(m=>{
+     m.material=m.material.clone()
+     m.material.color.set(m.material.userData.initial)
+   })
+   return c
+ }
+ for(const n of Object.values(model.nodes)){
+   if(!['Seats','Doors','Lavatories','Galleys'].includes(n.kind))continue
+   const g=clone(groups[n.id])
+   world.add(g);pairs[n.id]=g
+ }
+ const geometries=new Map()
+ function block(g,color,x,y,z,w,h,d,r=.006){
+   const k=[w,h,d,r].join()
+   if(!geometries.has(k))geometries.set(k,new RoundedBoxGeometry(w,h,d,1,r))
+   const mat=new T.MeshStandardMaterial({color,roughness:.58})
+   const m=new T.Mesh(geometries.get(k),mat)
+   m.position.set(x,y,z);g.add(m)
+ }
+ for(const n of all){
+   const g=n.existing?clone(groups[n.id]):new T.Group()
+   equipment[n.id]=g;g.name=n.id
+   if(!n.existing){
+     g.position.copy(xyz(n.center))
+     const [w,d,h]=n.size
+     if(n.id.startsWith('IFE-')){
+       block(g,0x122334,0,0,0,w,h,d,.014)
+       face(g)
+       block(g,0x7f929a,-.024,0,0,.006,.15,.245)
+       for(const k of [-1,1])block(g,0x252f36,-.029,0,k*.105,.01,.112,.018)
+       block(g,0xd1a148,-.033,-.055,0,.024,.017,.048)
+       g.rotation.z=-.115
+     }else if(n.kind==='Passenger power'){
+       block(g,0x203743,0,0,0,w,h,d)
+       block(g,0x78dcd2,.016,0,0,.005,.023,.06,.003)
+       block(g,0x0d1d28,.019,0,0,.003,.015,.049)
+     }else{
+       block(g,n.kind==='Wi-Fi'?0xf4fbfe:0x34556a,0,0,0,w,h,d,.02)
+       block(g,0x0d3446,0,h/2,0,w*.78,.012,d*.54)
+       for(let i=0;i<4;i++)block(g,0x48d4b1,(i-1.5)*w*.14,h/2+.009,0,.017,.009,.024)
+       if(n.kind==='Seat electronics'){
+         for(let k=-3;k<=3;k++)block(g,0x182535,.07,h/2+.004,k*.027,.055,.009,.009,.002)
+         for(const s of [-1,1]){
+           block(g,0x96a9b3,0,-.036,s*d/2,.365,.026,.031)
+           block(g,0x192731,w/2,.006,s*.10,.046,.073,.088)
+           block(g,0xd8a557,w/2+.024,.006,s*.10,.01,.035,.058)
+         }
+       }
+       block(g,0x61d3bf,w/2,0,0,.012,h*.22,d*.75)
+     }
+   }
+   g.userData.origin=g.position.clone()
+   for(const m of g.children)m.userData.base=m.material.color.clone()
+   world.add(g)
+ }
+ const installed=new T.Group()
+ for(const n of all.filter(n=>n.host)){
+   const g=equipment[n.id].clone()
+   for(const m of g.children)m.material=m.material.clone()
+   installed.add(g)
+ }
+ const air=airSystem(model,world,installed,pairs,cam,look,redraw,button,select)
+ const psu=passengerUnits(model,world,installed,air,cam,look,redraw,button,select,fit)
+ let part=null, deployed=false
+ const marker=new T.Box3Helper(new T.Box3(),0x006f63)
+ world.add(marker)
+ let id='IFE-7A',scope='cabin',spread=.25,medium='both',filter='',fan=false
+ const upstream=(key,type)=>{
+   const route=[]
+   let e
+   while((e=links.find(e=>e.target===key&&e.medium===type))){
+     route.unshift(e);key=e.source
+   }
+   return route
+ }
+ function connected(key,type){
+   return links.filter(e=>e.source===key&&(!type||e.medium===type))
+ }
+ function downstream(key,medium){
+   const found=new Set(),pending=[key]
+   while(pending.length){
+     for(const edge of connected(pending.pop(),medium)){
+       if(found.has(edge.target))continue
+       found.add(edge.target)
+       pending.push(edge.target)
+     }
+   }
+   return found
+ }
+ function path(a,b,color,r=.015,guide=false){
+   const d=b.clone().sub(a)
+   if(d.length()<.0001)return
+   const m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),7),
+     new T.MeshBasicMaterial({color,transparent:true,opacity:guide?.55:.97,depthTest:guide,depthWrite:false}))
+   m.position.copy(a).lerp(b,.5)
+   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())
+   m.renderOrder=guide?1:3
+   paths.add(m)
+ }
+ function connect(e){
+   const a=equipment[e.source],b=equipment[e.target]
+   if(!a.visible||!b.visible)return
+   const offset=e.medium==='data'?1:-1
+   const s=a.position.clone(),t=b.position.clone()
+   const local=scope==='pair'
+   const points=[s]
+   if(e.route){
+     const delta=a.position.clone().sub(a.userData.origin)
+     for(const p of e.route.slice(1,-1))points.push(xyz(p).add(delta))
+   }else{
+     const z=(local?s.z:t.z)+offset*(local?.022:.067)
+     const height=(local?.47:(t.y<.55?.13:1.64))+offset*.045
+     points.push(new T.Vector3(s.x,height,z),new T.Vector3(t.x,height,z))
+   }
+   points.push(t)
+   for(let i=1;i<points.length;i++)path(points[i-1],points[i],colors[e.medium],local?.006:.018)
+ }
+ function arrangeSeats(local,chosen){
+   shell.visible=!local
+   for(const [key,g] of Object.entries(pairs)){
+     g.visible=!local||key===chosen.host
+     const n=model.nodes[key]
+     g.position.copy(xyz(n.pos))
+     if(!local&&n.kind==='Seats')g.position.z+=Math.sign(n.pos[1])*spread*.57
+     for(const m of g.children){
+       const layer=local?model.interior.modules[key]?.[m.userData.part]:null
+       m.position.set(0,0,0)
+       if(layer)m.position.fromArray(layer.explode).multiplyScalar(spread)
+       if(m.userData.hinged){
+         const pivot=new T.Vector3(.319,.502,0)
+         m.rotation.z=local&&deployed?-Math.PI/2+.115:0
+         m.position.add(pivot).sub(pivot.clone().applyQuaternion(m.quaternion))
+       }
+       m.material.emissive.set(layer&&part===m.userData.part?0x00685f:0)
+       m.material.color.set(m.material.userData.initial)
+       if(!local)m.material.color.lerp(new T.Color(0xb7cbd6),.14)
+     }
+   }
+ }
+ function layout(){
+   paths.children.forEach(p=>{p.geometry.dispose();p.material.dispose()});paths.clear()
+   const chosen=devices[id],local=scope==='pair'
+   const route=['power','data'].filter(t=>medium==='both'||t===medium).flatMap(t=>fan?connected(id,t):upstream(id,t))
+   const lit=new Set([id,...route.flatMap(e=>[e.source,e.target])])
+   const dependents=new Set()
+   if(fan)for(const type of ['power','data']){
+     if(medium!=='both'&&type!==medium)continue
+     for(const target of downstream(id,type)){
+       lit.add(target)
+       dependents.add(target)
+     }
+   }
+   arrangeSeats(local,chosen)
+   for(const n of all){
+     const g=equipment[n.id],p=g.position
+     g.visible=local?n.host===chosen.host:scope!=='trace'||lit.has(n.id)
+     p.copy(g.userData.origin)
+     if(!g.visible)continue
+     const diff=new T.Vector3()
+     if(n.host){
+       if(!local)p.z+=Math.sign(p.z)*spread*.57
+       if(n.id.startsWith('IFE-'))diff.set(.49,.23,0)
+       else if(n.kind==='Passenger power')diff.set(.36,-.04,0)
+       else diff.set(.18,-.36,0)
+       if(!local)diff.multiplyScalar(.56)
+     }else if(!local){
+       diff.y=n.kind==='Zone hubs'?-.48:n.kind==='Wi-Fi'?1.24:.73
+     }
+     const start=p.clone()
+     p.addScaledVector(diff,spread)
+     if(local&&spread>.02)path(start,p,0x6c899a,.002,true)
+     for(const m of g.children){
+       m.material.color.copy(m.userData.base)
+       if(!local&&!lit.has(n.id))m.material.color.lerp(new T.Color(0x94aebb),.48)
+       if(dependents.has(n.id))m.material.color.lerp(new T.Color(0x008e83),.74)
+       m.material.emissive.set(n.id===id?0x00665d:lit.has(n.id)?0x16373b:0)
+     }
+   }
+   route.forEach(connect)
+   marker.visible=!part||!local
+   marker.box.setFromObject(equipment[id]).expandByScalar(local?.013:.046)
+   redraw()
+ }
+ function fit(){
+   if(psu.root.visible)return psu.fit()
+   if(air.root.visible)return air.fit()
+   const n=devices[id],pair=scope==='pair'
+   if(pair){
+     const target=pairs[n.host].position.clone().add(new T.Vector3(.24,.56,0))
+     look(target,new T.Vector3(1,.34,.63).normalize(),3.05/Math.min(1,cam.aspect))
+   }else{
+     const t=Math.tan(cam.fov*Math.PI/360)
+     look(new T.Vector3(7.4,1,0),new T.Vector3(.38,1,.86).normalize(),Math.max(8.7/(cam.aspect*t)+2,4.6/t+1))
+   }
+ }
+ function pick(ray){
+   if(psu.root.visible)return psu.pick(ray)
+   if(air.root.visible)return air.pick(ray)
+   const hit=ray.intersectObjects([...Object.values(equipment),...Object.values(pairs)].filter(g=>g.visible),true)[0]
+   if(!hit)return
+   const key=hit.object.parent.name
+   if(scope==='pair'&&hit.object.userData.part)return 'part:'+hit.object.userData.part
+   return devices[key]?key:all.find(n=>n.host===key&&n.id.startsWith('IFE-'))?.id
+ }
+ function button(parent,text,fn,active=false){
+   const b=document.createElement('button')
+   b.textContent=text;b.onclick=fn;b.classList.toggle('active',active);parent.append(b)
+   return b
+ }
+ function deviceButton(parent,key,label){
+   const b=button(parent,label||devices[key].title,()=>select(key),key===id)
+   b.dataset.device=key;b.title=key
+   return b
+ }
+ function select(key,zoom=false,component){
+   if(key?.startsWith('psu:'))return select(id,zoom,key.slice(4))
+   if(model.psu.rows[key]){
+     const entering=!psu.root.visible
+     if(entering){
+       filter='';$('#search').value='';scope='cabin';part=null;deployed=false;spread=0;psu.reset()
+     }
+     id=key;draw(component||key)
+     if(entering||zoom)fit()
+     $('#info').scrollTop=0
+     return
+   }
+   if(psu.root.visible){
+     filter='';$('#search').value=''
+   }
+   if(key?.startsWith('part:')){
+     part=key.slice(5);draw();return
+   }
+   if(model.air.units[key]){
+     if(!air.root.visible){scope='cabin';spread=.25;part=null;deployed=false;filter='';$('#search').value='';air.reset()}
+     id=key;draw()
+     if(zoom)air.focus()
+     $('#info').scrollTop=0
+     return
+   }
+   if(!devices[key])return
+   part=null
+   const moved=scope==='pair'&&devices[key].host!==devices[id].host
+   id=key;fan=false;medium='both'
+   if(scope==='pair'&&!devices[id].host)scope='cabin'
+   if(moved)deployed=false
+   if(zoom&&devices[id].host){scope='pair';spread=.8}
+   draw()
+   if(moved||zoom)fit()
+   $('#info').scrollTop=0
+ }
+ function tree(){
+   if(psu.root.visible)return psu.tree(filter)
+   if(air.root.visible)return air.tree(filter)
+   const el=$('#tree')
+   el.replaceChildren()
+   const kinds=['Entertainment','Passenger power','Wi-Fi','Network','Distribution','Zone hubs','Seat electronics','Lighting']
+   for(const kind of kinds){
+     const list=all.filter(n=>n.kind===kind&&[n.title,n.id,n.host||'',kind].join(' ').toLowerCase().includes(filter))
+     if(!list.length)continue
+     const group=document.createElement('details')
+     group.open=!!filter||kind===devices[id].kind
+     group.innerHTML='<summary>'+kind+'<small>'+list.length+'</small></summary>'
+     for(const n of list)deviceButton(group,n.id)
+     el.append(group)
+   }
+   if(!el.childElementCount)el.textContent='No matching devices'
+   const selected=el.querySelector('button.active')
+   if(!filter&&selected){
+     const pane=el.parentElement
+     pane.scrollTop=selected.offsetTop>pane.clientHeight-20?selected.offsetTop-pane.clientHeight/2:0
+   }
+ }
+ function draw(component){
+   const service=model.psu.rows[id]
+   const environmental=!!model.air.units[id]
+   for(const b of document.querySelectorAll('[data-preset]'))b.classList.toggle('active',service?b.dataset.preset==='PSU-7L':environmental?b.dataset.preset==='VENT-7A':b.dataset.preset===id)
+   $('#spread').value=Math.round(spread*100)
+   $('#pct').textContent=$('#spread').value+'%'
+   psu.root.visible=!!service
+   if(service){
+     air.root.visible=shell.visible=marker.visible=paths.visible=false
+     for(const g of [...Object.values(equipment),...Object.values(pairs)])g.visible=false
+     $('#sysScope').textContent='PSU'
+     return psu.draw(service,component||psu.chosen,filter,spread)
+   }
+   if(environmental){
+     if(!air.root.visible){
+       // Restore the seat assemblies before entering the air cutaway.
+       arrangeSeats(false)
+     }
+     shell.visible=marker.visible=paths.visible=false
+     for(const g of Object.values(equipment))g.visible=false
+     $('#sysScope').textContent='Air'
+     return air.draw(id,filter,spread)
+   }
+   air.root.visible=false
+   paths.visible=true
+   tree()
+   const n=devices[id],info=$('#info'),panel=$('#systemMap')
+   const outputs=connected(id)
+   info.innerHTML='<h3>'+n.kind+'</h3><h2>'+n.title+'</h2><code>'+id+'</code><p>'+n.role+'</p><div class="sysActions"></div><hr><h3>Physical location</h3><code>'+(n.host||'Main deck')+'</code><p>Deck XYZ · '+n.center.map(v=>v.toFixed(2)).join(' / ')+' m</p>'
+   const actions=info.querySelector('.sysActions')
+   const serviceRow=Object.values(model.psu.rows).find(r=>r.light===id||r.host===n.host)
+   if(serviceRow)button(actions,'Passenger unit',()=>select(serviceRow.id))
+   if(n.host){
+     button(actions,scope==='pair'?'Back to cabin':'Explode seat pair',()=>{
+       part=null;deployed=false;scope=scope==='pair'?'cabin':'pair';spread=scope==='pair'?.86:.25;draw();fit()
+     }).id='explodePair'
+   }
+   button(actions,scope==='trace'?'Show cabin':'Isolate path',()=>{
+     scope=scope==='trace'?'cabin':'trace';draw();fit()
+   })
+   if(outputs.length)button(actions,fan?'Show sources':'Trace dependents',()=>{
+     fan=!fan;scope='trace';draw();fit()
+   },fan)
+   if(fan){
+     const targets=new Set()
+     for(const type of ['power','data'])if(medium==='both'||type===medium)
+       for(const key of downstream(id,type))targets.add(key)
+     const counts={}
+     for(const key of targets){
+       const item=devices[key]
+       const kind=key.startsWith('IFE-')?'Displays':key.startsWith('USB-')?'USB-C outlets':item.kind
+       counts[kind]=(counts[kind]||0)+1
+     }
+     info.insertAdjacentHTML('beforeend','<hr><h3>Downstream · '+targets.size+'</h3><dl id="dependents">'+Object.entries(counts).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><p>Teal shows all downstream devices. Lines show the first hop. Counts follow the selected path type.</p>')
+   }
+   if(n.host){
+     if(scope==='pair'){
+       const layers=document.createElement('div')
+       layers.className='peer';layers.id='layers'
+       layers.innerHTML='<h3>Physical assemblies</h3>'
+       button(actions,deployed?'Stow trays':'Lower trays',()=>{
+         deployed=!deployed;part=null;draw()
+       },deployed).id='toggleTrays'
+       const parts=model.interior.modules[n.host]
+       for(const [name,p] of Object.entries(parts))button(layers,p.name,()=>{part=part===name?null:name;draw()},part===name)
+       if(part){
+         const item=parts[part]
+         layers.insertAdjacentHTML('beforeend','<p><code>'+item.id+'</code><br>'+item.description+'</p>')
+         for(const key of item.devices)deviceButton(layers,key)
+       }
+       info.append(layers)
+     }
+     const host=document.createElement('div');host.className='peer'
+     host.innerHTML='<h3>On this seat pair</h3>'
+     for(const v of all.filter(d=>d.host===n.host))deviceButton(host,v.id)
+     info.append(host)
+   }
+   if(outputs.length){
+     const out=document.createElement('div');out.className='peer';out.innerHTML='<hr><h3>Direct connections</h3>'
+     for(const key of new Set(outputs.map(e=>e.target)))deviceButton(out,key)
+     info.append(out)
+   }
+   info.insertAdjacentHTML('beforeend','<hr><h3>Model basis</h3><p>Illustrative passenger systems on the CPACS cabin layout. Screen codes identify backrests. Lines show logical relationships, not harness routing.</p>')
+   panel.innerHTML='<div class="mapTop"><strong>'+(fan?'Direct outputs':'System paths')+'</strong><div></div></div>'
+   const tabs=panel.querySelector('.mapTop div')
+   for(const type of ['both','power','data'])button(tabs,type==='both'?'Both':type==='power'?'Power':'Data',()=>{medium=type;draw()},medium===type)
+   for(const type of ['power','data']){
+     const row=document.createElement('div');row.className='sysPath '+type
+     if(medium!=='both'&&medium!==type)row.classList.add('muted')
+     row.innerHTML='<strong>'+(type==='power'?'Power':'Data')+'</strong>'
+     const chain=document.createElement('div');row.append(chain)
+     const edges=fan?connected(id,type):upstream(id,type)
+     if(edges.length){
+       const keys=fan?edges.map(e=>e.target):[edges[0].source,...edges.map(e=>e.target)]
+       keys.forEach((key,i)=>{
+         if(i&&!fan)chain.insertAdjacentHTML('beforeend','<span>→</span>')
+         deviceButton(chain,key,key)
+       })
+     }else chain.innerHTML='<small>'+(fan?'No direct outputs':type==='power'?'Cabin supply boundary':id==='MEDIA'?'Local content source':'No data interface modelled')+'</small>'
+     panel.append(row)
+   }
+   $('#sysScope').textContent=scope==='pair'?'Seat pair':scope==='trace'?'Path':'Cabin'
+   $('#status').innerHTML=all.length+' devices &nbsp; / &nbsp; '+links.length+' power and data links <span>Illustrative systems · CPACS seat layout</span>'
+   layout()
+ }
+ function enter(){
+   $('#search').value=filter
+   $('#search').oninput=()=>{filter=$('#search').value.toLowerCase();tree()}
+   $('#spread').oninput=e=>{spread=+e.target.value/100;$('#pct').textContent=e.target.value+'%';psu.root.visible?psu.explode(spread):air.root.visible?air.explode(spread):layout()}
+   $('#sysFit').onclick=fit
+   $('#sysReset').onclick=()=>{filter='';$('#search').value='';scope='cabin';spread=0;air.reset();select(id,false,psu.chosen);fit()}
+   for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{
+     filter='';$('#search').value='';scope='cabin';spread=.25;air.reset();psu.reset();select(b.dataset.preset);fit()
+   }
+   draw();fit()
+ }
+ return {world,installed,pick,select,enter,fit,walkPick:ray=>{
+   const a=air.pick(ray,true),b=psu.pick(ray,true)
+   return a&&(!b||a.distance<b.distance)?a:b
+ },label:key=>key?.startsWith("psu:")?(model.psu.parts[key.slice(4)]||model.psu.rows[key.slice(4)]||model.air.units[key.slice(4)])?.title:model.psu.parts[key]?.title||model.psu.rows[key]?.title||model.air.units[key]?.title||devices[key]?.title||model.interior.modules[devices[id]?.host]?.[key?.slice(5)]?.name}
+}
+

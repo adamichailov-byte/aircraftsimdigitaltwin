@@ -1,0 +1,562 @@
+                                                                       FAIRCHILD REPUBLIC                        NORTH AMERICAN ROCKWELL
+                                                                   A   FARMINGDALE, NY
+                                                                                                             E
+                                                                                                                 TULSA, OK
+                                                                       -VERTICAL TAIL                            - ORBITER PAYLOAD BAY DOORS
+
+
+
+                                                                       GRUMMAN                                   GENERAL DYNAMICS
+                                                                   B                                         F   SAN DIEGO, CA
+                                                               A       BETHPAGE, NY                              - ORBITER MID FUSELAGE
+                                                                       - WINGS
+
+
+                                                           B           NORTH AMERICAN ROCKWELL                   NORTH AMERICAN ROCKWELL
+H                                                                  C                                         G
+                                                                       COLUMBUS, OH                              DOWNEY, CA
+                                                                       - BODY FLAP                               - AFT FUSELAGE
+                                                                                                                 - FWD. FUSELAGE (UPPER AND LOWER)
+                                                       C
+
+
+
+
+                                                                                                                                                                                                                                  
+                                                                                                                 - CREW COMPARTMENT
+                                                                       MCDONNELL DOUGLAS                         - FWD. REACTION CONTROL SYSTEM
+                                                                   D
+
+
+
+
+                                                                                                                                                                                                                                  
+                                                                       ST. LOUIS, MO
+                                                                       - OMS PODS
+    G                                          D                                                             H
+                                                                                                                 NORTH AMERICAN ROCKWELL
+                                                                                                                 PALMDALE, CA
+             F                                                                                                   - FINAL ASSEMBLY
+                                                                                                                                                                          VERTICAL TAIL   A
+                              E
+
+        MAJOR MANUFACTURING LOCATIONS
+
+
+
+
+                                                                                                                                                                                                        ORBITAL MANEUVERING
+                                                                                        PAYLOAD BAY DOORS    E                                                                                          SYSTEM (OMS) PODS     D
+                                  UPPER FWD FUSELAGE
+
+
+
+
+                                                                                                                                                                                 AFT FUSELAGE   G
+
+
+                                                                                                                                                                                      BODY FLAP     C
+                     G            CREW COMPARTMENT
+
+
+
+
+                                  LOWER FWD FUSELAGE
+
+
+
+
+             FWD REACTION                                                                                                                            WING (PORT)   B
+             CONTROL SYSTEM
+
+
+
+
+                                                                                          MID FUSELAGE   F                                (SOME STRUCTURE REMOVED FOR CLARITY)
+
+
+
+
+                                                                           COMPONENT ISOMETRIC
+                                                                    
+                                                                    
+*THE LOWER HALF OF THIS DRAWING SHOWS TILE INFORMATION GATHERED
+BY HIGH DEFINITION LASER SCANNING. THE CONTRAST HAS BEEN MODIFIED
+TO BETTER ILLUSTRATE THE WEAR ON THE THERMAL TILES OVER TIME. ALL
+24,000+ TILES WERE NOT DOCUMENTED, HOWEVER THE OVERALL PATTERN
+CAN BE DISCERNED.
+                                                                                                            OBSERVATION WINDOWS
+                                                                                                            PILOT STATION
+
+                                                                                                            COMMANDER STATION
+                                                                                                            PAYLOAD STATION
+                                                                                                            MISSION STATION
+                                                                                                            STAR TRACKER WELL
+
+
+
+
+                                                                                                                                                                                                                                                                    
+                                                                                                            PAYLOAD HANDLER
+
+
+
+                                                                                                            WASTE MANAGEMENT COMPARTMENT
+                                                                                                            MODULAR STORAGE LOCKERS
+
+                                                                                                            AVIONICS BAY
+                                                                                                            PRIMARY INTERDECK ACCESS
+
+                                                                                                            AIRLOCK ACCESS
+
+                                                                                                            SIDE HATCH
+
+
+
+
+                                                                                      (STRUCTURE REMOVED FOR CLARITY)
+
+
+
+
+                                                                                          Directly beneath the flight deck is the middeck. Access to the middeck
+                                                                                          is through two inter-deck openings, which measure 26x28 inches.
+                                                                                          Normally the right inter-deck opening is closed and the left is open. A
+                                                                                          ladder attached to the left inter-deck access allows passage in 1-G
+                                                                                          conditions and the Orbiter in horizontal position. The middeck provides
+                                                                                          the crew's sleep, work and living accommodations and contains three
+                                                                                          avionics equipment bays. Attached to the aft bay on the port side of the
+                                                                                          vehicle is the waste management compartment and closeouts which
+                                                                                          create a stowage compartment known as volume 3B. Just forward of
+                                                                                          the waste management system is the side hatch. The completely
+                                                                                          stripped middeck is approximately 160 square feet; the gross mobility
+                                                                                          are is approximately 100 square feet.
+
+                                                                                                                                                                     The flight deck is the uppermost compartment of the crew cabin and contained the
+The aft station has two overhead and aft viewing windows for viewing and orbital                                                                                     Orbiter cockpit and aft station. The commander’s and pilot’s seats and work stations are
+operations. The aft flight deck station also contains displays and controls for the                                                                                  positioned side by side in the cockpit section of the flight deck. These stations have
+Reaction Control System, the Orbiter Docking System, Payload Deployment and                                                                                          controls and displays for controlling the vehicle throughout all mission phases in addition
+Retrieval System, including the Remote Manipulator System, Payload Bay Door
+operations and closed circuit television operations.                                    CREW CABIN ISOMETRIC                                                         to six windows to observe orbit operations. Directly behind and to the sides of the
+                                                                                                                                                                     commander and pilot centerline are the mission specialist seats and stations.
+                                                           SECTION C-C
+                         PILOT STATION
+                                                         (LOOKING PORT)
+
+                         COMMANDER STATION
+
+
+
+                         MISSION STATION
+
+
+
+
+                                                                              
+                                                                              
+                         PAYLOAD STATION
+
+
+
+                         PRIMARY INTERDECK ACCESS
+
+
+
+                         STAR TRACKER WELL
+
+
+                            B     A
+
+
+
+
+SECTION A-A         C                               C
+(LOOKING FORWARD)
+                    D                               D
+
+
+
+
+                            B     A                         SECTION D-D
+                                                        (LOOKING STARBOARD)
+
+                         OBSERVATION WINDOWS
+
+
+                         PAYLOAD HANDLER
+
+
+                         WASTE MANAGEMENT COMPARTMENT
+
+
+                         SIDE HATCH
+
+
+                         MODULAR STORAGE LOCKERS
+
+
+                         AVIONICS BAY
+
+
+                         AIRLOCK ACCESS
+
+
+
+
+SECTION B-B
+(LOOKING AFT)
+
+                        CREW CABIN SECTIONS
+                                                                                            Non-deployable payloads were                Bridge fittings were used to react to the
+A   MANIPULATOR POSITIONING MECHANISM PEDESTALS                                             retained by bolted passive retention        load imparted to the orbiter structure by           1     2    3   4   5   6   7   8   9 10 11 12 13
+                                                                                            devices, and deployable payloads            the payload, and provided a structural
+                                                                                            were secured by motor driven active         interface for both the payload retention
+B   BRIDGE FITTING/RETENTION MECHANISMS
+                                                                                            retention devices. Payloads were            s latch assemblies (PRLA) and active
+                                                                                            secured in the orbiter payload bay          keel actuators (AKA).
+C   PAYLOAD DOOR AND RADIATOR PANELS                                                        with the payload retention system or
+                                                            D                               were equipped with their own unique
+D   ELECTRICAL WIRE TRAY                                                                    retention systems. Attachment points
+                                                                                            in the payload bay were in 3.933 inch
+                                          B                                                 increments along the left and right
+
+
+
+
+                                                                                                                                                                                                                                               
+E   OBSS
+                                                                                            side longerons and along the bottom
+                                                                                            centerline. Of the potential 172 attach
+
+
+
+
+                                                                                                                                                                                                                                               
+F   RMS                                                                                     points on the longerons, 48 were
+                            E                                                               unavailable because of their proximity
+                                                                                            to spacecraft hardware.
+                                                                    A
+
+
+                                                                C
+
+
+                                                  F
+                                                                                                                        PAYLOAD RETRIEVAL USING THE RMS
+                                                                                                                                                                                                BRIDGE FITTINGS AND RETENTION MECHANISMS
+
+
+
+
+          SHOULDER JOINT                  ELBOW JOINT                   WRIST JOINT
+          PITCH: -2                       PITCH: +2, -160               PITCH: +120, -120
+          YAW: -180, +180                                               YAW: +120, -120
+                                                                        ROLL: +477°
+
+
+
+
+          REMOTE MANIPULATOR SYSTEM (RMS)
+
+
+
+                                                                                                                       1                                           2                                   3                             4
+
+                                                                                                         PAYLOAD DEPLOYMENT AND RETRIEVAL SYSTEM (PDRS)                                         RMS AND OBSS GRAPPLE AND UNBERTHING
+          ORBITER BOOM SENSOR SYSTEM (OBSS)
+
+
+
+
+                                                                                                   The payload deployment and retrieval system (PDRS) consisted of the hardware,
+                                                                                                   software, and interfaces required to remotely hold and control the movements of a
+                                                                                                   specified object, usually a payload, and to remotely observe or monitor objects or
+                                                                                                   activities.
+
+                                                                                                   The Remote Manipulator System (RMS) was installed on the port sill-longeron of the
+                                                                                                   orbiter payload bay for those missions which required it. The RMS was capable of
+                                                                                                   deploying or retrieving payloads weighing up to 65,000 pounds. The RMS could also
+                                                                                                   retrieve and deploy satellites, provide a mobile extension for extravehicular activity
+                                                                                                   (EVA), and be used as an inspection aid along with the orbiter boom sensor system
+                                                                                                   which allowed the crew to view the orbiter or payload’s surfaces through television
+                                                                                                   cameras.
+                                                                                                                                                                                                      POST ASCENT/PRE ENTRY INSPECTION
+
+
+
+
+                                                                                                        PAYLOAD BAY AND PDRS
+     PRIMARY JET PLUME
+
+     VERNIER JET PLUME
+
+
+
+
+                                                                                                                                                                                                                                     
+                                                                                                        RCS JET MANEUVERS
+
+
+
+
+                                                                                                                                                                                                                                     
+                                                                                                           FORWARD/AFT                                                              OMS ENGINE BURN
+
+
+                                                                                                                                                                                   PRIMARY JET PLUME
+
+                                                                                                                                                                                   VERNIER JET PLUME
+
+
+
+
+        FORWARD REACTION CONTROL SYSTEM (RCS)                                                                                                              ORBITAL MANEUVERING SYTEM (OMS)
+                                                                                                              PITCH                                                       &
+                                                                                                                                                           AFT REACTION CONTROL SYSTEM (RCS)
+
+                                                                                                                                MONOMETHYLHYDRAZINE             MONOMETHYLHYDRAZINE               AFT RIGHT
+                                                                FWD RCS                                                         TANK (FUEL)                     TANK (FUEL) *                     OMS POD (SHOWN)
+
+                                                                  PRIMARY         x14                                                                                                               OMS ENGINE     x1
+         HELIUM TANK                                              JETS
+                                                                  VERNIER         x2                                        HELIUM TANKS *                                                          RCS PRIMARY
+                                                                                                                                                                                                                   x12
+                                                                  JETS                                                                                                                              JET
+                                                                                                                                                                                                    RCS VERNIER
+                                                                                                                                                                                                                   x2
+                                                                                                                                                                                                    JET
+                                                                                                                      YAW
+                                                                                                                            OMS ENGINE
+     NITROGEN TANK                                              HELIUM TANK
+     (OXIDIZER)                                                                                                                                                                                NITROGEN TANK
+                                                                                                                                                                                               (OXIDIZER) *
+
+                                                      MONOMETHYLHYDRAZINE                                                                                                                      NITROGEN TANK
+                                                      TANK (FUEL)                                                                                                                              (OXIDIZER)
+
+                                                                                                                                                                                   HELIUM TANK
+                                                                                                                            * DENOTES RCS
+The orbiter’s RCS consisted of forward and aft control jets, propellant storage tanks, and                                  COMPONENTS                           RCS HOUSING
+distribution networks located in three vehicle modules: forward, left, and right. The forward module
+was contained in the nose area, forward of the cockpit windows. The left and right (aft) modules
+were located with the Orbital Maneuvering System (OMS) in the left and right OMS/RCS pods                     ROLL              The OMS provided propulsion for the Orbiter during the orbit phase of flight. The OMS is used for
+located on the sides of the vertical stabilizer. Each RCS consisted of high pressure gaseous                                    orbit insertion, orbit circulation, orbit transfer, rendezvous, and deorbit. Each OMS pod provided
+helium storage tanks, pressure regulation and relief systems, a fuel and oxidizer tank, a propellant                            more than 1,000 pounds of propellant to the RCS. Amounts available for crossfeed depended on
+distribution system, reaction control jets, and electrical jet and pod heaters.                                                 loading and number of OMS starts during the mission.
+
+
+
+
+                                                                                                       OMS AND RCS
+                                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                       
+                                                                                                                                                                               FRSI (FELT REUSABLE SURFACE
+                       A                                                                                                                                                       INSULATION - NOMEX FELT
+
+
+
+
+                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                               .20” THICK RTV SILICON
+
+
+
+
+                                                                                                                                                                                                                                                                                     
+                               ORBITER TPS:                                                                                                                                    ADHESIVE
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                −
+                       A       THERMAL PROTECTION SYSTEM                                                                                                                       ORBITER SHELL
+                                                                                                                                                                                                               KEY:
+                                                                                                                                                       FRSI - FLEXIBLE REUSABLE SURFACE
+                                                                                                                                                       INSULTATION DETAIL
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                 
+                               The thermal protection system (TPS) was a passive system that consisted                                                 SCALE: 1-1/2” = 1’-0”
+
+
+
+
+                                                                                                                                                                                                                                                                                   
+                               of various materials applied externally to the outer aluminum and
+                               graphite-epoxy skin of the Orbiter to prevent the skin from exceeding 350°
+                               F, primarily during Orbiter reentry.
+                                                                                                                                                                                      C9 COATED - CERAMIC COLLOIDAL
+                               The TPS materials were designed to be reusable for up to 100 missions                                INNER WOVEN GLASS                                 SILICA + HIGH PURITY SILICA FIBERS
+                               with routine refurbishment and maintenance. In addition to being durable                             LOWER TEMPERATURE
+
+
+
+
+                                                                                                                                                                                                                                                                            
+                               and designed to withstand high reentry temperatures these materials                                  FABRIC                                            SILICA THREAD SEWN
+                               could also withstand the extremely cold temperatures, around minus 250°
+                               F, they were exposed to in the space environment. Because the TPS was                                                                                  OUTER WOVEN SILICA HIGH -
+                               the outermost layer it also established the aerodynamic profile of the Or-                           .20” THICK RTV                                    TEMP FABRIC
+                               biter in addition to acting as the heat sink.                                                        SILICON
+                                                                                                                                                                                      LOW-DENSITY FIBROUS SILICA AND
+                                                                                                                                                                                      99.8% AMORPHOUS SILICA FIBERS
+                                                                                                                                                                                      1-2 MILS THICK
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                 
+                                                                                                              AFRSI TYPICAL
+                           B                                                                                  BLANKET SIZE          ORBITER SHELL
+                                                                                                                                                                                                               KEY:
+
+                                                    HRSI            ALUMINUM            A-286 BOLTS &               HRSI
+                                                                                                                                                       AFRSI - ADVANCED FLEXIBLE REUSABLE
+                                                                                                                                                       SURFACE INSULATION DETAIL
+
+
+
+
+                                                                                                                                                                                                                                                                                              
+                                                                    STRUCTURE           INCONEL BUSHINGS                           LEADING
+                                                                                                                                 EDGE SPAR             SCALE: 1-1/2” = 1’-0”
+                               INTERNAL
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                 
+                               INSULATION                                               COATED RCC
+                                                                                        LEADING EDGE
+                                                                                        PANEL                                                                                         WATERPROOFING INJECTION HOLE
+                               RCC, NOSE                     LANDING                                                             (INTERNAL
+                               CAP                           GEAR DOOR                                                         INSULATION                                             HRSI OR LSRSI TILE (COATED
+                                                                                        COATED
+                                                                                        RCC TEE                               NOT SHOWN)                                              LI-900 SILICA)
+                                                                                        SEAL                                                                                          FILLER BAR (COATED NOMEX FELT)
+                               RCC, TEE
+                               SEAL                                                                                                                                                   .0075 RTV 560 ADHESIVE
+                                                                                        INCONEL 718           A-286 BOLTS &           HRSI
+                                                         HRSI                           FITTINGS              INCONEL BUSHINGS
+                                                                                                                                                                                      STRAIN ISOLATOR PAD (NOMEX FELT)
+                                       NOSE SECTION A                                         WING SECTION B                                                                          ORBITER SHELL (ALUMINUM SKIN)
+BOTTOM/ TOP TPS COVER
+SCALE: 3/32” = 1’-0”                                                                                        KEY:                                                                                               KEY:
+                                       REINFORCED CARBON CARBON (RCC)                                                                                  HRSI/ LRSI = HIGH/ LOW TEMPERATURE                             LRSI
+                                       COVER DETAIL                                                                                                    REUSABLE SURFACE INSULATION DETAIL
+                                       SCALE: 3/4” = 1’-0”                                                                                             SCALE: 1-1/2” = 1’-0”
+                                                                                                                                                                                                                      HRSI
+
+
+
+
+                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                       
+                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                            
+FRONT TPS COVER                        PORT TPS COVER (TYP.)                                                                                         REAR TPS COVER
+SCALE: 3/32” = 1’-0”                   SCALE: 3/32” = 1’-0”                                                                                          SCALE: 3/32” = 1’-0”
+                                                ENVIRONMENTAL CONTROL                                                                                                                                ELECTRICAL
+                                                AND LIFE SUPPORT SYSTEMS                                                                                                                           POWER SYSTEMS
+
+
+
+
+      PRESSURE                          ATMOSPHERIC                                                                        SUPPLY &                                                                                                                               ELECTRICAL POWER
+                                                                                 ACTIVE THERMAL                                                    FUEL CELL                                        POWER REACTANTS
+
+
+
+
+                                                                                                                                                                                                                                                                                      
+      CONTROL                          REVITALIZATION                                                                     WASTE WATER                                                                                                                              DISTRIBUTION &
+                                                                                 CONTROL SYSTEM                                                  POWER PLANTS                                       AND DISTRIBUTION
+       SYSTEM                             SYSTEM                                                                            SYSTEM                                                                                                                                    CONTROL
+
+
+
+
+                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                        LO2
+                                                                                                                                                                                                        TANK
+                                                                                                                                                                                                        NO.5
+                                                                                                                                                                                                                   LO2
+THE PRESSURE CONTROL                  THE ATMOSPHERIC                        THE ACTIVE THERMAL                       THE SUPPLY AND WASTE                                                                        TANK
+                                                                                                                                                                                                 LH2
+                                                                                                                                                                                                                  NO.3
+SYSTEM MAINTAINS THE                  REVITALIZATION SYSTEM                  CONTROL SYSTEM                           WATER SYSTEM STORES                                                        TANK
+CREW COMPARTMENT AT                   USES AIR CIRCULATION                   CONSISTS OF TWO FREON                    WATER PRODUCED BY THE                                              LH2     NO.1
+                                                                                                                                                                                         TANK
+14.7 PSIA WITH A                      AND WATER COOLANT                      LOOPS THAT COLLECT                       FUEL CELLS FOR DRINKING,                                   LO2     NO.4
+BREATHABLE MIXTURE OF                 LOOPS TO REMOVE HEAT,                  WASTE HEAT FROM THE                      PERSONAL HYGIENE, AND                                      TANK
+                                                                                                                                                                                 NO.2
+OXYGEN AND NITROGEN.                  CONTROL HUMIDITY, AND                  ORBITER SYSTEMS AND                      ORBITER COOLING. THE                                FUEL                                                                                 *NOT TO SCALE
+NITROGEN IS ALSO USED                 CLEAN AND PURIFY CABIN                 TRANSFER THE HEAT                        WASTEWATER SYSTEM                                   CELL
+                                                                                                                                                                          NO.3
+TO PRESSURIZE THE                     AIR.                                   OVERBOARD.                               STORES CREW LIQUID
+SUPPLY AND                                                                                                            WASTE AND WASTEWATER                         FUEL
+                                                                                                                                                                   CELL
+WASTEWATER TANKS.                                                                                                     FROM THE HUMIDITY                            NO.2
+                                                                                                                      SEPARATOR. THE SYSTEM
+                                                                                                                      ALSO HAS THE CAPABILITY
+                                                                                                                                                                                                                                                      LO2
+                                                                                                                      TO DUMP SUPPLY AND                                                                                                              TANK
+                                                                                                                      WASTEWATER OVERBOARD.                                                                                                 LH2       NO.4
+                                                                                                                                                                                                                                            TANK
+                                                                                                                                                                                                                                  LH2       NO.3
+                                 N2                                                                                                                                                                                      LH2      TANK
+                                                                                                                                                                                                                         TANK     NO.5
+                                                                                                                                                                                                                         NO.1
+                                                                                                                                                                                                               LO2
+                                                                                                                                                                                                  FUEL         TANK
+                                                                                                                                                                                                  CELL         NO.1
+                                       WASTE                       SUPPLY                                                                                                                         NO.1
+                                        H 20                         H20
+
+
+
+
+                                                                                                                                                                                                 AUXILIARY POWER
+                    PRESSURE
+                    CONTROL
+                     SYSTEM
+
+
+
+
+                         O2/N2
+                                                                                                                                                   AUXILIARY                                                   FUEL                                                AUXILIARY POWER
+                                                                                                                                                  POWER UNIT                                                   TANK             HYDRAZINE                          UNIT CONTROLLER
+                                                                                                                                                                                                                                FUEL TANK
+                                                                                                                                                                                                                                NO.3               HYDRAZINE
+                                                           H 2O                                   FREON                                                                                                                                            FUEL TANK
+                                                                                                                                                                                                                                                   NO.2
+                 CABIN                                                                                                                              SSME GIMBAL
+                  AIR
+                                                                                                                                                    SSME CONTROL                 APU
+                                                                                                             HEAT                                                                NO. 3
+                                          AIR/H20                           H20 / FREON                                         TO                     VALVES
+                                                                                                          REJECTION                                                                                                                                       HYDRAZINE
+                                            HX                                   HX                                           SPACE
+                                                                                                           SYSTEMS                                                                                                                                        FUEL TANK
+                                                                                                                                                                                                                                                          NO.1
+                                                                                                                                                   AEROSURFACES
+
+                           CO2                             HEAT                                   HEAT
+                         REMOVAL                                                                                                                    ET UMBILICAL
+                                                          LOADS                                  LOADS
+                                                                                                                                                      RETRACT                            APU
+                                                                                                                                                                                         NO. 2
+
+                                        ATMOSPHERIC REVITALIZATION SYSTEM                 ACTIVE THERMAL CONTROL SYSTEM                             LANDING GEAR
+
+
+                                                                                                                                                    LANDING GEAR
+                                                                  CREW CABIN        PAYLOAD BAY                                                        BRAKES                                      APU                                                                *NOT TO SCALE
+                                                                                                                                                                                                   NO. 1
+                                                                                                                                                    NOSE WHEEL
+                                                                                                                                                     STEERING
+

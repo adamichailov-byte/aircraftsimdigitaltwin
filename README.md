@@ -30,9 +30,32 @@ npm run preview
 
 For ready-to-import runs, see [Example scenarios](examples/README.md). User guides are in [docs](docs/).
 
-## Host a live demo
+## Cabin feasibility study and Cabin Atlas
 
-This repository includes a GitHub Actions workflow that builds the app and publishes it to GitHub Pages whenever `main` is updated. To enable it, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The demo will be available at [adamichailov-byte.github.io/aircraftsimdigitaltwin](https://adamichailov-byte.github.io/aircraftsimdigitaltwin/) after the first successful deployment. GitHub Pages sites are public, even when the repository itself is private.
+The repository also contains the CPACS-based cabin feasibility study and its offline 3D demonstrator, **Cabin Atlas**, under [feasibility/](feasibility/).
+
+- Open [CabinAtlas.html](feasibility/Cabin3D/CabinAtlas.html) directly in a WebGL 2 browser. The page embeds its viewer, data and licences, and needs no server or network.
+- Read [Feasibility.md](feasibility/Feasibility.md) for the source-file assessment and [Cabin3D/README.md](feasibility/Cabin3D/README.md) for the viewer, passenger service unit, systems, manufacturing and air-distribution notes.
+- Rebuild and check the cabin work from `feasibility/Cabin3D`:
+
+```powershell
+npm.cmd ci
+node build.cjs
+node check-psu.mjs
+node check-exercise.mjs
+node test.cjs
+```
+
+Cabin Atlas is independent of the factory simulation and combines DLR CPACS example data with illustrative additions. Its layouts, systems, installation plans and hardware are not certified engineering or maintenance instructions.
+
+## Host live demos
+
+This repository includes a GitHub Actions workflow that builds the factory simulation and publishes it to GitHub Pages, together with the offline Cabin Atlas page, whenever `main` is updated. The published demos are:
+
+- [Factory assembly simulation](https://adamichailov-byte.github.io/aircraftsimdigitaltwin/)
+- [Cabin Atlas](https://adamichailov-byte.github.io/aircraftsimdigitaltwin/cabin-atlas/)
+
+GitHub Pages sites are public, even when the repository itself is private.
 
 ## What the model represents
 

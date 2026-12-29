@@ -1,0 +1,67 @@
+#startInstall,#sim .primary{background:#006f64;color:white;font-weight:600;padding:11px 16px}
+#startInstall{width:100%;margin-top:14px}
+#startInstall:hover,#sim .primary:hover{background:#00554e}
+#sim{padding:0;width:min(1230px,97vw);height:min(855px,95dvh);max-width:98vw;max-height:97dvh;border:none;border-radius:14px;box-shadow:0 18px 90px #001d3840}
+#sim::backdrop{background:#112936a8}
+#sim[open]{display:grid;grid-template-rows:auto 1fr}
+#sim .simHead{display:flex;gap:14px;align-items:center;padding:15px 20px;border-bottom:1px solid #dce4e7}
+#sim .simHead strong{font-size:18px}
+#sim .simHead small{flex:1}
+#sim button:disabled{opacity:.45;cursor:default}
+#sim .simBody{min-height:0;display:grid;grid-template-columns:286px minmax(0,1fr)}
+#sim nav{border-right:1px solid #dce4e7;overflow:auto;padding:18px 12px}
+#sim nav h3{margin:0 7px 8px}
+#sim progress{width:94%;margin:0 3% 10px;height:9px;accent-color:#00796f}
+#sim nav button{display:grid;grid-template-columns:28px 1fr;text-align:left;align-items:center;width:100%;font-size:13px;padding:10px 8px;gap:9px}
+#sim nav button b{border:1px solid #bdcdd4;border-radius:50%;display:grid;place-items:center;height:27px;font:600 12px Consolas,monospace}
+#sim nav button.done b{background:#006f64;border-color:transparent;color:white}
+#sim nav button small{display:block;margin-top:3px;font-size:11px}
+#sim .ready small{color:#00796f}
+#sim .simMain{display:grid;grid-template-rows:minmax(270px,1fr) auto;min-width:0;min-height:0;overflow:auto}
+#stage{position:relative;min-height:0;background:linear-gradient(#f1f6f8,#dce7ed)}
+#stage .simViews{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:3px;border-radius:8px;background:white;box-shadow:0 2px 12px #132b3d14;display:flex;white-space:nowrap;font-size:12px}
+#stage .simViews .active{background:#163c46;color:white}
+#stage output{position:absolute;bottom:10px;left:12px;background:#fffffff0;border-radius:5px;padding:7px 10px;font-size:12px;font-weight:600;color:#00695f;pointer-events:none}
+#stage output.blocked{color:#9d400c;background:#fff2dc}
+#sim .simPanel{padding:18px 22px;border-top:1px solid #dce4e7;max-height:38dvh;overflow:auto}
+#sim .simPanel h2{font-size:19px;margin-bottom:5px}
+#sim .simPanel p{font-size:14px;margin:4px 0 11px;color:#38505a}
+#sim .simActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#sim .simActions small{flex:1}
+#sim #warning{background:#fff1de;color:#863600}
+#sim .blocker{border-left:3px solid #b85212;border-radius:0;display:block;text-align:left;margin:4px 0;padding:5px 10px;color:#713304;background:#fff5e7;width:100%;font-size:13px}
+#sim .notice{color:#85400c;font-weight:600}
+#sim .simHead button{border:1px solid #dce4e7}
+@media(max-width:810px){
+ #sim .simHead{flex-wrap:wrap;padding:8px;gap:6px}
+ #sim .simHead small{display:none}
+ #sim .simHead strong{font-size:14px;flex:1}
+ #sim .simBody{display:flex;flex-direction:column}
+ #sim nav{flex:none;display:flex;gap:3px;padding:5px;overflow:auto}
+ #sim nav button{min-width:165px;font-size:12px}
+ #sim nav h3,#sim progress{display:none}
+ #sim .simMain{flex:1;grid-template-rows:minmax(220px,1fr) auto}
+ #sim .simPanel{padding:12px;max-height:43dvh}
+ #stage .simViews button{padding:7px}
+}
+.simBranch{margin:8px 6px;padding:10px;border-radius:6px;background:#e6f5f0;color:#164d46;font-size:13px}
+.assembly.progressMode{--dh:285px}
+#branches{display:grid;gap:4px;min-width:482px;padding:0 12px}
+#branches>div{display:grid;grid-template-columns:1.85fr repeat(7,1fr);gap:5px}
+#branches button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;background:#e5ebef;font-size:13px}
+#branches .picked,#branchWork .picked{outline:2px solid #142e3a;outline-offset:-2px}
+#branches .installed,#branchWork .installed{background:#d0e6ff;color:#164c83}
+#branches .ready,#branchWork .ready{background:#ffe3b4;color:#6e3900}
+#branches .connected,#branchWork .connected{background:#c1eee3;color:#00594c}
+#branches button:hover,#branchWork button:hover{box-shadow:inset 0 0 0 2px #26786f}
+#branches small,#branchWork small{color:inherit;font-size:11px}
+#branchWork button{display:grid;width:100%;grid-template-columns:auto 1fr;gap:4px;margin-bottom:4px;text-align:left;font-size:13px;background:#f1f5f7}
+#branchWork button small:nth-child(2){text-align:right}
+#branchWork button small:nth-child(3){grid-column:1/-1}
+#clearCabin{margin-top:15px;font-size:12px;color:#893c1a}
+.key{display:flex;gap:14px;justify-content:center;font-size:12px;padding:9px;min-width:470px}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:#9dafbb}
+.key span:nth-child(2):before{background:#2978bc}
+.key span:nth-child(3):before{background:#e88619}
+.key span:nth-child(4):before{background:#008974}
+@media(max-width:810px){#sim .simBranch{min-width:200px;margin:0}#sim .simHead strong{font-size:12px}#sim .simHead button{padding:6px}}
