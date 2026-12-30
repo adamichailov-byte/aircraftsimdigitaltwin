@@ -12,7 +12,7 @@ const html=readFileSync('template.html','utf8').replace('</style>',()=>['install
  try{
    const page=await browser.newPage({viewport:{width:1280,height:720}})
    await page.route('**/CabinAtlas.html',route=>route.fulfill({body:html,contentType:'text/html'}))
-   await page.goto(pathToFileURL('CabinAtlas.html').href)
+   await page.goto(pathToFileURL('CabinAtlas.html').href,{timeout:120000})
    const result=await page.evaluate(()=>{
      const {explorer,renderer,cam,model,T}=window.sceneCheck
      const {state,objects,routes,lookup}=explorer.geometry
@@ -131,6 +131,34 @@ const html=readFileSync('template.html','utf8').replace('</style>',()=>['install
        renderer.render(explorer.world,cam)
        calls.push({shape,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles})
      }
+     // Every combination must show the union, including shared devices and
+     // the controller's power link when only communication is selected.
+     const keys=['power','data','air','call','oxygen']
+     const enabled=key=>explorer.graph.membership.get(key)&&keys.some(k=>state.systems.has(k)&&explorer.graph.membership.get(key).has(k))
+     const present=key=>lookup.get(key).some(g=>g.visible&&g.parent.visible)
+     state.amount=0
+     state.shape='Cutaway'
+     for(let mask=1;mask<32;mask++){
+       state.systems=new Set(keys.filter((key,i)=>mask&(1<<i)))
+       explorer.geometry.apply()
+       const drawn=new Set()
+       for(const {mesh} of routes.values()){
+         if(!mesh.visible)continue
+         for(const segment of mesh.userData.segments.slice(0,mesh.count)){
+           for(const e of segment.edges)drawn.add(e.id)
+         }
+       }
+       for(const e of explorer.graph.edges){
+         const expected=e.points&&(state.systems.has(e.system)||state.systems.has(e.secondary))
+         fail(drawn.has(e.id)===!!expected,'System filter '+mask+' '+e.id)
+       }
+       for(const key of ['PDU','SEB-7L','IFE-7A','USB-7A','AP-F','PACK','VENT-7B','CALL-7A','READ-7B','MASK-7A','DOOR-7L','PSU-7R']){
+         fail(present(key)===!!enabled(key),'Equipment filter '+mask+' '+key)
+       }
+       fail(!present('mainDeck_row7L')&&!present('carpet'),'Unrelated furnishings')
+     }
+     state.systems.clear()
+     explorer.geometry.apply()
      // Compare rendered assembled paths across scopes, then exercise both
      // banks through the complete separation cycle with the pocket fixed.
      state.amount=0

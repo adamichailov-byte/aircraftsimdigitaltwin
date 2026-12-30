@@ -224,13 +224,14 @@ dialog#notes p strong{color:#253f4b}
   <section id="workspaceView" aria-label="Cabin workspace">
     <div id="viewbar">
       <nav id="subnav" aria-label="Workspace views">
-        <div class="tabgroup active" data-space="systems" role="tablist" aria-label="Systems views">
-          <button id="passenger" data-mode="systems" class="active" role="tab" aria-selected="true">All systems</button>
-          <button id="power" data-mode="systems" data-focus="power" role="tab" aria-selected="false">Electrical power</button>
-          <button id="entertainment" data-mode="systems" data-focus="data" role="tab" aria-selected="false">Entertainment and connectivity</button>
-          <button id="environmental" data-mode="systems" data-focus="air" role="tab" aria-selected="false">Environmental control</button>
-          <button id="communication" data-mode="systems" data-focus="call" role="tab" aria-selected="false">Cabin communication</button>
-          <button id="oxygen" data-mode="systems" data-focus="oxygen" role="tab" aria-selected="false">Emergency oxygen</button>
+        <div class="tabgroup active" data-space="systems" role="group" aria-label="Systems views">
+          <button id="passenger" data-mode="systems" class="active" aria-pressed="true">Cabin</button>
+          <button id="allSystems" data-mode="systems" data-focus="all" role="checkbox" aria-checked="false">All systems</button>
+          <button id="power" data-mode="systems" data-focus="power" role="checkbox" aria-checked="false">Electrical power</button>
+          <button id="entertainment" data-mode="systems" data-focus="data" role="checkbox" aria-checked="false">Entertainment and connectivity</button>
+          <button id="environmental" data-mode="systems" data-focus="air" role="checkbox" aria-checked="false">Environmental control</button>
+          <button id="communication" data-mode="systems" data-focus="call" role="checkbox" aria-checked="false">Cabin communication</button>
+          <button id="oxygen" data-mode="systems" data-focus="oxygen" role="checkbox" aria-checked="false">Emergency oxygen</button>
           <button id="electrical" data-mode="electrical" hidden role="tab" aria-selected="false">Electrical power</button>
         </div>
         <div class="tabgroup" data-space="engineering" role="tablist" aria-label="Engineering views">
@@ -314,7 +315,7 @@ dialog#notes p strong{color:#253f4b}
   <div class="notesBody">
     <p><strong>Using the workspace.</strong> The top bar switches between Systems, Engineering and Manufacturing. Each workspace remembers its last subview: returning to Manufacturing, for example, restores whichever of Task planning or Cabin progress you used last.</p>
     <p><strong>Engineering.</strong> 3D model, Plan and Walk inspect the CPACS cabin layout. Walk starts near the aft galley facing forward; drag to look and use W/S or the scroll wheel to move along the aisle. Structure opens the partial structural example. Select objects in the view or explorer; double-click to focus. Teal marks the selection, and Show links highlights one hop; blue marks directly linked objects. Selecting an Instance of relationship shows other occurrences.</p>
-    <p><strong>Systems.</strong> All systems shows the cabin. Choose a system to highlight its equipment and routes. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
+    <p><strong>Systems.</strong> Cabin shows the aircraft. Turn on one or more systems to see their equipment and routes together. All systems turns every system on or off. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
     <p><strong>Electrical.</strong> The Electrical view is a fictional single-line example. Select a light to trace its supply or distribution equipment and highlight downstream loads. Cable routes, hardware and lengths are illustrative. Return paths and protection are omitted. Installation plan opens the corresponding task in Manufacturing.</p>
     <p><strong>Passenger services.</strong> Each overhead passenger service unit groups two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Orbit around the unit to inspect its air, lighting, call and oxygen connections. Trace actions open the existing air or electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p>
     <p><strong>Manufacturing.</strong> Task planning is a fictional planning example only. Supports and local hinged covers are illustrative. In Access detail, the indicator tests the sight line from the camera to one cable point against the cover only; it is not a clearance or inspection certification. Orange marks parts involved in the selected task. Prerequisites and successors explain why the order matters; the operations list is an index, not a mandatory sequence. Start installation runs the illustrative light and harness exercise.</p>

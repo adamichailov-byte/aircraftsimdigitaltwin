@@ -24,7 +24,16 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
  for(const name of layers)state.layers.add(name)
  state.layers.add('Electrical equipment')
  state.layers.add('Environmental equipment')
- const allowed=key=>!state.layers.has(key)
+ state.systems=new Set()
+ const systemLayers=new Set(['Shell','Floor','Furnishings'])
+ const hiddenLayers=()=>state.systems.size?systemLayers:state.layers
+ const allowed=key=>!hiddenLayers().has(key)
+ const belongs=key=>{
+   const membership=graph.membership.get(key)
+   if(!membership)return false
+   for(const system of state.systems)if(membership.has(system))return true
+   return false
+ }
  const objects=new Map()
  const lookup=new Map()
  function register(g,key,layer,offset){
@@ -129,8 +138,7 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
      return shift
    }
    for(const [medium,{mesh,items,layer}] of routes){
-     const active=inspection?enabled(layer)||filter!=='both'||part==='loom':
-       allowed(layer)||state.focus==='power'&&medium==='power'||state.focus==='air'&&layer==='Ducts'||state.focus==='data'&&medium==='data'||state.focus==='call'&&medium==='call'||state.focus==='oxygen'&&['oxygen','release'].includes(medium)
+     const active=inspection?enabled(layer)||filter!=='both'||part==='loom':allowed(layer)
      mesh.count=0
      const tint=new T.Color(media[medium][1])
      for(const s of items){
@@ -145,14 +153,14 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
            if(s.section&&host&&s.section.owner==='deck')return false
            return true
          }
-         if(state.focus&&e.system!==state.focus&&e.secondary!==state.focus)return false
+         if(state.systems.size&&!state.systems.has(e.system)&&!state.systems.has(e.secondary))return false
          if(state.isolate&&![e.source,e.target,e.cable].some(k=>state.isolate.has(k)))return false
          return true
        })
        if(!eligible.length)continue
        const e=eligible[0],section=s.section
        const colored=active&&(!inspection||selected.has(e))
-       if(!colored&&(!section||section.owner==='deck'||!pairs[e.physical.host].visible))continue
+       if(!colored&&(!section||section.owner==='deck'||!pairs[e.physical.host].visible||!inspection&&state.systems.size))continue
        let a,b
        if(section){
          if(!shifts.has(e))shifts.set(e,new Map())
@@ -215,7 +223,7 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
    for(const [g,{key}] of objects){
      if(g.isMesh||model.psu.rows[key]&&!g.children[0]?.isMesh)continue
      const host=model.systems.devices[key]?.host
-     const on=selected.has(key)||key===preview||selected.has(host)||preview===host||selected.has(g.parent.name)||state.focus&&graph.membership.get(key)?.has(state.focus)
+     const on=selected.has(key)||key===preview||selected.has(host)||preview===host||selected.has(g.parent.name)||belongs(key)
      const meshes=g.isMesh?[g]:g.children
      for(const m of meshes){
        if(!m.material?.emissive)continue
@@ -244,17 +252,18 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
      const near=key.endsWith(side===1?'1':'-1')&&(side===-1||!key.endsWith('-1'))
      const cut=shape==='Cutaway'&&shell&&(near||key==='ends'||key.startsWith('roof'))
      const showGroup=selected.has(key)||selected.has(g.parent.name)||selected.has(g.children[0]?.name)
-     const focused=state.focus&&graph.membership.get(key)?.has(state.focus)
-     const contains=g.children.some(child=>graph.membership.get(child.name)?.has(state.focus))
+     const focused=belongs(key)
+     const contains=g.children.some(child=>belongs(child.name))
      const obscuresSeats=shape==='Cutaway'&&layer==='Overhead services'&&g.parent===services&&Math.sign(initial.z)===side
      const show=showGroup||focused||contains
-     const visible=allowed(layer)||show||layer==='Electrical equipment'&&allowed('Wiring')||layer==='Environmental equipment'&&allowed('Ducts')
+     const filtered=state.systems.size>0
+     const equipmentLayer=['Electrical equipment','Entertainment equipment','Environmental equipment','Overhead services'].includes(layer)
+     const visible=filtered?
+       allowed(layer)&&(!equipmentLayer||show):
+       allowed(layer)||show||layer==='Electrical equipment'&&allowed('Wiring')||layer==='Environmental equipment'&&allowed('Ducts')
      const isolated=state.isolate&&!state.isolate.has(key)&&!state.isolate.has(g.parent.name)&&!g.children.some(c=>state.isolate.has(c.name))
      g.visible=visible&&!cut&&!isolated&&!state.hidden.has(key)&&(!obscuresSeats||show)&&(!stowed||show)
-     if(layer==='Floor'&&(state.focus||!allowed('Wiring')&&!allowed('Furnishings')))g.visible=false
-     if(state.focus&&['Furnishings','Shell','Entertainment equipment','Overhead services'].includes(layer)&&!show){
-       g.visible=layer==='Shell'&&key==='carpet'&&allowed(layer)
-     }
+     if(layer==='Floor'&&!filtered&&!allowed('Wiring')&&!allowed('Furnishings'))g.visible=false
      g.position.copy(initial).addScaledVector(offset,amount)
    }
    routeLayout(amount)
@@ -319,7 +328,7 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
    const p=box.getCenter(v(0,0,0))
    look(p,v(.55,.58,1).normalize(),Math.max(1.8,box.getSize(v(0,0,0)).length()*2.3))
  }
- return {state,apply,fit,pick,pickRoute,focus,lookup,objects,routes,guides,
+ return {state,hiddenLayers,apply,fit,pick,pickRoute,focus,lookup,objects,routes,guides,
    inspect(edges,host,amount,filter,part,enabled){
      routeLayout(amount,{selected:new Set(edges),host,filter,part,enabled})
    },show(on){

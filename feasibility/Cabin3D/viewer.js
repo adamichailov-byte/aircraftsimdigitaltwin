@@ -211,7 +211,8 @@ function setMode(next){
  }
  for(const group of document.querySelectorAll('#subnav .tabgroup'))group.classList.toggle('active',group.dataset.space===space)
  for(const b of document.querySelectorAll('#subnav [data-mode]')){
-   const on=b.dataset.mode===mode&&(mode!=='systems'||(b.dataset.focus||'')===(explorer.geometry.state.focus||''))
+   if(b.dataset.mode==='systems')continue
+   const on=b.dataset.mode===mode
    b.classList.toggle('active',on)
    b.setAttribute('aria-selected',String(on))
  }
@@ -495,7 +496,7 @@ resize();setMode('systems')
 
 $('#viewbar').prepend($('#workspace'))
 ui=interfaceControls(model,explorer,cam,controls,{
- get mode(){return mode},get selectedSystem(){return explorer.geometry.state.focus},get space(){return workspaceFor(mode)},operation(key){assembly.selectTask(current,key);update()},status:id=>cabin.status(id),get current(){return current},setMode,select,fit,redraw(){dirty=true},
+ get mode(){return mode},get space(){return workspaceFor(mode)},operation(key){assembly.selectTask(current,key);update()},status:id=>cabin.status(id),get current(){return current},setMode,select,fit,redraw(){dirty=true},
  reset(){current=baseSelection='mainDeck_row7L';setMode('orbit');ui.sync()},
  preview(id){
    if(mode==='systems'){

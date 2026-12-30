@@ -20,7 +20,7 @@ Use Python 3.12, Node.js 24 and Edge. From this directory run npm.cmd ci, then n
 
 Open the workspace menu beside the Cabin Atlas title. Choose a workspace to restore its most recent view. The menu stays open with that workspace’s views until you choose one, click outside or press Escape.
 
-- **Systems** opens in All systems. Choose Electrical power, Entertainment and connectivity, Environmental control, Cabin communication or Emergency oxygen. Components can appear in several systems.
+- **Systems** opens in Cabin. Check any combination of Electrical power, Entertainment and connectivity, Environmental control, Cabin communication and Emergency oxygen. All systems selects all five. Select it again to clear the checks. Cabin returns to the aircraft view. Shared equipment stays visible while any selected system uses it.
 - **Engineering** includes 3D model, Plan, Walk and Structure.
 - **Manufacturing** includes Task planning and Cabin progress. The tray shows task precedence or the branch progress board.
 
@@ -73,7 +73,7 @@ Successful steps are stored in localStorage under cabin-atlas.ra52.installations
 
 ## Systems workspace
 
-CabinAtlas.html opens in Systems → All systems. Choose a connection in a screen inspector to trace power or wired data. Clear trace returns to the combined view. Select a device on the aircraft, in the explorer, or on a power or data path. Use Parts to find a device, or More to open Screen 7A. Double-click a seatback display or choose Explode seat pair to separate the two displays, charging ports and under-seat unit from their host. The Pull apart slider changes display offsets only. Assemble restores deck coordinates, and Fit recentres the view. A–D identify backrests from left to right. They are not passenger viewing assignments.
+CabinAtlas.html opens in Systems → Cabin. Choose a connection in a screen inspector to trace power or wired data. Clear trace returns to the combined view. Select a device on the aircraft, in the explorer, or on a power or data path. Use Parts to find a device, or More to open Screen 7A. Double-click a seatback display or choose Explode seat pair to separate the two displays, charging ports and under-seat unit from their host. The Pull apart slider changes display offsets only. Assemble restores deck coordinates, and Fit recentres the view. A–D identify backrests from left to right. They are not passenger viewing assignments.
 
 The systems.py builder writes aircraft.json systems.devices and systems.links. The 170 device records include 32 existing lighting and distribution devices. The lighting wire objects are represented as links with their original cable IDs. These counts overlap the base model. Host identifiers refer to original CPACS double-seat modules. Other hardware and topology are fictional. The generated passenger service paths illustrate plausible routing corridors. They are schematic and unsuitable for installation decisions. Power and data are independent directed relationships. Data arrows trace the local content distribution path, not the full directionality of network traffic. No Internet gateway, capacity, load, redundancy or radio coverage is simulated.
 

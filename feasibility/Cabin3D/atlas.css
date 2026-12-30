@@ -34,6 +34,16 @@ header>*{pointer-events:auto}
 #viewbar.open .tabgroup{display:none}
 #viewbar.open button[hidden]{display:none}
 #viewbar.open #subnav .tabgroup button{min-height:38px}
+#viewbar.open #subnav button[role=checkbox]{display:flex;align-items:center;gap:10px}
+#viewbar.open #subnav button[role=checkbox]:before{
+ content:"";float:none;flex:none;width:16px;height:16px;border:1px solid #8493ad;
+ border-radius:4px;display:grid;place-items:center;font-size:13px;line-height:1
+}
+#viewbar.open #subnav button[aria-checked=true]:before{content:"✓";background:#385ac2;border-color:#a9bfff}
+#viewbar.open #subnav button[aria-checked=mixed]:before{content:"−";background:#385ac2;border-color:#a9bfff}
+#viewbar.open #subnav #allSystems{font-weight:600;border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+#viewbar.open #subnav .tabgroup button[role=checkbox].active{background:#385ac22e}
+#viewbar.open #subnav .tabgroup button[role=checkbox]:hover{background:#ffffff18}
 #info .fittingList,#info .contextLinks{display:grid;grid-template-columns:1fr;gap:0}
 #info .fittingList button,#info .contextLinks button{background:transparent;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;min-height:32px;width:100%}
 #info .fittingList button:after,#info .contextLinks button:after{content:"›";float:right;color:var(--muted)}

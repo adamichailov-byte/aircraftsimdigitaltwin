@@ -503,9 +503,6 @@ export function systems(model,groups,context,cam,look,redraw,interior,renderer,c
    draw();fit()
  }
  return {world,installed,pick,select,enter,fit,geometry,graph,
-   systemFocus(key){
-     if(devices[id]){medium=['power','data'].includes(key)?key:'both';draw()}
-   },
    layers(){
      if(psu.root.visible)return ['Overhead services','Rear connections']
      if(air.root.visible)return ['Furnishings','Air equipment','Ducts']

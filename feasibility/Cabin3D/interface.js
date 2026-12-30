@@ -64,7 +64,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    return b
  }
  function snapshot(){
-   return {focus:state.focus,mode:app.mode,id:app.mode==='systems'?explorer.id:app.current,component:key(),group:category,
+   return {systems:new Set(state.systems),mode:app.mode,id:app.mode==='systems'?explorer.id:app.current,component:key(),group:category,
      camera:cam.position.clone(),target:controls.target.clone(),scroll:tree.scrollTop,
      systemView:explorer.snapshot(),
      browser,path:[...path],query,context,spread:$('#spread').value,paths:document.body.classList.contains('paths')}
@@ -131,26 +131,22 @@ export function interfaceControls(model,explorer,cam,controls,app){
    }
  }
  function system(key){
-   if(app.mode==='systems'&&key===(state.focus||'')&&key===''&&explorer.id)return
-   const group=systems.find(g=>g.key===key)
+   if(!key&&app.mode==='systems'&&!state.systems.size)return
    remember()
    changing=true
-   state.focus=key
+   if(key==='all'){
+     if(state.systems.size===systems.length)state.systems.clear()
+     else for(const system of systems)state.systems.add(system.key)
+   }else if(!key)state.systems.clear()
+   else if(state.systems.has(key))state.systems.delete(key)
+   else state.systems.add(key)
    state.isolate=null
    category=null
    context=null
-   const keep=app.mode==='systems'&&explorer.id&&group?.members.some(n=>n.id===active)
    if(app.mode!=='systems')app.setMode('systems')
-   if(explorer.id&&!keep)explorer.select('')
-   if(keep)explorer.systemFocus(key)
+   if(explorer.id)explorer.select('')
    changing=false
    sync()
-   if(group&&parts.matches('.open')&&!keep){
-     browser='Systems'
-     path=[]
-     query=input.value=''
-     openGroup(group)
-   }
  }
  function group(g){
    if(g){
@@ -291,15 +287,21 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(!manufacturing()&&browser==='Tasks')browser='Systems'
    active=id
    controls.maxPolarAngle=app.mode==='systems'&&explorer.isPSU?Math.PI:Math.PI*.92
-   if(app.mode==='systems'){
-     for(const b of all('#subnav [data-mode="systems"]')){
-       const on=(b.dataset.focus||'')===(state.focus||'')
-       b.classList.toggle('active',on)
-       b.setAttribute('aria-selected',String(on))
-     }
+   const activeSystems=systems.filter(g=>state.systems.has(g.key))
+   const count=activeSystems.length
+   const combined=count===systems.length
+   for(const b of all('#subnav [data-mode="systems"]')){
+     const key=b.dataset.focus
+     const on=app.mode==='systems'&&(!key?!count:key==='all'?combined:state.systems.has(key))
+     b.classList.toggle('active',on)
+     if(key)b.setAttribute('aria-checked',key==='all'&&count&&!combined?'mixed':String(on))
+     else b.setAttribute('aria-pressed',String(on))
    }
    const label=$('#viewMenu')
-   label.innerHTML='<strong>'+$('#workspace .active').textContent+'</strong><small>'+$('#subnav .tabgroup.active button.active').textContent+'</small>'
+   const view=app.mode==='systems'&&count?
+     (combined?'All systems':count===1?activeSystems[0].title:count+' systems'):
+     $('#subnav .tabgroup.active button.active').textContent
+   label.innerHTML='<strong>'+$('#workspace .active').textContent+'</strong><small>'+view+'</small>'
    $('#sectionTools').hidden=!overview()
    $('#layerButton').hidden=false
    $('#frame').hidden=false
@@ -316,11 +318,12 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(active!==state.reveal)state.reveal=null
    if(!overview()&&!context)app.applyLayers()
    if(overview()&&!context){
-     const selected=systems.find(g=>g.key===state.focus)
+     geometry.highlight(category?.members.map(n=>n.id)||[])
+     const selected=activeSystems[0]
      const caption=$('#caption')
      const note=caption.querySelector('.systemNote')||document.createElement('span')
      note.className='systemNote'
-     note.textContent=selected?selected.title+' · '+selected.members.length+' parts':''
+     note.textContent=count>1?view:selected?selected.title+' · '+selected.members.length+' parts':''
      const legend=caption.querySelector('.routeLegend')||document.createElement('div')
      legend.className='routeLegend'
      legend.replaceChildren()
@@ -335,7 +338,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
      if(!note.parentElement)caption.append(note)
      caption.classList.toggle('focused',!!selected)
      panel(inspector,false)
-     geometry.highlight(category?.members.map(n=>n.id)||[])
    }else{
      if(context){
        const host=app.space==='engineering'&&model.nodes[app.current]&&app.current===(item.host||item.row?.host||item.pair)
@@ -450,7 +452,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(!old){panel(parts,true);return}
    restoring=true
    changing=true
-   state.focus=old.focus
+   state.systems=old.systems
    if(app.mode!==old.mode)app.setMode(old.mode)
    if(old.mode==='systems'){
      explorer.select(old.id,false,old.component)
@@ -531,7 +533,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  const layerPanel=$('#layerList')
  function layers(){
    const names=overview()?['Shell','Floor','Furnishings','Overhead services','Entertainment equipment','Electrical equipment','Environmental equipment',...routeLayers]:app.mode==='systems'?explorer.layers():app.layers()
-   const hidden=overview()?state.layers:app.mode==='systems'&&explorer.scope==='pair'?state.seatLayers:state.localLayers
+   const hidden=overview()?geometry.hiddenLayers():app.mode==='systems'&&explorer.scope==='pair'?state.seatLayers:state.localLayers
    layerPanel.innerHTML='<div class="paneTitle"><strong>Layers</strong><button class="close" aria-label="Close layers">×</button></div>'
    layerPanel.querySelector('button').onclick=()=>pop(null)
    const actions=document.createElement('div')
@@ -550,7 +552,8 @@ export function interfaceControls(model,explorer,cam,controls,app){
    button(actions,'Reset',()=>{
      names.forEach(n=>hidden.delete(n))
      state.reveal=null
-     if(overview())for(const name of [...routeLayers,'Electrical equipment','Environmental equipment'])hidden.add(name)
+     if(overview()&&state.systems.size)for(const name of ['Shell','Floor','Furnishings'])hidden.add(name)
+     else if(overview())for(const name of [...routeLayers,'Electrical equipment','Environmental equipment'])hidden.add(name)
      apply()
    })
    if(overview()){
@@ -604,7 +607,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    }
  })
  document.addEventListener('click',e=>{
-   if(e.target.closest('#subnav'))pop(null)
+   if(e.target.closest('#subnav')&&!e.target.closest('[data-focus]'))pop(null)
    if(e.target.closest('#info,#systemMap,#diagram,#sequence')&&!e.target.closest('.contextLinks')&&e.target.closest('button,g')&&!e.target.closest('.member')){
      const before=snapshot()
      setTimeout(()=>{
