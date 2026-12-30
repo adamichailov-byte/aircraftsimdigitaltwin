@@ -31,14 +31,21 @@ export function interfaceControls(model,explorer,cam,controls,app){
  }
  function frameSpace(){
    const w=innerWidth,h=innerHeight
-   const left=parts.matches('.open')?parts.getBoundingClientRect().right:0
-   const right=inspector.matches('.open')?w-inspector.getBoundingClientRect().left:0
+   const left=parts.matches('.open')&&parts.offsetWidth?parts.getBoundingClientRect().right:0
+   const right=inspector.matches('.open')&&inspector.offsetWidth?w-inspector.getBoundingClientRect().left:0
    const mobile=w<=760&&h>520
    const bottom=mobile&&(left||right)?h-(left?parts:inspector).getBoundingClientRect().top:0
    const dx=mobile?0:(left-right)/2
-   const dy=mobile?-bottom*.39:-h*.035
+   let dy=mobile?-bottom*.39:-h*.035
    const factor=mobile?1:Math.min(1,Math.max(.34,(w-left-right-32)/w))
-   const scale=mobile&&bottom?.85:left||right?factor:1
+   let scale=mobile&&bottom?.85:left||right?factor:1
+   const map=$('#systemMap')
+   if(app.mode==='systems'&&explorer.id&&map.offsetHeight){
+     const room=map.getBoundingClientRect().top
+     const top=h<520?48:78
+     dy=(top+room-h)/2
+     scale=Math.min(scale,Math.max(.24,(room-top-16)/(.71*h)))
+   }
    cam.setViewOffset(w,h,(w-w/scale)/2-dx/scale,(h-h/scale)/2-dy/scale,w/scale,h/scale)
    app.redraw()
  }
@@ -59,6 +66,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  function snapshot(){
    return {focus:state.focus,mode:app.mode,id:app.mode==='systems'?explorer.id:app.current,component:key(),group:category,
      camera:cam.position.clone(),target:controls.target.clone(),scroll:tree.scrollTop,
+     systemView:explorer.snapshot(),
      browser,path:[...path],query,context,spread:$('#spread').value,paths:document.body.classList.contains('paths')}
  }
  function remember(){
@@ -273,6 +281,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    const label=app.mode==='manufacturing'?'Task precedence':app.mode==='progress'?'Cabin progress':'Connections'
    tray.textContent=on?'Close '+label.toLowerCase():label
    tray.setAttribute('aria-expanded',String(on))
+   frameSpace()
  }
  function sync(){
    if(changing)return
@@ -316,7 +325,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
      legend.className='routeLegend'
      legend.replaceChildren()
      for(const [type,{mesh}] of geometry.routes){
-       if(!mesh.visible||!mesh.count)continue
+       if(!mesh.visible||!mesh.count||!mesh.userData.colored)continue
        const text=document.createElement('span')
        text.textContent=({power:'Power',data:'Data',call:'Call',release:'Release',supply:'Supply',return:'Return',oxygen:'Oxygen'})[type]
        text.style.setProperty('--route','#'+media[type][1].toString(16))
@@ -443,7 +452,10 @@ export function interfaceControls(model,explorer,cam,controls,app){
    changing=true
    state.focus=old.focus
    if(app.mode!==old.mode)app.setMode(old.mode)
-   if(old.mode==='systems')explorer.select(old.id,false,old.component)
+   if(old.mode==='systems'){
+     explorer.select(old.id,false,old.component)
+     explorer.restore(old.systemView)
+   }
    else app.select(old.id)
    browser=old.browser
    path=old.path
@@ -519,7 +531,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  const layerPanel=$('#layerList')
  function layers(){
    const names=overview()?['Shell','Floor','Furnishings','Overhead services','Entertainment equipment','Electrical equipment','Environmental equipment',...routeLayers]:app.mode==='systems'?explorer.layers():app.layers()
-   const hidden=overview()?state.layers:state.localLayers
+   const hidden=overview()?state.layers:app.mode==='systems'&&explorer.scope==='pair'?state.seatLayers:state.localLayers
    layerPanel.innerHTML='<div class="paneTitle"><strong>Layers</strong><button class="close" aria-label="Close layers">×</button></div>'
    layerPanel.querySelector('button').onclick=()=>pop(null)
    const actions=document.createElement('div')
@@ -574,6 +586,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    layerPanel.append(actions)
  }
  state.localLayers=new Set()
+ state.seatLayers=new Set(['Wiring','Data network'])
  input.addEventListener('input',()=>{
    query=input.value.trim()
    treeList()
@@ -607,6 +620,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(popup&&!e.target.closest('#viewbar,#viewMenu,#more,#options,#layerList,#layerButton,#sliceTools,[data-shape]'))pop(null)
  },true)
  $('#scopeSelect').addEventListener('change',sync)
+ new ResizeObserver(frameSpace).observe($('#systemMap'))
  window.addEventListener('resize',frameSpace)
  frameSpace()
  sync()

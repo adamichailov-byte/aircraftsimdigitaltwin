@@ -1,3 +1,4 @@
+import {combine} from './mesh.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -34,15 +35,30 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
    root.add(g)
    g.name=n.id
    g.position.copy(xyz(n.center))
-   const c=returnPart(n)?back:supply
-   switch(n.kind){
+   const c=returnPart(n)?0x706b86:0x627f93
+   if(n.kind==='Seat vents'&&cache.has('gasper')){
+     const m=cache.get('gasper').clone()
+     m.material=m.material.clone()
+     m.userData.base=m.material.color.clone()
+     g.add(m)
+   }else switch(n.kind){
      case 'Seat vents':
-       box(g,0xe7eff3,.192,.03,.226,0,.019)
-       tube(g,0x536875,.075,.025,-.004)
-       tube(g,0xd0dfe6,.062,.03,-.022)
-       tube(g,0x1c3344,.045,.018,-.041)
-       tube(g,0x86b6bd,.022,.014,-.052)
-       tube(g,c,.047,.068,.058)
+       tube(g,0x394c59,.081,.022,.002)
+       tube(g,0xa2b3bf,.074,.014,-.011)
+       tube(g,0x3b4d59,.067,.013,-.019)
+       const ball=mesh(g,'gasper-ball',()=>new T.SphereGeometry(.058,24,16),0xd3d9dc,0,-.016)
+       ball.scale.y=.85
+       tube(g,0x7b8f99,.049,.019,-.052)
+       for(let i=0;i<16;i++){
+         const angle=i*Math.PI/8
+         const grip=mesh(g,'grip',()=>new T.BoxGeometry(.008,.015,.006),0xb1bec5,.048*Math.cos(angle),-.052,.048*Math.sin(angle))
+         grip.rotation.y=-angle
+       }
+       tube(g,0x263741,.039,.011,-.062)
+       tube(g,0x101c25,.032,.005,-.068)
+       tube(g,0x41576a,.024,.004,-.071)
+       tube(g,0x687c86,.047,.058,.061)
+       tube(g,0x334552,.04,.017,.088)
        break
      case 'Diffusers':
        box(g,0xd2e2eb,.26,.077,.116)
@@ -70,6 +86,7 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
        tube(g,c,.083,.145).rotation.z=Math.PI/2
        for(const x of [-.068,.068])tube(g,0x536b80,.088,.017).rotation.z=Math.PI/2
    }
+   if(n.kind==='Seat vents'&&!cache.has('gasper'))cache.set('gasper',combine(g,g.children.slice()))
    if(isOutlet(n)){
      const copy=g.clone()
      for(const m of copy.children)m.material=m.material.clone()

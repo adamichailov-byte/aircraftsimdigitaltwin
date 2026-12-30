@@ -85,9 +85,24 @@ The existing lighting exercises remain in Manufacturing. The passenger systems d
 
 Engineering → Walk starts near the aft galley facing forward. Drag to look around and use W/S to move along the aisle. The enclosed walk view includes curved overhead bins, handles, row markers, window surrounds, ceiling coves, cabin trim, furnishings and screen faces. The cutaway views omit the roof and near wall for access.
 
-In Systems select a display and choose Explode seat pair. Select a physical layer in 3D or use the eight assembly buttons. Lower trays and Stow trays pivot the two tables. Move the slider to zero to see the assembled pair. The electrical traces are logical overlays, separate from the illustrative physical loom. Each entry in aircraft.json interior.modules has a host-derived ID and related devices where applicable. The 208 entries describe pairs of parts or assemblies, not individual manufactured parts.
+In Systems select a display and choose Explode seat pair. Select a physical layer in 3D or use the eight assembly buttons. Lower trays and Stow trays pivot the two tables. Move the slider to zero to see the assembled pair. The physical jackets and electrical traces share the same route samples. Each entry in aircraft.json interior.modules has a host-derived ID and related devices where applicable. The 208 entries describe pairs of parts or assemblies, not individual manufactured parts.
 
 The model preserves CPACS equipment placement and uses original demonstration detailing. It is not an airframer cabin, an approved layout, a fit study or a validated motion simulation. Bins, labels and windows are visual context, not individually tracked equipment. See BACKLOG.md for deferred work.
+
+### Seat and cabin inspection
+
+Open **Parts**, search for **7A**, and choose **Screen 7A**. Choose **Electrical power** or **Wired data** for the upstream path. **Explode seat pair** opens a close view of the host. Set **Pull apart** to zero, then choose **Seat harness** in Physical assemblies. The inner leg cover shifts aside and the upholstery and back shell become translucent. Orbit from the front and below to see the foot, input plugs and electronics box. Move behind the seat to see the retained output harness, the short USB branch and the two display connections. Choose the harness again to close it. Use **Layers** to show one medium at a time. **Lower trays** moves the tables around their pivots and leaves the pockets fixed.
+
+In **Whole**, the exterior and inner liner follow the same sampled transverse profile. The widest part of the inner liner is about 1.46 m from the centreline. The shoulder accommodates the service ducts and the crown is about 2.17 m above the deck. The section uses a display thickness of roughly 85 mm at the window belt. Openings follow the actual seat stations and avoid the door surrounds. The unit spacing preserves the larger gap between rows 7 and 8. **Sliced** at X 7.29 m shows the section near row 7. The section plane exposes the cut faces of individual parts.
+
+The seat pair uses a low-resolution profile in the cabin and a denser version in the local view. Both use the same station positions and socket locations. The model uses local canvas textures and original graphics. The cabin is an illustrative segment of the fictional RA-52. The rail extensions, shrouds, sleeves, connector faces, routing corridors, appliance details and service offsets are visual assumptions. See [routing coverage](ROUTING.md) for the measurements and limitations.
+
+Visual references for proportions, material transitions and fitting details
+
+- [Aviation Week, Mark Nensel’s E190-E2 demonstration cabin gallery](https://aviationweek.com/gallery-flying-embraers-e190-e2-demonstration-aircraft)
+- [RECARO R3 economy seat](https://www.recaro-as.com/en/aircraft-seats/economy-class/r3.html)
+- [Dschwen, airplane overhead controls](https://commons.wikimedia.org/wiki/File:Airplane_overhead_controls.jpg)
+- [Astronics cabin reading lights](https://www.astronics.com/product?productgroup=Lighting+Systems&subproduct=reading+lights)
 
 ## Air distribution
 
@@ -101,7 +116,7 @@ The air.py builder writes aircraft.json air.units (192 components) and air.ducts
 
 In Parts choose Passenger service units, or click a PSU fitting in Engineering → Walk. Each of the 26 overhead assemblies is anchored to a CPACS double-seat pair and combines two air vents, two reading lights, two attendant call buttons and two oxygen masks behind a shared hinged cover. Seat labels follow the CPACS layout; for example, PSU-7L serves seats 7A and 7B.
 
-The psu.py builder writes aircraft.json psu.rows (26), psu.parts (211) and psu.links (237). Select a fitting in 3D, in the explorer, or in the path strip below the viewport. Orbit the assembly to see its service side. Fit restores the oblique view. The local runs show air, lighting power, the call circuit and oxygen. Stow masks and Show masks rotate the shared cover, and Explode separates the individual fittings. These short local runs are illustrative and do not replace the routed systems in the Air distribution or Electrical views.
+The psu.py builder writes aircraft.json psu.rows (26), psu.parts (211) and psu.links (237). Select a fitting in 3D, in the explorer, or in the path strip below the viewport. Orbit the assembly to see its service side. Fit restores the oblique view. The service side shows the plenum, lighting and call leads, release connection and oxygen hoses. Stow masks and Show masks rotate the shared cover, and Explode separates the individual fittings. These short local runs are illustrative and do not replace the routed systems in the Air distribution or Electrical views.
 
 Each fitting follows a logical path:
 

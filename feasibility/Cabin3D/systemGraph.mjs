@@ -1,3 +1,5 @@
+import {psuRoute} from './psuPath.mjs'
+import {seatPath,rounded} from './seatPath.mjs'
 export const functions={
  power:['Electrical power','#ffc078','Distribution, lighting and power feeds to passenger equipment.'],
  data:['Entertainment and connectivity','#83baff','Seatback displays, media equipment and the wired network.'],
@@ -28,6 +30,11 @@ export function systemGraph(model){
      points.set(s.mask,[x+.27,side,z])
    })
  }
+ const rows=new Map()
+ for(const r of Object.values(model.psu.rows)){
+   rows.set(r.lid,r)
+   for(const seat of r.seats)for(const k of Object.values(seat))rows.set(k,r)
+ }
  const edges=[]
  const membership=new Map()
  function include(id,key){
@@ -47,10 +54,31 @@ export function systemGraph(model){
      if(link.route){
        edge.points=link.route
        edge.provenance='Existing modeled route'
+     }else if(source==='psu'&&medium!=='houses'&&(rows.has(a)||rows.has(b))){
+       const row=rows.get(a)||rows.get(b)
+       const {world,kind}=psuRoute(edge,row)
+       edge.service={host:row.id,kind}
+       if(kind==='mask'){
+         edge.points=world
+         edge.provenance='Illustrative route'
+       }else if(kind==='lamp'){
+         const [x,y,z]=points.get(a)
+         const [u,v,w]=world[0]
+         edge.points=[points.get(a),[x,y,z-.09],[u,y,z-.09],[u,v,z-.09],...world]
+         edge.provenance='Illustrative route'
+       }else{
+         const [x,y,z]=world[0]
+         const lane=Math.sign(y)*(kind==='lid'?1.26:1.14)
+         const run=[[.12,lane,1.72],[x,lane,1.72],[x,y,1.72]]
+         edge.points=kind==='lid'?[...run,...world]:[...world.reverse(),...run.reverse()]
+         edge.boundary=kind==='lid'?a:b
+         edge.provenance='Illustrative route to boundary'
+       }
      }else if(medium!=='houses'){
        const start=points.get(a),end=points.get(b)
        if(start&&end){
-         edge.points=illustrative(edge,start,end,devices)
+         edge.physical=seatPath(edge,devices,model.nodes)
+         edge.points=edge.physical?.points||illustrative(edge,start,end)
          edge.provenance='Illustrative route'
        }else if(start||end){
          // Stop at an open routing boundary. The controller has no deck location.
@@ -67,6 +95,7 @@ export function systemGraph(model){
      edges.push(edge)
    }
  }
+ splitTrunks(edges)
  // The communication equipment is also powered. Keep the feed in both views.
  for(const e of edges)if(e.medium==='power'&&['ATT','CALL-CTRL'].includes(e.target)){
    include(e.source,'call')
@@ -89,23 +118,48 @@ export function systemGraph(model){
  return {nodes,points,edges,membership,trace}
 }
 
-function illustrative(e,a,b,devices){
+function illustrative(e,a,b){
  const [x,y,z]=a,[u,v,w]=b
  const data=e.medium==='data'
- if(e.medium==='oxygen')return [a,[x,v,z],b]
- if(e.target.startsWith('READ-'))return [a,[u,y,z],[u,v,z],[u,v,w+.11],b]
- if(devices[e.source]?.host){
-   const lane=u-.08-(data?.022:0)
-   return [a,[lane,y,z],[lane,v,z],[lane,v,w],[u,v,w]]
- }
- if(e.target.startsWith('SEB-')||e.target.startsWith('ZONE-')){
-   const floor=-.19-(data?.045:0)
-   const lane=Math.sign(v)*(data?1.06:1.12)
-   return [a,[x,y,floor],[x,lane,floor],[u,lane,floor],[u,v,floor],b]
+ if(e.target.startsWith('ZONE-')){
+   const sign=Math.sign(v)
+   const height=data?1.86:1.94
+   const riser=data?1.23:1.31
+   const station=data?1.17:1.45
+   return rounded([a,[station,y,height],[station,sign*riser,height],
+     [station,sign*riser,-.19],[u,sign*riser,-.19],[u,v,-.19],b],.07)
  }
  const top=data?1.95:2.02
  const lane=data?-.3:-.22
  return [a,[x,y,top],[x,lane,top],[u,lane,top],[u,v,top],b]
+}
+
+// Insert the actual takeoff stations into each overlapping longitudinal
+// deck span. This preserves the original direction and per-link identity.
+function splitTrunks(edges){
+ const groups=new Map()
+ for(const e of edges){
+   const deck=e.physical?.sections[0]
+   if(deck?.owner!=='deck')continue
+   const key=e.source+e.medium
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push(e)
+ }
+ for(const group of groups.values()){
+   const spans=[]
+   for(const edge of group){
+     const deck=edge.physical.sections[0]
+     const i=deck.points.findIndex((p,j)=>j&&p[0]!==deck.points[j-1][0]&&p[1]===deck.points[j-1][1]&&p[2]===deck.points[j-1][2])
+     if(i>0)spans.push({edge,deck,i,a:deck.points[i-1],b:deck.points[i]})
+   }
+   const stations=[...new Set(spans.flatMap(({a,b})=>[a[0],b[0]]))].sort((a,b)=>a-b)
+   for(const {edge,deck,i,a,b} of spans){
+     const splits=stations.filter(x=>x>Math.min(a[0],b[0])&&x<Math.max(a[0],b[0]))
+     if(a[0]>b[0])splits.reverse()
+     deck.points.splice(i,0,...splits.map(x=>[x,a[1],a[2]]))
+     edge.points=edge.physical.points=edge.physical.sections.flatMap((s,j)=>s.points.slice(j?1:0))
+   }
+ }
 }
 
 // Identical runs share one segment. Each branch retains its original edge ID.
@@ -116,8 +170,10 @@ export function segmentsFor(edges){
    for(let i=1;i<edge.points.length;i++){
      const a=edge.points[i-1],b=edge.points[i]
      if(a.every((n,j)=>n===b[j]))continue
-     const key=[edge.medium,...[a.join(','),b.join(',')].sort()].join('|')
-     if(!map.has(key))map.set(key,{a,b,edges:[]})
+     const section=edge.physical?.sections.find(s=>s.points.includes(b))
+     const owner=section?.owner
+     const key=[edge.medium,owner,section?.flex,owner==='deck'?'deck':edge.physical?.host,edge.service?.host,...[a.join(','),b.join(',')].sort()].join('|')
+     if(!map.has(key))map.set(key,{a,b,edges:[],section})
      map.get(key).edges.push(edge)
    }
  }

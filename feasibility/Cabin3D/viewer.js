@@ -76,7 +76,16 @@ function build(m){
  }else if(m.kind==='Seats')return seatPair(g)
  else if(['Galleys','Lavatories'].includes(m.kind)){
    const gal=m.kind==='Galleys'
-   box(g,light,0,h/2,0,w,h,d,.05)
+   box(g,light,0,h/2+.035,0,w,h-.07,d,.065)
+   box(g,0x526574,0,.041,0,w-.084,.082,d-.084,.018)
+   for(const side of [-1,1]){
+     const z=side*(d/2+.002)
+     box(g,0xb5c3cf,0,h*.49,z,w-.081,h-.177,.017,.008)
+     box(g,0x8f9eaa,0,h*.31,z+side*.008,w-.083,.009,.007,.003)
+     box(g,0x718290,0,h*.64,z+side*.008,w-.083,.009,.007,.003)
+     box(g,0x4e5f6e,.2,h*.57,z+side*.008,.124,.042,.012,.006)
+     box(g,0xa4b2bf,.2,h*.57,z+side*.016,.096,.024,.009,.004)
+   }
    const side=x<5?1:-1
    const cols=gal?Math.round(d/.48):1
    for(let k=0;k<cols;k++){
@@ -104,9 +113,11 @@ function build(m){
        box(g,0x60bebc,side*(w/2+.056),1.34,v+.23,.012,.037,.084)
      }
    }
-   box(g,0x638599,0,h-.12,0,w+.005,.05,d+.008)
+   box(g,0x738b9a,0,h-.12,0,w+.005,.039,d+.008,.012)
+   box(g,0xdbe2e2,0,h-.092,0,w+.018,.022,d+.02,.009)
  }else if(m.kind==='Doors'){
-   box(g,0xb6c8cf,0,h/2,0,w,h,d,.03)
+   box(g,0x748695,0,h/2,0,w+.028,h+.026,d+.019,.032)
+   box(g,0xb6c8cf,0,h/2,0,w,h,d+.026,.03)
    box(g,dark,0,h*.70,0,.234,.31,d+.013,.037)
    box(g,0xbbe4ee,0,h*.70,0,.19,.263,d+.02,.04)
    box(g,0x657a85,0,h*.36,0,w*.56,.104,d+.044,.02)
@@ -300,7 +311,7 @@ function update(){
      }
      mat.depthTest=!(adj&&structural(n)&&mode!=='structure');o.renderOrder=mat.depthTest?0:3
      mat.color.set(mat.userData.initial)
-     if(sel||adj)mat.color.lerp(new T.Color(sel?0x00aa88:0x238bec),.84)
+     if((sel||adj)&&mode!=='walk')mat.color.lerp(new T.Color(sel?0x00aa88:0x238bec),.84)
    }
  }
  enclosed.visible=mode==='walk'&&!solo
@@ -422,7 +433,7 @@ function hit(e){
  const targets=Object.values(groups).filter(g=>g.visible&&(!isSystem(mode)||model.nodes[g.name].system))
  function pick(dx,dy,objects){
    ray.setFromCamera({x:2*(e.clientX+dx-r.left)/r.width-1,y:1-2*(e.clientY+dy-r.top)/r.height},cam)
-   const hit=ray.intersectObjects(objects,true).find(hit=>hit.object.visible)
+   const hit=ray.intersectObjects(objects,true).find(hit=>hit.object.visible&&hit.object.parent.visible)
    if(mode==='walk'&&enclosed.visible&&explorer.installed.visible){
      const vent=explorer.walkPick(ray)
      if(vent&&(!hit||vent.distance<hit.distance))return vent.object.parent.name
