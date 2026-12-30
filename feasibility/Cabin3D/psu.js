@@ -9,9 +9,11 @@ const V=(...v)=>new T.Vector3(...v)
 export function passengerUnits(model,world,installed,air,cam,look,redraw,button,select,fitExternal){
  const {rows,parts,links}=model.psu
  const nodes={...parts,...model.air.units,...model.systems.devices,...rows}
+ let visible=()=>true
  const root=new T.Group(),walk=new T.Group(),pieces={},base=new T.Group()
  world.add(root);installed.add(walk);root.visible=false
- let row,chosen,opened=true,spread=0,filter='',rear=false,seatIndex=0
+ let isolated=false
+ let row,chosen,opened=true,spread=0,seatIndex=0
  const geometry=new Map()
  function mesh(g,k,make,c,x,y,z){
    if(!geometry.has(k))geometry.set(k,make())
@@ -62,7 +64,6 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
    disc(call,0x146caa,0,-.011,0,.031,.012)
    // Raised bell icon on each blue switch.
    disc(call,0xffffff,0,-.018,0,.012,.002)
-   box(call,0xffffff,0,-.019,.006,.023,.003,.013,.001)
    box(call,0xffffff,0,-.019,.013,.033,.003,.004,.001)
    disc(call,0xffffff,0,-.019,.018,.003,.003)
    for(const m of call.children.slice(2))m.position.z*=-1
@@ -128,12 +129,14 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
  function layout(){
    for(const [name,g] of Object.entries(pieces)){
      g.name=keyFor(row,name)
+     g.visible=!isolated||chosen===row.id||g.name===chosen
      if(name.startsWith('vent')){
        const [x,y,z]=nodes[g.name].center
        g.position.set(x-row.center[0],z-row.center[2],y-row.center[1])
      }
      if(name==='lid')g.rotation.z=opened?1.91:0
      if(name.startsWith('mask'))g.visible=opened
+     g.visible&&=visible(name.startsWith('run')?'Rear connections':'Overhead services',g.name)
      if(name!=='panel'&&!name.startsWith('run')){
        const side=name.endsWith('0')?-1:1
        g.position.y=name==='source'?.14+.115*spread:name==='lid'?-.01-.12*spread:-spread*.12
@@ -159,8 +162,7 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
  }
  function fit(){
    const distance=Math.max(1.29,1.72/cam.aspect)
-   if(rear)return look(V(0,.08,0),V(.25,1,.67).normalize(),distance+spread*.3)
-   look(V(0,opened?-.104:0,0),V(.18,-1,.69).normalize(),distance+spread*.27)
+   look(V(0,opened?-.055:.045,0),V(.48,-.79,.84).normalize(),distance+spread*.27)
  }
  function pick(ray,walking=false){
    const hit=ray.intersectObjects(walking?walk.children:base.children.filter(g=>g.visible),true)[0]
@@ -173,28 +175,6 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
    const b=button(el,title,()=>select(r.id,false,key),chosen===key)
    b.dataset.psu=key;b.title=nodes[key].title
  }
- function tree(value){
-   filter=value
-   const el=$('#tree')
-   el.replaceChildren()
-   for(const r of Object.values(rows).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))){
-     const list=keys(r).filter(k=>[k,nodes[k].title,r.id,r.title].join(' ').toLowerCase().includes(filter))
-     if(!list.length)continue
-     const d=document.createElement('details')
-     d.open=!!filter||r===row
-     d.innerHTML='<summary>'+r.id.replace('PSU-','Seat pair ')+'<small>'+list.length+'</small></summary>'
-     link(d,r.id,'Whole assembly',r)
-     for(const k of list)link(d,k,undefined,r)
-     el.append(d)
-   }
-   if(!el.childElementCount)el.textContent='No matching passenger units'
-   const d=el.querySelector('details[open]')
-   if(d&&!filter){
-     const pane=el.parentElement,top=pane.querySelector('.paneTop').getBoundingClientRect().height
-     const p=pane.getBoundingClientRect(),r=d.querySelector('summary').getBoundingClientRect()
-     pane.scrollTop+=r.top-p.top-top
-   }
- }
  function path(key,type){
    const edges=type==='air'?model.air.ducts.filter(e=>e.circuit==='supply'):
      [...model.systems.links,...links].filter(e=>e.medium===type)
@@ -204,38 +184,34 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
    while((e=edges.find(e=>e.source===ids.at(-1)))&&type==='call')ids.push(e.target)
    return ids
  }
- function draw(r,key,value,amount){
-   if(row!==r)seatIndex=0
+ function draw(r,key,amount){
+   if(row!==r){seatIndex=0;isolated=false}
    row=r;chosen=key||r.id;spread=amount;root.visible=true
    const index=r.seats.findIndex(s=>Object.values(s).includes(chosen))
    if(index>=0)seatIndex=index
-   const switchSide=chosen===r.source&&!rear||chosen.startsWith('MASK-')&&rear
-   if(switchSide)rear=!rear
    if(chosen.startsWith('MASK-'))opened=true
-   layout();tree(value)
-   if(switchSide)fit()
+   layout()
    const n=nodes[chosen],info=$('#info'),map=$('#systemMap')
    const s=r.seats.find(s=>Object.values(s).includes(chosen))
    info.innerHTML='<h3>'+r.id+' · '+r.seats.map(s=>s.seat).join(' / ')+'</h3><h2>'+n.title+'</h2><code>'+chosen+'</code><p>'+(n.role||'Select a fitting to follow its system path. The panel serves both seats below it.')+'</p><div class="sysActions"></div>'
    const actions=info.querySelector('.sysActions')
-   button(actions,rear?'Passenger side':'Rear connections',()=>{
-     rear=!rear
-     draw(r,chosen===r.source||chosen.startsWith('MASK-')?r.id:chosen,filter,spread);fit()
-   }).id='psuRear'
-   if(rear)info.insertAdjacentHTML('beforeend','<div class="psuKey"><b>Air</b><b>Lighting</b><b>Call</b><b>Oxygen</b></div>')
+   button(actions,isolated?'Show all':'Isolate',()=>{
+     isolated=!isolated
+     draw(r,chosen,spread)
+   })
    button(actions,opened?'Stow masks':'Show masks',()=>{
      opened=!opened
-     draw(r,chosen.startsWith('MASK-')?r.lid:chosen,filter,spread);fit()
+     draw(r,chosen.startsWith('MASK-')?r.lid:chosen,spread)
    }).id='toggleMasks'
    if(s?.vent===chosen||s?.lamp===chosen){
      const dest=s.vent===chosen?s.vent:r.light
      button(actions,s.vent===chosen?'Trace ductwork':'Trace lighting',()=>{select(dest);fitExternal()}).id='psuTrace'
    }
-   const list=document.createElement('div');list.className='peer'
+   const list=document.createElement('div');list.className='peer fittingList'
    list.innerHTML='<h3>In this assembly</h3>'
    for(const k of keys(r))link(list,k)
    info.append(list)
-   info.insertAdjacentHTML('beforeend','<hr><p>'+model.psu.basis+'</p>')
+   info.insertAdjacentHTML('beforeend','<details><summary>Assembly notes</summary><p>'+model.psu.basis+'</p></details>')
    map.innerHTML='<div class="mapTop"><strong>Passenger services · '+r.id.slice(4)+'</strong><div></div></div>'
    link(map.querySelector('.mapTop div'),r.id,'All services')
    function line(label,ids,cls='data'){
@@ -271,5 +247,25 @@ export function passengerUnits(model,world,installed,air,cam,look,redraw,button,
    $('#status').innerHTML='26 passenger units · 52 seats <span>Illustrative assembly · CPACS seat layout</span>'
  }
 
- return {root,draw,tree,fit,pick,explode(v){spread=v;layout()},reset(){opened=true;rear=false;seatIndex=0},get chosen(){return chosen}}
+ function overviewUnits(){
+   return walk.children.map((unit,i)=>{
+     const group=unit.clone()
+     const r=Object.values(rows)[i]
+     group.name=r.id
+     for(const name of ['source','mask0','mask1']){
+       const part=pieces[name].clone()
+       part.name=keyFor(r,name)
+       if(name.startsWith('mask'))part.visible=false
+       group.add(part)
+     }
+     for(const s of r.seats){
+       const vent=air.vent(s.vent)
+       const p=nodes[s.vent].center
+       vent.position.set(p[0]-r.center[0],p[2]-r.center[2],p[1]-r.center[1])
+       group.add(vent)
+     }
+     return group
+   })
+ }
+ return {root,draw,fit,pick,overviewUnits,setVisibility(fn){visible=fn},explode(v){spread=v;layout()},reset(){opened=true;isolated=false;seatIndex=0},get chosen(){return chosen}}
 }

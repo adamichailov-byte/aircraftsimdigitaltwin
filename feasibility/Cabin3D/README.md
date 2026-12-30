@@ -14,21 +14,23 @@ This importer targets the included example pair. It assumes symmetric double-sea
 
 ## Rebuild and test on Windows
 
-Use Python 3.12, Node.js 24 and Edge. From this directory run npm.cmd ci, then node build.cjs. The build regenerates aircraft.json and bundles viewer.js into template.html. Run node test.cjs for headless Edge interaction checks and screenshots. Tests use software WebGL and a fixed viewport. They cover canvas picking, workspace transitions, subview memory, selection and saved progress.
+Use Python 3.12, Node.js 24 and Edge. From this directory run npm.cmd ci, then node build.cjs. The build regenerates aircraft.json and bundles viewer.js into template.html. Run node test.cjs for the offline interaction and saved-progress tests and node layout.cjs for the local HTTP, search, geometry and responsive checks. Both use Playwright Core and software WebGL. If Edge is unavailable, set ATLAS_CHROMIUM to the path of an installed Chromium executable. Test screenshots go to the temporary output directory outside the checkout.
 
 ## Workspaces and navigation
 
-The header switches between three workspaces. Each workspace owns a small set of views, shown as tabs in the bar above the 3D viewport:
+Open the workspace menu beside the Cabin Atlas title. Choose a workspace to restore its most recent view. The menu stays open with that workspace’s views until you choose one, click outside or press Escape.
 
-- **Systems**: Passenger systems and Electrical. The view bar also holds the Example view list, scope, Explode slider, Fit and Assemble.
-- **Engineering**: 3D model, Plan, Walk and Structure. The view bar holds Show links, zoom, Fit view and Reset; Access detail appears when hardware detail is available.
-- **Manufacturing**: Task planning and Cabin progress. The view bar holds Access detail for the selected task, zoom, Fit view and Reset.
+- **Systems** opens in All systems. Choose Electrical power, Entertainment and connectivity, Environmental control, Cabin communication or Emergency oxygen. Components can appear in several systems.
+- **Engineering** includes 3D model, Plan, Walk and Structure.
+- **Manufacturing** includes Task planning and Cabin progress. The tray shows task precedence or the branch progress board.
 
-Each workspace remembers its last subview. Leaving Cabin progress for another workspace and returning to Manufacturing restores Cabin progress, and the highlighted workspace always matches the active view. Selecting an electrical or structural object from the explorer can change view, and the header follows that change. Reset and Esc return to Engineering → 3D model. Saved cabin progress is independent of navigation.
+The initial view is the assembled cabin cutaway. Drag to orbit, right-drag to pan, and scroll to zoom. Fit frames the view. In Walk, drag to look and use W/S or scroll to move. Press / to open Parts, type a name, ID or seat such as 7A, and use the arrow keys and Enter to select. Use Systems to browse functional groups or Assemblies to find a seat row or overhead unit. Select a group to see its members in Parts and use the parent link to go back. Search covers the whole cabin. In Manufacturing, Tasks lists the plans for each part and offers a status filter in Cabin progress. A component without linked work has an explicit message. Engineering can show a related seat pair when the selected fitting has no separate mesh. Select a fitting in the model or the inspector and open Connections for the system path. Back returns to the preceding selection. Escape closes open controls and panels before returning to Engineering.
+
+Whole shows the illustrative exterior sleeve, including window positions and end boundaries. Cutaway exposes the interior. Sliced clips the model at the indicated deck station. Along cabin moves the plane in X, and Across cabin moves it in Y. Reverse side changes which half is visible. The slider separates the cabin layers at overview scope and individual fittings in local views. Layers lists the geometry available in the current view. Turn on Wiring for power, Data network for wired data, and Ducts for supply and return. Hide Floor and Furnishings to see the underfloor routes. Call signals, Oxygen supply and Release signals have separate controls. Select a route to see its endpoints and provenance. See [routing coverage](ROUTING.md) for counts and assumptions. Show all restores visibility and Reset restores the defaults. Systems only hides the shell and furnishings in the cabin overview. A hidden selection can be temporarily revealed in the inspector. The overview and detailed views remember separate visibility settings. More provides camera presets, a Screen 7A shortcut, reassembly and reset. These controls change the display only. The sleeve and offsets are illustrative and the section is uncapped. The cabin progress record retains its original storage key.
 
 ## Electrical view
 
-Choose Systems → Electrical, or select any light from the explorer. The view opens a cutaway with 26 fixtures above the 26 double-seat modules. Left and right branches split between rows 7 and 8. This is an original example, not wiring extracted from CPACS.
+Choose Systems → Electrical power and select a light to open its lighting schematic. Select the distribution unit to explore its power branches. The view opens a cutaway with 26 fixtures above the 26 double-seat modules. Left and right branches split between rows 7 and 8. This is an original example, not wiring extracted from CPACS.
 
 - Select a fixture in 3D or the diagram. Teal is the selected element. Orange highlights the route back to the supply, plus any downstream loads. Trace only removes unrelated geometry. Fit view restores context.
 - The inspector lists the path in supply order. Select any cable or box there, in 3D, or on the schematic. The four junctions feed 7, 6, 7 and 6 lights. Selecting the PDU includes every load. Reach the corresponding seat through Above row.
@@ -59,7 +61,7 @@ Choose Perform step for a suggested order, or select any task on the left and tr
 
 The 3D transitions illustrate state changes. Installation checks are simulated acknowledgements. This exercise is fictional and provides no aircraft installation instructions or inspection approvals.
 
-Run node check-exercise.mjs to verify the 26 plans and node test.cjs for the browser workflow. Run node check-psu.mjs to verify every passenger service assembly. The data model and precedence edges in aircraft.json remain authoritative for these example plans. exercise.mjs handles exercise state and installation.js renders the interactive view.
+Run node check-routing.mjs for connection coverage and node check-geometry.cjs for scene alignment. Run node check-exercise.mjs to verify the 26 plans and node test.cjs for the browser workflow. Run node check-psu.mjs to verify every passenger service assembly. The data model and precedence edges in aircraft.json remain authoritative for these example plans. exercise.mjs handles exercise state and installation.js renders the interactive view.
 
 ## Shared cabin progress
 
@@ -71,9 +73,9 @@ Successful steps are stored in localStorage under cabin-atlas.ra52.installations
 
 ## Systems workspace
 
-CabinAtlas.html opens in Systems → Passenger systems. Select a device on the aircraft, in the explorer, or on a power or data path. The Example view list switches between Passenger services, Air distribution, Seatback IFE, USB-C power, Wi-Fi access point, Cabin lighting and the PDU; choosing any other device shows Custom selection. Double-click a seatback display or choose Explode seat pair to separate the two displays, charging ports and under-seat unit from their host. The Explode slider changes display offsets only. Assemble restores deck coordinates, and Fit recentres the view. A–D identify backrests from left to right. They are not passenger viewing assignments.
+CabinAtlas.html opens in Systems → All systems. Choose a connection in a screen inspector to trace power or wired data. Clear trace returns to the combined view. Select a device on the aircraft, in the explorer, or on a power or data path. Use Parts to find a device, or More to open Screen 7A. Double-click a seatback display or choose Explode seat pair to separate the two displays, charging ports and under-seat unit from their host. The Pull apart slider changes display offsets only. Assemble restores deck coordinates, and Fit recentres the view. A–D identify backrests from left to right. They are not passenger viewing assignments.
 
-The systems.py builder writes aircraft.json systems.devices and systems.links. The 170 device records include 32 existing lighting and distribution devices. The lighting wire objects are represented as links with their original cable IDs. These counts overlap the base model. Host identifiers refer to original CPACS double-seat modules. Other hardware and topology are fictional. The passenger service paths are schematic, not routed harnesses. Power and data are independent directed relationships. Data arrows trace the local content distribution path, not the full directionality of network traffic. No Internet gateway, capacity, load, redundancy or radio coverage is simulated.
+The systems.py builder writes aircraft.json systems.devices and systems.links. The 170 device records include 32 existing lighting and distribution devices. The lighting wire objects are represented as links with their original cable IDs. These counts overlap the base model. Host identifiers refer to original CPACS double-seat modules. Other hardware and topology are fictional. The generated passenger service paths illustrate plausible routing corridors. They are schematic and unsuitable for installation decisions. Power and data are independent directed relationships. Data arrows trace the local content distribution path, not the full directionality of network traffic. No Internet gateway, capacity, load, redundancy or radio coverage is simulated.
 
 Choose the PDU or cabin switch, then Trace dependents. Immediate outputs appear as lines. Downstream counts and highlighting follow every hop of the selected relationship type. This reports connectivity, not a prediction of aircraft failure. A display has a power dependency through the PDU and a content dependency through the switch. The charging outlet has only the power dependency. Wi-Fi access points have a separate power feed and a wired uplink. Their presence is not required for wired seatback playback in this model.
 
@@ -89,7 +91,7 @@ The model preserves CPACS equipment placement and uses original demonstration de
 
 ## Air distribution
 
-In Systems choose Air distribution from the Example view list, or click an outlet in Engineering → Walk. Focus frames the selected component. Select another outlet, a duct, or a path button to follow the network. A picked supply segment selects its downstream fitting. A picked return segment selects its upstream fitting. Orange indicates the traced network, blue the remaining supply, and purple the remaining return. Cones indicate flow direction. Use Isolate path and Hide seats to see the complete route without obstructions. Explode separates the overhead and underfloor equipment while maintaining connectivity.
+In Parts choose Air distribution, or click an outlet in Engineering → Walk. Focus frames the selected component. Select another outlet, a duct, or a path button to follow the network. A picked supply segment selects its downstream fitting. A picked return segment selects its upstream fitting. Orange indicates the traced network, blue the remaining supply, and purple the remaining return. Cones indicate flow direction. Use Isolate path and Hide seats to see the complete route without obstructions. Pull apart separates the overhead and underfloor equipment while maintaining connectivity.
 
 For example, VENT-7A and VENT-7B share BOX-7L with DIF-7L. SUP-L feeds 26 personal outlets. MIX feeds all 52. GR-7L connects the row to the underfloor return, with recirculation through COL → FILTER → FAN → MIX and an exhaust branch from COL to OUT. Air passes through shared cabin space between outlets and grilles. A row association does not imply that all air from a vent enters the nearest grille.
 
@@ -97,9 +99,9 @@ The air.py builder writes aircraft.json air.units (192 components) and air.ducts
 
 ## Passenger service units
 
-In Systems choose Passenger services from the Example view list, or click a PSU fitting in Engineering → Walk. Each of the 26 overhead assemblies is anchored to a CPACS double-seat pair and combines two air vents, two reading lights, two attendant call buttons and two oxygen masks behind a shared hinged cover. Seat labels follow the CPACS layout; for example, PSU-7L serves seats 7A and 7B.
+In Parts choose Passenger service units, or click a PSU fitting in Engineering → Walk. Each of the 26 overhead assemblies is anchored to a CPACS double-seat pair and combines two air vents, two reading lights, two attendant call buttons and two oxygen masks behind a shared hinged cover. Seat labels follow the CPACS layout; for example, PSU-7L serves seats 7A and 7B.
 
-The psu.py builder writes aircraft.json psu.rows (26), psu.parts (211) and psu.links (237). Select a fitting in 3D, in the explorer, or in the path strip below the viewport. Rear connections shows four colour-coded local runs: blue for air, orange for lighting power, violet for the call circuit and yellow for oxygen. Stow masks and Show masks rotate the shared cover, and Explode separates the individual fittings. These short local runs are illustrative and do not replace the routed systems in the Air distribution or Electrical views.
+The psu.py builder writes aircraft.json psu.rows (26), psu.parts (211) and psu.links (237). Select a fitting in 3D, in the explorer, or in the path strip below the viewport. Orbit the assembly to see its service side. Fit restores the oblique view. The local runs show air, lighting power, the call circuit and oxygen. Stow masks and Show masks rotate the shared cover, and Explode separates the individual fittings. These short local runs are illustrative and do not replace the routed systems in the Air distribution or Electrical views.
 
 Each fitting follows a logical path:
 

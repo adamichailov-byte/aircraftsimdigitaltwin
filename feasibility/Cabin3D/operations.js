@@ -65,5 +65,7 @@ export function manufacturing(model){
    block(after,'after','Enables')
    pane.scrollTop=0
  }
- return {draw,taskFor}
+ return {draw,taskFor,selectTask(id,key){
+   if(plans[id]?.includes(key)){owner=id;chosen=key}
+ }}
 }

@@ -1,3 +1,4 @@
+import {interfaceControls} from './interface.js'
 import {seatPair,interior} from './interior.js'
 import {systems} from './systems.js'
 import {cabinState} from './cabin.mjs'
@@ -150,7 +151,10 @@ function look(p,dir,r){
  controls.target.copy(p);cam.position.copy(p).addScaledVector(dir,r);controls.update();dirty=true
 }
 const fixtures=hardware(model,scene,groups,cam,look,()=>dirty=true)
-const explorer=systems(model,groups,context,cam,look,()=>dirty=true)
+const explorer=systems(model,groups,context,cam,look,()=>dirty=true,enclosed,renderer,key=>{
+ setMode('orbit')
+ select(key)
+})
 enclosed.add(explorer.installed)
 function fit(){
  if(mode==='systems')return explorer.fit()
@@ -182,6 +186,7 @@ function setMode(next){
  if(!modes[space].includes(next))return
  const previous=mode
  mode=next
+ renderer.clippingPlanes=[]
  lastView[space]=next
  cam.fov=next==='walk'?66:38;cam.updateProjectionMatrix()
  document.querySelector('main').classList.toggle('systems',mode==='systems')
@@ -195,17 +200,14 @@ function setMode(next){
  }
  for(const group of document.querySelectorAll('#subnav .tabgroup'))group.classList.toggle('active',group.dataset.space===space)
  for(const b of document.querySelectorAll('#subnav [data-mode]')){
-   const on=b.dataset.mode===mode
+   const on=b.dataset.mode===mode&&(mode!=='systems'||(b.dataset.focus||'')===(explorer.geometry.state.focus||''))
    b.classList.toggle('active',on)
    b.setAttribute('aria-selected',String(on))
  }
  $('#passengerTools').hidden=mode!=='systems'
  $('#cameraTools').hidden=mode==='systems'
  $('#tag').style.display='none'
- if(previous==='systems'){
-   $('#search').value='';$('#search').oninput=tree
-   $('#tree').replaceChildren()
- }
+
  $('#info').scrollTop=0
  $('#related').hidden=isSystem(mode)
  controls.enabled=mode!=='walk';controls.enableRotate=mode!=='plan'
@@ -213,8 +215,8 @@ function setMode(next){
  if(mode==='systems'){
    fixtures.show(null,update)
    $('#viewport').append($('#detailbar'))
-   $('#treeContext').textContent='Passenger systems'
    explorer.enter()
+   ui?.sync()
    return
  }
  if(space==='engineering'){
@@ -225,10 +227,12 @@ function setMode(next){
    }
    if(!structural(model.nodes[current]))baseSelection=current
  }else if(!model.nodes[current]?.system){
-   const fallback=model.nodes[current]?neighbors(current).find(e=>e.rel==='Overhead light')?.id:null
+   const source=structural(model.nodes[current])?baseSelection:current
+   const fallback=neighbors(source).find(e=>e.rel==='Overhead light')?.id
    current=fallback||'LT-07L'
  }
  fit();update()
+ ui?.sync()
 }
 function openWorkspace(space){
  if(workspaceFor(mode)===space)return
@@ -256,32 +260,9 @@ function select(id,zoom=false){
  update()
  $('#info').scrollTop=0
  if(zoom)focus()
-}
-function tree(){
- const q=$('#search').value.trim().toLowerCase(),el=$('#tree')
- const open=[]
- el.replaceChildren()
- const electrical=['Lights','Junctions','Distribution','Wiring']
- const kinds=['Seats','Galleys','Lavatories','Doors','Passages','Frames','Crossbeams','Rails','Floor panels']
- for(const kind of (isSystem(mode)?[...electrical,...kinds]:[...kinds,...electrical])){
-   const list=items.filter(m=>m.kind===kind&&[m.id,m.title,m.kind,m.route?'harness':''].join(' ').toLowerCase().includes(q))
-   if(!list.length)continue
-   const group=document.createElement('details');group.dataset.kind=kind
-   group.open=!!q||open.includes(kind)||model.nodes[current].kind===kind
-   group.innerHTML='<summary>'+kind+'<small>'+list.length+'</small></summary>'
-   for(const m of list){
-     const b=document.createElement('button')
-     b.innerHTML='<span>'+m.title+'</span>';b.title=m.id;b.classList.toggle('active',m.id===current)
-     b.onclick=()=>select(m.id,!m.system);group.append(b)
-   }
-   el.append(group)
- }
- if(!q){const b=el.querySelector('.active'),a=el.parentElement;if(b && b.offsetTop>a.clientHeight-20)a.scrollTop=b.offsetTop-a.clientHeight/2;else a.scrollTop=0}
- if(!el.childElementCount)el.textContent='No matching components'
+ ui?.sync()
 }
 function update(){
- tree()
- $('#treeContext').textContent={electrical:'Lighting distribution',manufacturing:'Cabin components',progress:'Cabin components',structure:'Partial structure'}[mode]||'CPACS cabin model'
  const m=model.nodes[current],near=neighbors(current)
  const power=isSystem(mode)
  const manufacturingMode=mode==='manufacturing'
@@ -338,6 +319,7 @@ function update(){
  $('#info').innerHTML='<h3>'+m.kind+'</h3><h2>'+m.title+'</h2><code>'+m.id+'</code><div class="row"><button id="focus">Focus</button><button id="solo">'+(solo?'Show all':'Isolate')+'</button></div><hr><h3>Properties</h3><dl>'+Object.entries(rows).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><hr><h3>Relationships · '+near.length+'</h3><div id="links"></div><hr><h3>Source</h3><code>'+m.source+'<br>'+m.tag+'</code><p>Spatial matches describe proximity only. Geometry is illustrative.</p>'
  if(mode==='progress'){
    drawProgress(model,cabin,current,select,launch,update)
+   ui?.applyLayers()
    dirty=true
    return
  }
@@ -412,6 +394,7 @@ function update(){
    }
    $('#links').append(b)
  }
+ ui?.applyLayers()
  dirty=true
 }
 function zoom(k){
@@ -421,10 +404,12 @@ function zoom(k){
 $('#plus').onclick=()=>zoom(.8);$('#minus').onclick=()=>zoom(1.25)
 $('#fit').onclick=()=>{if(fixtures.active())return $('#hardware').click();solo=false;update();fit()}
 $('#related').onclick=()=>{links=!links;update()}
-$('#reset').onclick=()=>{current=baseSelection='mainDeck_row7L';$('#tree').replaceChildren();$('#search').value='';setMode('orbit');$('#info').scrollTop=0}
-$('#search').oninput=tree
-for(const b of $('#workspace').children)b.onclick=()=>openWorkspace(b.dataset.workspace)
-for(const b of document.querySelectorAll('#subnav [data-mode]'))b.onclick=()=>setMode(b.dataset.mode)
+$('#reset').onclick=()=>{ui?.clear();current=baseSelection='mainDeck_row7L';$('#tree').replaceChildren();$('#search').value='';setMode('orbit');$('#info').scrollTop=0}
+for(const b of $('#workspace').children)b.onclick=()=>ui.navigate(()=>openWorkspace(b.dataset.workspace))
+for(const b of document.querySelectorAll('#subnav [data-mode]'))b.onclick=()=>{
+ if(b.dataset.mode==='systems')ui.system(b.dataset.focus||'')
+ else ui.navigate(()=>setMode(b.dataset.mode))
+}
 $('#about').onclick=()=>$('#notes').showModal()
 $('#export').href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}))
 const ray=new T.Raycaster(),tag=$('#tag')
@@ -437,8 +422,8 @@ function hit(e){
  const targets=Object.values(groups).filter(g=>g.visible&&(!isSystem(mode)||model.nodes[g.name].system))
  function pick(dx,dy,objects){
    ray.setFromCamera({x:2*(e.clientX+dx-r.left)/r.width-1,y:1-2*(e.clientY+dy-r.top)/r.height},cam)
-   const hit=ray.intersectObjects(objects,true)[0]
-   if(mode==='walk'&&enclosed.visible){
+   const hit=ray.intersectObjects(objects,true).find(hit=>hit.object.visible)
+   if(mode==='walk'&&enclosed.visible&&explorer.installed.visible){
      const vent=explorer.walkPick(ray)
      if(vent&&(!hit||vent.distance<hit.distance))return vent.object.parent.name
    }
@@ -463,20 +448,20 @@ canvas.addEventListener('pointermove',e=>{
  if(start&&mode==='walk'){heading+=e.movementX*.005;pitch=T.MathUtils.clamp(pitch-e.movementY*.005,-1.4,1.4);walkLook()}
  if(start)return
  const id=hit(e);tag.style.display=id?'block':'none'
- if(id){tag.textContent=explorer.label(id)||model.nodes[id]?.title||model.manufacturing.hardware[id].kind;tag.style.left=Math.max(0,Math.min(e.offsetX+12,canvas.clientWidth-160))+'px';tag.style.top=e.offsetY+12+'px'}
+ if(id){tag.textContent=explorer.label(id)||model.nodes[id]?.title||model.manufacturing.hardware[id]?.kind||id;tag.style.left=Math.max(0,Math.min(e.offsetX+12,canvas.clientWidth-160))+'px';tag.style.top=e.offsetY+12+'px'}
 })
 canvas.onpointerleave=()=>tag.style.display='none'
 canvas.onpointercancel=()=>start=null
 canvas.addEventListener('pointerup',e=>{
- if(start&&e.button===0&&Math.hypot(start[0]-e.clientX,start[1]-e.clientY)<4)select(hit(e))
+ if(start&&e.button===0&&Math.hypot(start[0]-e.clientX,start[1]-e.clientY)<4)ui.select(hit(e))
  start=null
 })
-canvas.ondblclick=e=>select(hit(e),true)
+canvas.ondblclick=e=>ui.select(hit(e),true)
 canvas.addEventListener('wheel',e=>{if(mode==='walk'){e.preventDefault();zoom(e.deltaY<0?.8:1.2)}},{passive:false})
 window.onkeydown=e=>{
- if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||$('dialog[open]'))return
+ if($('dialog[open]')||ui.escape(e)||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
  if(e.key==='Escape')setMode('orbit')
- if(mode==='walk'){
+ if(mode==='walk'&&!e.target.closest?.('#explorer,#viewbar,#layerList')){
    if(['w','ArrowUp'].includes(e.key))zoom(.8)
    if(['s','ArrowDown'].includes(e.key))zoom(1.2)
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){heading+=e.key==='ArrowLeft'?-.12:.12;walkLook()}
@@ -485,11 +470,63 @@ window.onkeydown=e=>{
 controls.addEventListener('change',()=>dirty=true)
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
- renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fixtures.active()?fixtures.focus():fit()
+ if(!w||!h)return
+ renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
+ if(ui){
+   ui.frameSpace()
+   if(mode==='systems'&&!explorer.id)fit()
+ }
+ dirty=true
 }
+let ui
 new ResizeObserver(resize).observe(canvas)
 resize();setMode('systems')
+
+$('#viewbar').prepend($('#workspace'))
+ui=interfaceControls(model,explorer,cam,controls,{
+ get mode(){return mode},get selectedSystem(){return explorer.geometry.state.focus},get space(){return workspaceFor(mode)},operation(key){assembly.selectTask(current,key);update()},status:id=>cabin.status(id),get current(){return current},setMode,select,fit,redraw(){dirty=true},
+ reset(){current=baseSelection='mainDeck_row7L';setMode('orbit');ui.sync()},
+ preview(id){
+   if(mode==='systems'){
+     explorer.select('')
+     explorer.geometry.highlight([id])
+   }else{
+     $('#viewport').append($('#detailbar'))
+     for(const n of items)groups[n.id].visible=!n.system&&!structural(n)&&!explorer.geometry.state.localLayers.has('Furnishings')&&!explorer.geometry.state.hidden.has(n.id)
+     fixtures.show(null,update)
+   }
+   dirty=true
+ },
+ highlight(ids){
+   if(mode==='systems')return explorer.highlight(ids)
+   const set=new Set(ids)
+   for(const [id,g] of Object.entries(groups)){
+     for(const mesh of g.children)mesh.material.emissive.set(set.has(id)?0x31569c:0)
+   }
+   dirty=true
+ },
+ layers(){
+   if(mode==='structure')return ['Structure']
+   if(mode==='walk')return ['Shell','Furnishings','Overhead services']
+   return isSystem(mode)?['Shell','Furnishings','Lighting and electrical','Wiring']:['Shell','Furnishings']
+ },
+ applyLayers(){
+   if(mode==='systems')return
+   const {localLayers,hidden,reveal}=explorer.geometry.state
+   const allowed=name=>!localLayers.has(name)
+   context.visible&&=allowed('Shell')
+   enclosed.visible&&=allowed('Shell')
+   explorer.installed.visible=allowed('Overhead services')
+   for(const n of items){
+     const name=structural(n)?'Structure':n.route?'Wiring':n.system?'Lighting and electrical':'Furnishings'
+     groups[n.id].visible&&=(allowed(name)||reveal===n.id)&&!hidden.has(n.id)
+   }
+   dirty=true
+ },
+ visibility(){
+   if(mode==='systems')explorer.applyLayers()
+   else update()
+   dirty=true
+ }
+})
 renderer.setAnimationLoop(()=>{if(dirty){renderer.render(mode==='systems'?explorer.world:scene,cam);fixtures.status();dirty=false}})
-
-
-

@@ -189,7 +189,7 @@ export function interior(model){
  b(0x29394b,7.6,.007,0,15.32,.01,2.79)
  for(const s of [-1,1]){
    for(const z of [.225,.236])b(0x778797,7.6,.013,s*z,15.25,.002,.004)
-   layer('panels')
+   layer('wall'+s)
    profile(bat,[[1.31,0],[1.39,.41],[1.41,1.14],[1.36,1.36],[1.17,1.65],[1.51,1.65],[1.51,0]],-.07,15.4,s,0xb9c4cf)
    b(0x5d717d,7.6,.074,1.313*s,15.4,.105,.041)
    b(0x8298a7,7.6,.653,1.385*s,15.4,.028,.046)
@@ -202,6 +202,7 @@ export function interior(model){
      windowPanel(extras,x,s)
      b(0xd5dce0,x,1.20,s*1.356,.098,.021,.016,.007)
    }
+   layer("bins"+s)
    // Continuous coves, individual curved bin fronts and recessed release handles.
    profile(bat,[[1.28,1.52],[1.15,1.42],[.79,1.49],[.61,1.62],[.59,1.85],[.72,2.04],[1.29,1.92]],0,15.2,s,0x657686)
    for(let i=0;i<12;i++){
@@ -229,17 +230,20 @@ export function interior(model){
      extras.add(label)
    }
    b(0xfdf7e7,7.6,1.427,s*1.12,15.2,.019,.099)
+   layer("roof"+s)
    b(0xe8e8df,7.6,1.986,s*.54,15.2,.05,.12)
    for(let i=0;i<10;i++){
      profile(bat,[[0,2.115],[.2,2.104],[.39,2.071],[.54,2.013],[.64,2.09],[.64,2.19],[0,2.19]],i*1.52,1.514,s,0xd7dfe5)
    }
  }
+ layer("ends")
  for(const x of [-.055,15.23]){
    b(0xc4ccd2,x,1.07,0,.04,2.16,2.84)
    b(0x738695,x<1?x+.03:x-.03,1,0,.033,2,.73)
    for(let i=-10;i<=10;i++)b(0x52677c,x<1?x+.052:x-.052,.955,i*.032,.03,1.88,.027,.012)
  }
  const fitted=bat.finish()
+ for(const m of extras.children)m.userData.part='wall'+Math.sign(m.position.z)
  const exitMap=paint(288,76,c=>{
    c.fillStyle='#fcfaf4';c.fillRect(0,0,288,76)
    c.fillStyle='#bd3e30';c.font='bold 57px Arial';c.textAlign='center';c.fillText('EXIT',144,58)
@@ -247,6 +251,7 @@ export function interior(model){
  for(const x of [1.59,7.91,13.69]){
    const sign=new T.Mesh(new T.PlaneGeometry(.291,.077),new T.MeshBasicMaterial({map:exitMap}))
    sign.position.set(x,2.036,0);sign.rotation.y=Math.PI/2
+   sign.userData.part="roof1"
    extras.add(sign)
    const back=sign.clone();back.rotation.y=-Math.PI/2;extras.add(back)
  }
@@ -257,4 +262,3 @@ export function interior(model){
  shell.add(fitted,extras)
  return shell
 }
-

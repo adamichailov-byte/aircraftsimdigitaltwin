@@ -1,3 +1,5 @@
+import {systemGraph} from './systemGraph.mjs'
+import {cabinGeometry} from './geometry.js'
 import {passengerUnits} from './psu.js'
 import {airSystem} from './air.js'
 import {face} from './interior.js'
@@ -8,8 +10,8 @@ const $=s=>document.querySelector(s)
 const colors={power:0xe87218,data:0x156bea}
 const xyz=([x,y,z])=>new T.Vector3(x,z,y)
 
-export function systems(model,groups,context,cam,look,redraw){
- const {devices,links}=model.systems
+export function systems(model,groups,context,cam,look,redraw,interior,renderer,changed){
+ const {devices}=model.systems
  const all=Object.values(devices)
  const seats=Object.values(model.nodes).filter(n=>n.kind==='Seats')
  const world=new T.Scene(), equipment={}, pairs={}, paths=new T.Group()
@@ -86,7 +88,15 @@ export function systems(model,groups,context,cam,look,redraw){
  let part=null, deployed=false
  const marker=new T.Box3Helper(new T.Box3(),0x006f63)
  world.add(marker)
- let id='IFE-7A',scope='cabin',spread=.25,medium='both',filter='',fan=false
+ const graph=systemGraph(model)
+ const links=graph.edges.filter(e=>e.origin==='systems')
+ const geometry=cabinGeometry(model,interior,world,installed,pairs,equipment,cam,look,renderer,graph,psu,air)
+ const state=geometry.state
+ const allowed=name=>!state.localLayers?.has(name)
+ const visible=(name,key)=>!state.hidden.has(key)&&(allowed(name)||state.reveal===key)
+ air.setVisibility(visible)
+ psu.setVisibility(visible)
+ let id='',scope='cabin',spread=0,medium='both',fan=false
  const upstream=(key,type)=>{
    const route=[]
    let e
@@ -121,26 +131,27 @@ export function systems(model,groups,context,cam,look,redraw){
  }
  function connect(e){
    const a=equipment[e.source],b=equipment[e.target]
-   if(!a.visible||!b.visible)return
+   if(!a||!b)return
    const offset=e.medium==='data'?1:-1
    const s=a.position.clone(),t=b.position.clone()
    const local=scope==='pair'
    const points=[s]
-   if(e.route){
-     const delta=a.position.clone().sub(a.userData.origin)
-     for(const p of e.route.slice(1,-1))points.push(xyz(p).add(delta))
+   if(local&&devices[e.source].host){
+     const lane=t.x-.08+offset*.012
+     points.push(new T.Vector3(lane,s.y,s.z),new T.Vector3(lane,s.y,t.z),new T.Vector3(lane,t.y,t.z))
+   }else if(e.points&&!local){
+     for(const p of e.points.slice(1,-1))points.push(xyz(p))
    }else{
-     const z=(local?s.z:t.z)+offset*(local?.022:.067)
-     const height=(local?.47:(t.y<.55?.13:1.64))+offset*.045
-     points.push(new T.Vector3(s.x,height,z),new T.Vector3(t.x,height,z))
+     const height=.13+offset*.045
+     points.push(new T.Vector3(s.x,height,s.z),new T.Vector3(t.x,height,t.z))
    }
    points.push(t)
    for(let i=1;i<points.length;i++)path(points[i-1],points[i],colors[e.medium],local?.006:.018)
  }
  function arrangeSeats(local,chosen){
-   shell.visible=!local
+   shell.visible=!local&&allowed('Shell')
    for(const [key,g] of Object.entries(pairs)){
-     g.visible=!local||key===chosen.host
+     g.visible=(!local||key===chosen.host)&&visible('Furnishings',key)
      const n=model.nodes[key]
      g.position.copy(xyz(n.pos))
      if(!local&&n.kind==='Seats')g.position.z+=Math.sign(n.pos[1])*spread*.57
@@ -163,6 +174,10 @@ export function systems(model,groups,context,cam,look,redraw){
    paths.children.forEach(p=>{p.geometry.dispose();p.material.dispose()});paths.clear()
    const chosen=devices[id],local=scope==='pair'
    const route=['power','data'].filter(t=>medium==='both'||t===medium).flatMap(t=>fan?connected(id,t):upstream(id,t))
+   if(local&&medium==='both')for(const e of links)if(devices[e.source].host===chosen.host&&devices[e.target].host===chosen.host&&!route.includes(e)&&(medium==='both'||medium===e.medium))route.push(e)
+   if(local)for(let i=route.length-1;i>=0;i--){
+     if(devices[route[i].source].host!==chosen.host)route.splice(i,1)
+   }
    const lit=new Set([id,...route.flatMap(e=>[e.source,e.target])])
    const dependents=new Set()
    if(fan)for(const type of ['power','data']){
@@ -175,9 +190,8 @@ export function systems(model,groups,context,cam,look,redraw){
    arrangeSeats(local,chosen)
    for(const n of all){
      const g=equipment[n.id],p=g.position
-     g.visible=local?n.host===chosen.host:scope!=='trace'||lit.has(n.id)
+     g.visible=(local?n.host===chosen.host:scope!=='trace'||lit.has(n.id))&&visible('Entertainment equipment',n.id)
      p.copy(g.userData.origin)
-     if(!g.visible)continue
      const diff=new T.Vector3()
      if(n.host){
        if(!local)p.z+=Math.sign(p.z)*spread*.57
@@ -190,7 +204,7 @@ export function systems(model,groups,context,cam,look,redraw){
      }
      const start=p.clone()
      p.addScaledVector(diff,spread)
-     if(local&&spread>.02)path(start,p,0x6c899a,.002,true)
+     if(local&&g.visible&&spread>.02)path(start,p,0x6c899a,.002,true)
      for(const m of g.children){
        m.material.color.copy(m.userData.base)
        if(!local&&!lit.has(n.id))m.material.color.lerp(new T.Color(0x94aebb),.48)
@@ -199,11 +213,13 @@ export function systems(model,groups,context,cam,look,redraw){
      }
    }
    route.forEach(connect)
-   marker.visible=!part||!local
+   paths.visible=allowed('Wiring')||medium!=='both'
+   marker.visible=(!part||!local)&&equipment[id].visible
    marker.box.setFromObject(equipment[id]).expandByScalar(local?.013:.046)
    redraw()
  }
  function fit(){
+   if(!id)return geometry.fit()
    if(psu.root.visible)return psu.fit()
    if(air.root.visible)return air.fit()
    const n=devices[id],pair=scope==='pair'
@@ -216,6 +232,7 @@ export function systems(model,groups,context,cam,look,redraw){
    }
  }
  function pick(ray){
+   if(!id)return geometry.pick(ray)
    if(psu.root.visible)return psu.pick(ray)
    if(air.root.visible)return air.pick(ray)
    const hit=ray.intersectObjects([...Object.values(equipment),...Object.values(pairs)].filter(g=>g.visible),true)[0]
@@ -230,36 +247,48 @@ export function systems(model,groups,context,cam,look,redraw){
    return b
  }
  function deviceButton(parent,key,label){
-   const b=button(parent,label||devices[key].title,()=>select(key),key===id)
+   const b=button(parent,label||graph.nodes[key].title,()=>select(key),key===id)
    b.dataset.device=key;b.title=key
    return b
  }
  function select(key,zoom=false,component){
+   if(key&&model.psu.parts[key]?.row)return select(model.psu.parts[key].row,zoom,key)
+   if(key===''){
+     id='';scope='cabin';spread=0;part=null;fan=false;deployed=false
+     draw();fit();return
+   }
+   if(model.nodes[key]&&!devices[key])return changed(key)
+   if(!id&&model.psu.rows[key])component=component||key
+   if(key===undefined)return
    if(key?.startsWith('psu:'))return select(id,zoom,key.slice(4))
    if(model.psu.rows[key]){
      const entering=!psu.root.visible
      if(entering){
-       filter='';$('#search').value='';scope='cabin';part=null;deployed=false;spread=0;psu.reset()
+       scope='cabin';part=null;deployed=false;spread=.23;psu.reset()
      }
      id=key;draw(component||key)
      if(entering||zoom)fit()
      $('#info').scrollTop=0
      return
    }
-   if(psu.root.visible){
-     filter='';$('#search').value=''
-   }
    if(key?.startsWith('part:')){
      part=key.slice(5);draw();return
    }
    if(model.air.units[key]){
-     if(!air.root.visible){scope='cabin';spread=.25;part=null;deployed=false;filter='';$('#search').value='';air.reset()}
+     if(!air.root.visible){scope='cabin';spread=.25;part=null;deployed=false; air.reset()}
      id=key;draw()
      if(zoom)air.focus()
      $('#info').scrollTop=0
      return
    }
-   if(!devices[key])return
+   if(!devices[key]){
+     const edge=graph.edges.find(e=>e.target===key||e.source===key)
+     if(edge&&model.psu.parts[key]){
+       const r=model.psu.rows[model.psu.parts[key].row]||model.psu.rows['PSU-7L']
+       return select(r.id,false,key)
+     }
+     return
+   }
    part=null
    const moved=scope==='pair'&&devices[key].host!==devices[id].host
    id=key;fan=false;medium='both'
@@ -270,30 +299,27 @@ export function systems(model,groups,context,cam,look,redraw){
    if(moved||zoom)fit()
    $('#info').scrollTop=0
  }
- function tree(){
-   if(psu.root.visible)return psu.tree(filter)
-   if(air.root.visible)return air.tree(filter)
-   const el=$('#tree')
-   el.replaceChildren()
-   const kinds=['Entertainment','Passenger power','Wi-Fi','Network','Distribution','Zone hubs','Seat electronics','Lighting']
-   for(const kind of kinds){
-     const list=all.filter(n=>n.kind===kind&&[n.title,n.id,n.host||'',kind].join(' ').toLowerCase().includes(filter))
-     if(!list.length)continue
-     const group=document.createElement('details')
-     group.open=!!filter||kind===devices[id].kind
-     group.innerHTML='<summary>'+kind+'<small>'+list.length+'</small></summary>'
-     for(const n of list)deviceButton(group,n.id)
-     el.append(group)
-   }
-   if(!el.childElementCount)el.textContent='No matching devices'
-   const selected=el.querySelector('button.active')
-   if(!filter&&selected){
-     const pane=el.parentElement,top=pane.querySelector('.paneTop').getBoundingClientRect().height
-     const p=pane.getBoundingClientRect(),r=selected.getBoundingClientRect()
-     pane.scrollTop+=r.top-p.top-(top+Math.max(0,(pane.clientHeight-top-r.height)/2))
-   }
- }
  function draw(component){
+   geometry.show(!id)
+   if(!id){
+     spread=geometry.state.amount
+     psu.root.visible=air.root.visible=paths.visible=marker.visible=shell.visible=false
+     arrangeSeats(false)
+     shell.visible=false
+     for(const g of Object.values(equipment))for(const m of g.children){
+       m.material.color.copy(m.userData.base);m.material.emissive.set(0)
+     }
+     $('#info').replaceChildren()
+     $('#systemMap').replaceChildren()
+     $('#scopeSelect').value=''
+     $('#sysScope').textContent='Cabin'
+     geometry.apply()
+     redraw()
+     return
+   }
+   drawSelection(component)
+ }
+ function drawSelection(component){
    const service=model.psu.rows[id]
    const environmental=!!model.air.units[id]
    const preset=service?'PSU-7L':environmental?'VENT-7A':id
@@ -306,7 +332,7 @@ export function systems(model,groups,context,cam,look,redraw){
      air.root.visible=shell.visible=marker.visible=paths.visible=false
      for(const g of [...Object.values(equipment),...Object.values(pairs)])g.visible=false
      $('#sysScope').textContent='PSU'
-     return psu.draw(service,component||psu.chosen,filter,spread)
+     return psu.draw(service,component||psu.chosen,spread)
    }
    if(environmental){
      if(!air.root.visible){
@@ -316,17 +342,49 @@ export function systems(model,groups,context,cam,look,redraw){
      shell.visible=marker.visible=paths.visible=false
      for(const g of Object.values(equipment))g.visible=false
      $('#sysScope').textContent='Air'
-     return air.draw(id,filter,spread)
+     return air.draw(id,spread)
    }
    air.root.visible=false
    paths.visible=true
-   tree()
    const n=devices[id],info=$('#info'),panel=$('#systemMap')
    const outputs=connected(id)
    info.innerHTML='<h3>'+n.kind+'</h3><h2>'+n.title+'</h2><code>'+id+'</code><p>'+n.role+'</p><div class="sysActions"></div><hr><h3>Physical location</h3><code>'+(n.host||'Main deck')+'</code><p>Deck XYZ · '+n.center.map(v=>v.toFixed(2)).join(' / ')+' m</p>'
    const actions=info.querySelector('.sysActions')
    const serviceRow=Object.values(model.psu.rows).find(r=>r.light===id||r.host===n.host)
    if(serviceRow)button(actions,'Passenger unit',()=>select(serviceRow.id))
+   const connectionRows=document.createElement('div')
+   connectionRows.className='traceRows'
+   connectionRows.innerHTML='<h3>Connections</h3>'
+   const trace=type=>{
+     medium=type
+     fan=false
+     if(scope!=='pair')scope=type==='both'?'cabin':'trace'
+     draw()
+     document.body.classList.toggle('paths',type!=='both')
+     $('#connections').setAttribute('aria-expanded',String(type!=='both'))
+     $('#connections').textContent=type==='both'?'Connections':'Close connections'
+   }
+   for(const type of ['power','data']){
+     if(!connected(id,type).length&&!upstream(id,type).length)continue
+     const b=button(connectionRows,type==='power'?'Electrical power':'Wired data',()=>trace(type))
+     b.style.setProperty('--route',type==='power'?'#ffad43':'#569eff')
+     b.setAttribute('aria-pressed',String(medium===type))
+   }
+   if(medium!=='both')button(connectionRows,'Clear trace',()=>trace('both')).className='clearTrace'
+   actions.after(connectionRows)
+   if(id==='PDU'){
+     const detail=document.createElement('details')
+     detail.innerHTML='<summary>Power distribution branches</summary>'
+     for(const e of graph.edges.filter(e=>e.source===id&&e.medium==='power')){
+       const branch=document.createElement('details')
+       branch.innerHTML='<summary>'+graph.nodes[e.target].title+'</summary>'
+       const leaves=graph.edges.filter(link=>link.source===e.target&&link.medium==='power')
+       deviceButton(branch,e.target)
+       for(const leaf of leaves)deviceButton(branch,leaf.target)
+       detail.append(branch)
+     }
+     info.append(detail)
+   }
    if(n.host){
      button(actions,scope==='pair'?'Back to cabin':'Explode seat pair',()=>{
        part=null;deployed=false;scope=scope==='pair'?'cabin':'pair';spread=scope==='pair'?.86:.25;draw();fit()
@@ -377,13 +435,13 @@ export function systems(model,groups,context,cam,look,redraw){
      for(const key of new Set(outputs.map(e=>e.target)))deviceButton(out,key)
      info.append(out)
    }
-   info.insertAdjacentHTML('beforeend','<hr><h3>Model basis</h3><p>Illustrative passenger systems on the CPACS cabin layout. Screen codes identify backrests. Lines show logical relationships, not harness routing.</p>')
+   info.insertAdjacentHTML('beforeend','<details><summary>Model basis</summary><p>Illustrative routes on the CPACS layout. Screen codes identify backrests.</p></details>')
    panel.innerHTML='<div class="mapTop"><strong>'+(fan?'Direct outputs':'System paths')+'</strong><div></div></div>'
    const tabs=panel.querySelector('.mapTop div')
    for(const type of ['both','power','data'])button(tabs,type==='both'?'Both':type==='power'?'Power':'Data',()=>{medium=type;draw()},medium===type)
    for(const type of ['power','data']){
      const row=document.createElement('div');row.className='sysPath '+type
-     if(medium!=='both'&&medium!==type)row.classList.add('muted')
+     if(medium!=='both'&&medium!==type)continue
      row.innerHTML='<strong>'+(type==='power'?'Power':'Data')+'</strong>'
      const chain=document.createElement('div');row.append(chain)
      const edges=fan?connected(id,type):upstream(id,type)
@@ -401,19 +459,40 @@ export function systems(model,groups,context,cam,look,redraw){
    layout()
  }
  function enter(){
-   $('#search').value=filter
-   $('#search').oninput=()=>{filter=$('#search').value.toLowerCase();tree()}
-   $('#spread').oninput=e=>{spread=+e.target.value/100;$('#pct').textContent=e.target.value+'%';psu.root.visible?psu.explode(spread):air.root.visible?air.explode(spread):layout()}
+   $('#spread').oninput=e=>{spread=+e.target.value/100;$('#pct').textContent=e.target.value+'%'; !id?(geometry.state.amount=spread,geometry.apply(),redraw()):psu.root.visible?psu.explode(spread):air.root.visible?air.explode(spread):layout()}
    $('#sysFit').onclick=fit
-   $('#sysReset').onclick=()=>{filter='';$('#search').value='';scope='cabin';spread=0;air.reset();select(id,false,psu.chosen);fit()}
+   $('#sysReset').onclick=()=>{ scope='cabin';spread=0;air.reset();select(id,false,psu.chosen);fit()}
    $('#scopeSelect').onchange=e=>{
-     filter='';$('#search').value='';scope='cabin';spread=.25;air.reset();psu.reset();select(e.target.value);fit()
+     scope='cabin';spread=.25;air.reset();psu.reset();select(e.target.value);fit()
    }
    draw();fit()
  }
- return {world,installed,pick,select,enter,fit,walkPick:ray=>{
+ return {world,installed,pick,select,enter,fit,geometry,graph,
+   systemFocus(key){
+     if(devices[id]){medium=['power','data'].includes(key)?key:'both';draw()}
+   },
+   layers(){
+     if(psu.root.visible)return ['Overhead services','Rear connections']
+     if(air.root.visible)return ['Furnishings','Air equipment','Ducts']
+     return [...(scope==='pair'?[]:['Shell']),'Furnishings','Entertainment equipment','Wiring']
+   },
+   applyLayers(){
+     if(!id)geometry.apply()
+     else if(air.root.visible)air.explode(spread)
+     else if(psu.root.visible)psu.explode(spread)
+     else layout()
+     redraw()
+   },
+   highlight(ids){
+     const selected=new Set(ids)
+     for(const g of [...Object.values(equipment),...Object.values(pairs),...air.root.children,...psu.root.children[0].children]){
+       if(g.visible)for(const m of g.children)if(m.material?.emissive)m.material.emissive.set(selected.has(g.name)?0x31569c:0)
+     }
+   },
+   get isPSU(){return psu.root.visible},get id(){return id},get component(){return psu.root.visible?psu.chosen:part?model.interior.modules[devices[id].host][part].id:id},get scope(){return scope},
+   focus(){if(air.root.visible)air.focus();else if(devices[id])look(equipment[id].position,new T.Vector3(1,.6,1).normalize(),2.25);else fit()},
+   walkPick:ray=>{
    const a=air.pick(ray,true),b=psu.pick(ray,true)
    return a&&(!b||a.distance<b.distance)?a:b
  },label:key=>key?.startsWith("psu:")?(model.psu.parts[key.slice(4)]||model.psu.rows[key.slice(4)]||model.air.units[key.slice(4)])?.title:model.psu.parts[key]?.title||model.psu.rows[key]?.title||model.air.units[key]?.title||devices[key]?.title||model.interior.modules[devices[id]?.host]?.[key?.slice(5)]?.name}
 }
-

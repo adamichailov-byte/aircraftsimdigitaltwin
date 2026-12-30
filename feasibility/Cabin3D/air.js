@@ -10,6 +10,7 @@ const isOutlet=n=>['Seat vents','Diffusers','Return grilles'].includes(n.kind)
 
 export function airSystem(model,world,installed,pairs,cam,look,redraw,button,select){
  const {units,ducts}=model.air
+ let visible=()=>true
  const root=new T.Group(),walk=new T.Group(),objects={},segments=[],cache=new Map()
  installed.add(walk)
  world.add(root)
@@ -135,6 +136,7 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
    for(const [key,g] of Object.entries(objects)){
      g.position.y=units[key].center[2]+lift(units[key])
      paint(g,nodes.has(key))
+     g.visible&&=visible('Air equipment',key)
    }
    for(const {edge,g} of segments){
      // Stretch only the vertical run across the exploded floor or ceiling gap.
@@ -143,12 +145,15 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
      g.scale.y=delta?1+delta/(b.center[2]-a.center[2]):1
      g.position.y=lift(a)+a.center[2]*(1-g.scale.y)
      paint(g,edges.has(edge))
+     g.visible&&=visible('Ducts',g.name)
    }
    for(const [key,g] of Object.entries(pairs)){
      const n=model.nodes[key]
      g.visible=!hideSeats&&n.kind==='Seats'&&(!isolated||nodes.has('BOX-'+key.split('row')[1])||nodes.has('GR-'+key.split('row')[1]))
+     g.visible&&=visible('Furnishings',key)
      g.position.copy(xyz(n.pos))
    }
+   marker.visible=objects[id].visible
    marker.box.setFromObject(objects[id]).expandByScalar(.037)
    redraw()
  }
@@ -167,41 +172,17 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
    const b=button(el,label,()=>select(key),key===id)
    b.dataset.device=key;b.title=units[key].title
  }
- let search=''
- function tree(filter){
-   search=filter
-   const el=$('#tree')
-   el.replaceChildren()
-   for(const kind of ['Seat vents','Row distribution','Diffusers','Supply ducts','Air handling','Return grilles','Return ducts']){
-     const list=Object.values(units).filter(n=>n.kind===kind&&[n.title,n.id,n.pair,kind].join(' ').toLowerCase().includes(filter))
-     if(!list.length)continue
-     list.sort((a,b)=>a.title.localeCompare(b.title,'en',{numeric:true}))
-     const group=document.createElement('details')
-     group.open=!!filter||kind===units[id].kind
-     group.innerHTML='<summary>'+kind+'<small>'+list.length+'</small></summary>'
-     for(const n of list)link(group,n.id)
-     el.append(group)
-   }
-   if(!el.childElementCount)el.textContent='No matching air components'
-   const active=el.querySelector('.active')
-   if(active&&!filter){
-     const pane=el.parentElement,top=pane.querySelector('.paneTop').getBoundingClientRect().height
-     const p=pane.getBoundingClientRect(),r=active.getBoundingClientRect()
-     pane.scrollTop+=r.top-p.top-(top+Math.max(0,(pane.clientHeight-top-r.height)/2))
-   }
- }
- function draw(key,filter,value){
+ function draw(key,value){
    const changed=key!==id
    id=key;spread=value;root.visible=true
-   tree(filter)
    const n=units[id],info=$('#info'),panel=$('#systemMap')
    const edges=route(),vents=edges.filter(e=>e.target.startsWith('VENT-')).length
    info.innerHTML='<h3>'+n.kind+'</h3><h2>'+n.title+'</h2><code>'+id+'</code><p>'+n.role+'</p><div class="sysActions"></div>'
    const actions=info.querySelector('.sysActions')
    button(actions,'Focus',focus)
    if(n.kind==='Seat vents')button(actions,'Passenger unit',()=>select('PSU-'+n.pair.split('row')[1],false,id))
-   button(actions,isolated?'Show network':'Isolate path',()=>{isolated=!isolated;draw(id,search,spread);fit()},isolated)
-   button(actions,hideSeats?'Show seats':'Hide seats',()=>{hideSeats=!hideSeats;draw(id,search,spread)},hideSeats)
+   button(actions,isolated?'Show network':'Isolate path',()=>{isolated=!isolated;draw(id,spread);fit()},isolated)
+   button(actions,hideSeats?'Show seats':'Hide seats',()=>{hideSeats=!hideSeats;draw(id,spread)},hideSeats)
    function peers(title,keys){
      if(!keys.length)return
      const el=document.createElement('div');el.className='peer'
@@ -251,5 +232,5 @@ export function airSystem(model,world,installed,pairs,cam,look,redraw,button,sel
    const hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0]
    return walking?hit:hit?.object.parent.name
  }
- return {root,tree,draw,fit,focus,pick,vent:key=>objects[key].clone(),reset(){isolated=hideSeats=false},explode(value){spread=value;layout()}}
+ return {root,draw,fit,focus,pick,overviewUnits:()=>Object.values(objects).filter(g=>units[g.name].kind!=='Seat vents').map(g=>g.clone()),setVisibility(fn){visible=fn},vent:key=>objects[key].clone(),reset(){isolated=hideSeats=false},explode(value){spread=value;layout()}}
 }

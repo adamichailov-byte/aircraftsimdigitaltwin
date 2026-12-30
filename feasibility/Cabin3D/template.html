@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cabin Atlas · RA-52</title>
+<link rel="icon" href="data:,">
 <style>
 :root{
   --ink:#172a34;--ink-2:#3b5360;--muted:#667c88;--line:#d6dee3;--line-strong:#bcc9d1;
@@ -192,24 +193,31 @@ dialog#notes p strong{color:#253f4b}
     <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0c766e"/><path fill="#fff" d="M4 17 14 12 15 5Q16 2 17 5L18 12 28 17V20L18 17 17 24 21 26V28L16 27 11 28V26L15 24 14 17 4 20Z"/></svg>
     <div><strong>Cabin Atlas</strong><small>RA-52 &nbsp;·&nbsp; Main deck</small></div>
   </div>
+  <button id="viewMenu" aria-expanded="false" aria-controls="viewbar"></button>
   <nav id="workspace" aria-label="Workspaces">
     <button id="systems" data-workspace="systems" class="active" aria-current="page">Systems</button>
     <button id="engineering" data-workspace="engineering">Engineering</button>
     <button id="work" data-workspace="manufacturing">Manufacturing</button>
   </nav>
   <div class="headerMeta">
-    <span class="stdBadge">CPACS 3.5</span>
-    <button id="about">Model notes</button>
+    <button id="partsButton" aria-expanded="false" aria-controls="explorer"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg> Parts</button>
+    <button id="layerButton" aria-controls="layerList" aria-expanded="false">Layers</button>
+    <button id="about" title="Model notes" aria-label="Model notes">ⓘ</button>
   </div>
 </header>
 <main>
   <aside id="explorer" aria-label="Component explorer">
     <div class="paneTop">
-      <div class="paneTitle"><h2>Components</h2><span id="treeContext">Passenger systems</span></div>
+      <div class="paneTitle"><button class="close" id="closeParts" aria-label="Close parts">×</button><h2>Parts</h2><span id="treeContext">Passenger systems</span></div>
       <label class="searchBox">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-        <input type="search" id="search" aria-label="Search by name or ID" placeholder="Search name or ID">
-      </label>
+        <input type="search" id="search" aria-label="Search parts, systems or seats" placeholder="Search parts, systems or seats">
+      <button id="clear" hidden>Clear</button></label>
+      <div id="browse" role="group" aria-label="Browse by">
+        <button aria-pressed="true">Systems</button>
+        <button aria-pressed="false">Assemblies</button>
+        <button aria-pressed="false" hidden>Tasks</button>
+      </div>
     </div>
     <div id="tree"></div>
   </aside>
@@ -217,8 +225,13 @@ dialog#notes p strong{color:#253f4b}
     <div id="viewbar">
       <nav id="subnav" aria-label="Workspace views">
         <div class="tabgroup active" data-space="systems" role="tablist" aria-label="Systems views">
-          <button id="passenger" data-mode="systems" class="active" role="tab" aria-selected="true">Passenger systems</button>
-          <button id="electrical" data-mode="electrical" role="tab" aria-selected="false">Electrical</button>
+          <button id="passenger" data-mode="systems" class="active" role="tab" aria-selected="true">All systems</button>
+          <button id="power" data-mode="systems" data-focus="power" role="tab" aria-selected="false">Electrical power</button>
+          <button id="entertainment" data-mode="systems" data-focus="data" role="tab" aria-selected="false">Entertainment and connectivity</button>
+          <button id="environmental" data-mode="systems" data-focus="air" role="tab" aria-selected="false">Environmental control</button>
+          <button id="communication" data-mode="systems" data-focus="call" role="tab" aria-selected="false">Cabin communication</button>
+          <button id="oxygen" data-mode="systems" data-focus="oxygen" role="tab" aria-selected="false">Emergency oxygen</button>
+          <button id="electrical" data-mode="electrical" hidden role="tab" aria-selected="false">Electrical power</button>
         </div>
         <div class="tabgroup" data-space="engineering" role="tablist" aria-label="Engineering views">
           <button id="orbit" data-mode="orbit" role="tab" aria-selected="false">3D model</button>
@@ -232,10 +245,16 @@ dialog#notes p strong{color:#253f4b}
         </div>
       </nav>
       <div id="viewTools">
+        <div id="sectionTools">
+          <button id="frame">Fit</button>
+          <div id="modes" role="group" aria-label="Cabin geometry">
+            <button data-shape="Whole">Whole</button><button data-shape="Cutaway">Cutaway</button><button data-shape="Sliced">Sliced</button>
+          </div>
+        </div>
         <div id="passengerTools" class="toolgroup">
           <label for="scopeSelect" class="srOnly">Example view</label>
           <select id="scopeSelect" aria-label="Example view">
-            <option value="" disabled>Custom selection</option>
+            <option value="">Cabin overview</option>
             <option value="PSU-7L">Passenger services</option>
             <option value="VENT-7A">Air distribution</option>
             <option value="IFE-7A">Seatback IFE</option>
@@ -246,13 +265,14 @@ dialog#notes p strong{color:#253f4b}
           </select>
           <span class="scopeChip" title="Current view scope">Scope&nbsp;<b id="sysScope">Cabin</b></span>
           <div class="explodeControl">
-            <label for="spread">Explode</label>
+            <label for="spread">Pull apart</label>
             <input id="spread" type="range" min="0" max="100" aria-label="Explode components">
             <output id="pct" for="spread">25%</output>
           </div>
           <button id="sysFit" class="toolBtn">Fit</button>
           <button id="sysReset" class="toolBtn">Assemble</button>
         </div>
+        <button id="more" aria-label="More controls" aria-expanded="false">•••</button>
         <div id="cameraTools" class="toolgroup" hidden>
           <button id="related" class="toolBtn" aria-pressed="false" title="Highlight directly linked components">Show links</button>
           <button id="hardware" class="toolBtn" hidden>Access detail</button>
@@ -275,17 +295,28 @@ dialog#notes p strong{color:#253f4b}
       <div id="tag"></div>
     </div>
   </section>
-  <aside id="info" aria-label="Inspector"></aside>
+  <aside id="inspector" aria-label="Inspector">
+    <div id="inspectBar"><button id="back">‹ Back</button><button id="closeInfo" class="close" aria-label="Close inspector">×</button></div>
+    <div id="info"></div>
+  </aside>
+  <div id="options" hidden></div>
+  <div id="layerList" hidden></div>
+  <div id="sliceTools" hidden>
+    <label>Section <output id="station"></output><input type="range" id="slice" min="0" max="1000" value="480"></label>
+    <button id="axis">Along cabin</button><button id="flip">Reverse side</button>
+  </div>
+  <button id="connections" hidden>Connections</button>
+  <div id="caption"><button id="dismiss" aria-label="Dismiss legend">×</button><span>52 seats · 13 rows</span></div>
 </main>
-<footer id="status"></footer>
+<footer hidden id="status"></footer>
 <dialog id="notes" aria-labelledby="notesTitle">
   <form method="dialog" class="notesHead"><h2 id="notesTitle">Model notes</h2><button class="toolBtn">Close</button></form>
   <div class="notesBody">
     <p><strong>Using the workspace.</strong> The top bar switches between Systems, Engineering and Manufacturing. Each workspace remembers its last subview: returning to Manufacturing, for example, restores whichever of Task planning or Cabin progress you used last.</p>
     <p><strong>Engineering.</strong> 3D model, Plan and Walk inspect the CPACS cabin layout. Walk starts near the aft galley facing forward; drag to look and use W/S or the scroll wheel to move along the aisle. Structure opens the partial structural example. Select objects in the view or explorer; double-click to focus. Teal marks the selection, and Show links highlights one hop; blue marks directly linked objects. Selecting an Instance of relationship shows other occurrences.</p>
-    <p><strong>Systems.</strong> Passenger systems shows illustrative power and wired media paths. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
+    <p><strong>Systems.</strong> All systems shows the cabin. Choose a system to highlight its equipment and routes. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
     <p><strong>Electrical.</strong> The Electrical view is a fictional single-line example. Select a light to trace its supply or distribution equipment and highlight downstream loads. Cable routes, hardware and lengths are illustrative. Return paths and protection are omitted. Installation plan opens the corresponding task in Manufacturing.</p>
-    <p><strong>Passenger services.</strong> Each overhead passenger service unit groups two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Rear connections shows illustrative local runs to the air, lighting, call and oxygen paths. Trace actions open the existing air or electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p>
+    <p><strong>Passenger services.</strong> Each overhead passenger service unit groups two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Orbit around the unit to inspect its air, lighting, call and oxygen connections. Trace actions open the existing air or electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p>
     <p><strong>Manufacturing.</strong> Task planning is a fictional planning example only. Supports and local hinged covers are illustrative. In Access detail, the indicator tests the sight line from the camera to one cable point against the cover only; it is not a clearance or inspection certification. Orange marks parts involved in the selected task. Prerequisites and successors explain why the order matters; the operations list is an index, not a mandatory sequence. Start installation runs the illustrative light and harness exercise.</p>
     <p><strong>Cabin progress.</strong> Progress shares a junction box across its branch. Counts include shared tasks per light and count them once cabin-wide. Ready to connect requires both mounted endpoints and harness retention. Restart light retains the junction box. Reset only changes the view; Clear cabin progress removes saved work. Successful steps are stored in this browser under cabin-atlas.ra52.installations.v1.</p>
     <p><strong>Data and coordinates.</strong> RA-52 is a demonstration name for the DLR CPACS short-range cabin example. CPACS labels indicate XML references. Spatial links are inferred from placement and do not prove a physical attachment. Deck coordinates in metres use X aft, Y right and Z up. Positions are footprint centres at the base for cabin equipment. Use the source for exact definitions.</p>
