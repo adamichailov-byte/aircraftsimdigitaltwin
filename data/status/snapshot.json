@@ -1,0 +1,4551 @@
+{
+  "version": 1,
+  "aircraft": "RA-52-001",
+  "configuration": "RA-52-A",
+  "source": "RA-52 workshop sample",
+  "kind": "snapshot",
+  "id": "sample-1",
+  "revision": 1,
+  "coverage": "cabin",
+  "observed": "2026-12-30T12:00:00Z",
+  "recorded": "2026-12-30T12:00:00Z",
+  "records": [
+    {
+      "id": "access:W-LT-04L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-04L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-04L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-04L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-04L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-04L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-04L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-04L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "kit:W-LT-04L",
+      "status": "received",
+      "label": "Connector kit 04L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "access:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-05L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "kit:W-LT-05L",
+      "status": "received",
+      "label": "Connector kit 05L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "finding:close:W-LT-05L",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "passed",
+      "detail": "Loose termination at the lamp",
+      "action": "Recrimp and verify retention",
+      "hours": 1.5,
+      "cycles": 1
+    },
+    {
+      "id": "access:W-LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-06L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-06L",
+      "status": "active",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.25
+    },
+    {
+      "id": "close:W-LT-06L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "kit:W-LT-06L",
+      "status": "received",
+      "label": "Connector kit 06L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "finding:close:W-LT-06L",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "corrected",
+      "detail": "Loose termination at the lamp",
+      "action": "Recrimp and verify retention",
+      "hours": 2,
+      "cycles": 1
+    },
+    {
+      "id": "access:W-LT-07L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-07L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-07L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-07L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-07L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-07L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "due": "2026-12-30T10:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-07L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "due": "2026-12-30T14:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-07L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "due": "2026-12-30T15:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "kit:W-LT-07L",
+      "status": "missing",
+      "label": "Connector kit 07L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "access:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-08L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-7L",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "received",
+      "label": "power lead",
+      "promised": "2026-12-30T10:00:00Z"
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-7L",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "missing",
+      "label": "data lead",
+      "promised": "2026-12-30T10:00:00Z"
+    },
+    {
+      "id": "access:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-01L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-1L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-01R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-1R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-02L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-2L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-02R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-2R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-03L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-3L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 1.25,
+      "due": "2026-12-30T10:00:00Z"
+    },
+    {
+      "id": "inspect:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-03R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-3R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-4L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-04R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-4R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-5L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-05R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-5R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FL/SEB-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FL/SEB-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-6L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-06R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-6R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-7L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-07R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-FR/SEB-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-FR/SEB-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-FR/SEB-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-FR/SEB-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-7R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row8L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-8L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-8L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-08R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AR/SEB-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-AR/SEB-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-AR/SEB-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-AR/SEB-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-8R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-09L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-09L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row9L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-9L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-9L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-09R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AR/SEB-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-AR/SEB-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-AR/SEB-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-AR/SEB-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-9R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-10L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row10L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-10L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-10L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "site:LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "join:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-LT-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:mainDeck_row10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AR/SEB-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:power/ZONE-AR/SEB-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "connect:data/ZONE-AR/SEB-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "check:data/ZONE-AR/SEB-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "support:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "return:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "call:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "oxygen:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "release:PSU-10R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-11L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row11L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-11L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-11L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-11R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row11R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AR/SEB-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AR/SEB-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AR/SEB-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AR/SEB-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-11R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-11R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-12L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row12L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-12L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-12L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-12R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row12R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AR/SEB-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AR/SEB-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AR/SEB-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AR/SEB-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-12R",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-12R",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "access:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "route:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "retain:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:LT-13L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 1,
+      "bookedHours": 0
+    },
+    {
+      "id": "join:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "inspect:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "close:W-LT-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "mount:mainDeck_row13L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "connect:power/ZONE-AL/SEB-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:power/ZONE-AL/SEB-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "connect:data/ZONE-AL/SEB-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "check:data/ZONE-AL/SEB-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "support:PSU-13L",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "supply:PSU-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "return:PSU-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "call:PSU-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "oxygen:PSU-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "release:PSU-13L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0
+    },
+    {
+      "id": "site:BUS",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:BUS",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "site:PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "site:J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "site:J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "mount:J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 1,
+      "bookedHours": 1
+    },
+    {
+      "id": "access:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "join:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-PDU",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "join:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-J-FL",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "join:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-J-FR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "access:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "route:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "retain:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "join:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "inspect:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "close:W-J-AR",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T11:05:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "kit:W-LT-01L",
+      "status": "received",
+      "label": "Connector kit 1L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-02L",
+      "status": "received",
+      "label": "Connector kit 2L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-03L",
+      "status": "received",
+      "label": "Connector kit 3L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-08L",
+      "status": "received",
+      "label": "Connector kit 8L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-09L",
+      "status": "received",
+      "label": "Connector kit 9L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-10L",
+      "status": "received",
+      "label": "Connector kit 10L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-11L",
+      "status": "received",
+      "label": "Connector kit 11L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-12L",
+      "status": "received",
+      "label": "Connector kit 12L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-13L",
+      "status": "received",
+      "label": "Connector kit 13L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-01R",
+      "status": "received",
+      "label": "Connector kit 1R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-02R",
+      "status": "received",
+      "label": "Connector kit 2R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-03R",
+      "status": "received",
+      "label": "Connector kit 3R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-04R",
+      "status": "received",
+      "label": "Connector kit 4R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-05R",
+      "status": "received",
+      "label": "Connector kit 5R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-06R",
+      "status": "received",
+      "label": "Connector kit 6R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-07R",
+      "status": "received",
+      "label": "Connector kit 7R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-08R",
+      "status": "received",
+      "label": "Connector kit 8R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-09R",
+      "status": "received",
+      "label": "Connector kit 9R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-10R",
+      "status": "received",
+      "label": "Connector kit 10R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-11R",
+      "status": "missing",
+      "label": "Connector kit 11R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "kit:W-LT-12R",
+      "status": "received",
+      "label": "Connector kit 12R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-1L",
+      "status": "received",
+      "label": "Seat lead 1L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-1L",
+      "status": "received",
+      "label": "Seat lead 1L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-1R",
+      "status": "received",
+      "label": "Seat lead 1R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-1R",
+      "status": "received",
+      "label": "Seat lead 1R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-2L",
+      "status": "received",
+      "label": "Seat lead 2L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-2L",
+      "status": "received",
+      "label": "Seat lead 2L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-2R",
+      "status": "received",
+      "label": "Seat lead 2R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-2R",
+      "status": "received",
+      "label": "Seat lead 2R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-3L",
+      "status": "received",
+      "label": "Seat lead 3L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-3L",
+      "status": "received",
+      "label": "Seat lead 3L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-3R",
+      "status": "received",
+      "label": "Seat lead 3R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-3R",
+      "status": "received",
+      "label": "Seat lead 3R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-4L",
+      "status": "received",
+      "label": "Seat lead 4L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-4L",
+      "status": "received",
+      "label": "Seat lead 4L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-4R",
+      "status": "received",
+      "label": "Seat lead 4R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-4R",
+      "status": "received",
+      "label": "Seat lead 4R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-5L",
+      "status": "received",
+      "label": "Seat lead 5L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-5L",
+      "status": "received",
+      "label": "Seat lead 5L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-5R",
+      "status": "received",
+      "label": "Seat lead 5R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-5R",
+      "status": "received",
+      "label": "Seat lead 5R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FL/SEB-6L",
+      "status": "received",
+      "label": "Seat lead 6L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FL/SEB-6L",
+      "status": "received",
+      "label": "Seat lead 6L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-6R",
+      "status": "received",
+      "label": "Seat lead 6R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-6R",
+      "status": "received",
+      "label": "Seat lead 6R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-FR/SEB-7R",
+      "status": "received",
+      "label": "Seat lead 7R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-FR/SEB-7R",
+      "status": "received",
+      "label": "Seat lead 7R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-8L",
+      "status": "received",
+      "label": "Seat lead 8L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-8L",
+      "status": "received",
+      "label": "Seat lead 8L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AR/SEB-8R",
+      "status": "received",
+      "label": "Seat lead 8R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AR/SEB-8R",
+      "status": "received",
+      "label": "Seat lead 8R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-9L",
+      "status": "received",
+      "label": "Seat lead 9L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-9L",
+      "status": "received",
+      "label": "Seat lead 9L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AR/SEB-9R",
+      "status": "received",
+      "label": "Seat lead 9R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AR/SEB-9R",
+      "status": "received",
+      "label": "Seat lead 9R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-10L",
+      "status": "received",
+      "label": "Seat lead 10L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-10L",
+      "status": "received",
+      "label": "Seat lead 10L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AR/SEB-10R",
+      "status": "received",
+      "label": "Seat lead 10R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AR/SEB-10R",
+      "status": "received",
+      "label": "Seat lead 10R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-11L",
+      "status": "received",
+      "label": "Seat lead 11L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-11L",
+      "status": "received",
+      "label": "Seat lead 11L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AR/SEB-11R",
+      "status": "missing",
+      "label": "Seat lead 11R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AR/SEB-11R",
+      "status": "missing",
+      "label": "Seat lead 11R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-12L",
+      "status": "received",
+      "label": "Seat lead 12L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-12L",
+      "status": "received",
+      "label": "Seat lead 12L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AR/SEB-12R",
+      "status": "received",
+      "label": "Seat lead 12R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AR/SEB-12R",
+      "status": "received",
+      "label": "Seat lead 12R",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:power/ZONE-AL/SEB-13L",
+      "status": "received",
+      "label": "Seat lead 13L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "lead:data/ZONE-AL/SEB-13L",
+      "status": "received",
+      "label": "Seat lead 13L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "finding:close:W-LT-02R",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "passed",
+      "detail": "Harness retention",
+      "action": "Replace saddle and inspect",
+      "hours": 1,
+      "cycles": 1
+    },
+    {
+      "id": "finding:close:W-LT-03R",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "passed",
+      "detail": "Harness retention",
+      "action": "Replace saddle and inspect",
+      "hours": 3,
+      "cycles": 2
+    },
+    {
+      "id": "finding:close:W-LT-09R",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "passed",
+      "detail": "Harness retention",
+      "action": "Replace saddle and inspect",
+      "hours": 1,
+      "cycles": 1
+    },
+    {
+      "id": "revision:IFE-7A",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "installed",
+      "installed": "A",
+      "required": "A",
+      "serial": "RA52-IFE-7A-02"
+    },
+    {
+      "id": "revision:IFE-9C",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "replaced",
+      "installed": "B",
+      "required": "B",
+      "serial": "RA52-IFE-9C-02",
+      "previous": "RA52-IFE-9C-01"
+    },
+    {
+      "id": "revision:IFE-11D",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "installed",
+      "installed": "A",
+      "required": "B",
+      "serial": "RA52-IFE-11D-02"
+    },
+    {
+      "id": "revision:LT-05L",
+      "observed": "2026-12-30T12:00:00Z",
+      "status": "repaired",
+      "installed": "A",
+      "required": "A",
+      "serial": "RA52-LT-05L-02"
+    }
+  ]
+}

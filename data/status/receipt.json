@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "aircraft": "RA-52-001",
+  "configuration": "RA-52-A",
+  "source": "RA-52 workshop sample",
+  "kind": "update",
+  "id": "receipt-2",
+  "base": 1,
+  "revision": 2,
+  "observed": "2026-12-30T12:15:00Z",
+  "recorded": "2026-12-30T12:15:00Z",
+  "records": [
+    {
+      "id": "kit:W-LT-07L",
+      "status": "received",
+      "label": "Connector kit 07L",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:15:00Z"
+    }
+  ]
+}

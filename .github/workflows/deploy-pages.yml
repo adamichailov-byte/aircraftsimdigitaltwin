@@ -1,4 +1,4 @@
-name: Deploy aircraft demos
+name: Deploy Cabin Atlas
 
 on:
   push:
@@ -22,22 +22,36 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.12.0
+          node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            archive/aircraft-assembly/package-lock.json
 
-      - name: Install dependencies
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Cabin Atlas dependencies
         run: npm ci
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Build project site
-        run: npm run build -- --base=/aircraftsimdigitaltwin/
-
-      - name: Stage Cabin Atlas
+      - name: Build and check Cabin Atlas
         run: |
-          mkdir -p dist/cabin-atlas
-          cp feasibility/Cabin3D/CabinAtlas.html dist/cabin-atlas/index.html
+          npm run build
+          npm run check
+
+      - name: Build archived factory simulator
+        working-directory: archive/aircraft-assembly
+        run: |
+          npm ci
+          npm run build -- --base=./
+
+      - name: Stage the factory under its own address
+        run: cp -R archive/aircraft-assembly/dist dist/factory
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4

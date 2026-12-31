@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "aircraft": "RA-52-002",
+  "configuration": "RA-52-B",
+  "source": "RA-52 workshop sample",
+  "kind": "snapshot",
+  "id": "sample-B-1",
+  "revision": 1,
+  "coverage": "cabin",
+  "observed": "2026-12-30T12:00:00Z",
+  "recorded": "2026-12-30T12:00:00Z",
+  "records": [
+    {
+      "id": "revision:IFE-7A",
+      "status": "installed",
+      "serial": "RA52-002-7A",
+      "installed": "B",
+      "required": "B",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "mount:mainDeck_row7L",
+      "status": "accepted",
+      "finished": "2026-12-30T11:05:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "shielded:data/ZONE-FL/SEB-7L",
+      "label": "Shielded data lead",
+      "status": "received",
+      "promised": "2026-12-30T10:00:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "connect:data/ZONE-FL/SEB-7L",
+      "status": "accepted",
+      "finished": "2026-12-30T11:30:00Z",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "shield:data/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "check:data/ZONE-FL/SEB-7L",
+      "status": "pending",
+      "observed": "2026-12-30T12:00:00Z"
+    }
+  ]
+}

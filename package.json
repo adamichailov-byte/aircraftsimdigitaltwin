@@ -1,30 +1,17 @@
 {
-  "name": "assembly-aircraft-demo",
-  "version": "0.0.0",
+  "name": "cabin-atlas",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
+    "build": "node build.cjs",
+    "dev": "npm run build && npm run preview",
+    "preview": "node preview.cjs",
+    "check": "node tests/phase5.mjs && node tests/check-routing.mjs && node tests/check-psu.mjs && node tests/check-exercise.mjs",
+    "test": "npm run check && node tests/check-geometry.cjs && node tests/test.cjs && node tests/layout.cjs && node tests/phase5.cjs"
   },
   "dependencies": {
-    "@js-temporal/polyfill": "0.5.1",
-    "@react-three/drei": "10.7.9",
-    "@react-three/fiber": "9.8.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "three": "0.180.0"
-  },
-  "devDependencies": {
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "@types/three": "0.180.0",
-    "typescript": "5.9.3",
-    "vite": "8.3.4"
+    "esbuild": "^0.25.10",
+    "playwright-core": "^1.55.0",
+    "three": "^0.180.0"
   }
 }

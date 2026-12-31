@@ -1,64 +1,52 @@
-# Aircraft Assembly Simulation
+# Cabin Atlas
 
-A standalone, interactive 3D simulation of a fictional aircraft final-assembly plant. Explore the factory, follow aircraft and material-handling work, and see how schedules, inventory, staffing, and disruptions affect production.
+Explore the fictional RA-52 cabin in 3D, trace power and data through a seat pair, and follow a lighting installation from its first task to the final inspection. The model has 52 seats in 13 rows and 26 passenger service units.
 
-This is a learning and portfolio project. It runs in your browser and needs no backend or account.
+**[Open the offline viewer](CabinAtlas.html)** by downloading the file and opening it in a WebGL 2 browser. It includes the model, scripts, styles and licenses. It runs without a server or network connection.
 
-## Run it
+![Cabin Atlas cutaway](docs/screenshots/systems.png)
 
-Install [Node.js 22.12 or newer](https://nodejs.org/) and use a WebGL 2 capable browser. From this folder:
+## Aircraft status and diagrams
 
-```powershell
+Open **Manufacturing → Aircraft status** to see the fictional RA-52-001 build. Select the row 7 connector shortage or explore Progress, Delay, Rework, Quality, Labor and Revisions. Group the 536 operations by row, side, zone or system. **Compare builds** shows the revised seat display and harness on Build 002. Use **Systems → Diagram** to trace power, entertainment, air, cabin communication and emergency oxygen.
+
+For a live local update, run `npm run preview` after building. Open [the viewer](http://127.0.0.1:5174/) and [the publisher](http://127.0.0.1:5174/publisher) in separate windows. Send the row 7 kit receipt. In the standalone HTML, use **Import JSON** with `data/status/receipt.json`. See the [feed guide](docs/guide.md#aircraft-status) for status definitions and the report format.
+
+## Explore the cabin
+
+- **Systems** opens in Cabin. Check individual systems to combine them, or select **All systems** to turn all five on or off. Use **Layers** to bring the shell, floor and seats back into a systems view.
+- **Screen 7A** is a good starting point. Find it under **Parts**, select **Explode seat pair**, set **Pull apart** to zero and choose **Seat harness**. Orbit underneath to follow the feeds through the leg and into the electronics box. Select **Electrical power** or **Wired data** to trace a single connection.
+- **Engineering** includes the 3D model, Plan, Walk and Structure. In Walk, use W and S to move along the aisle.
+- **Manufacturing** includes task planning and cabin progress. Select a light to start an installation exercise. Progress stays in the current browser profile.
+
+The [viewer guide](docs/guide.md) covers the controls, model assumptions and source data. See [routing coverage](docs/ROUTING.md) for the connection checks and performance measurements.
+
+## Build and test
+
+Install [Node.js 24](https://nodejs.org/) and [Python 3.12](https://www.python.org/). From the repository root:
+
+```sh
 npm ci
-npm run dev
-```
-
-Open the local address shown in the terminal. To create and preview a production build:
-
-```powershell
 npm run build
-npm run preview
+npm run check
 ```
 
-## Explore
+The build regenerates `data/aircraft.json` and `CabinAtlas.html`. It stages identical copies at `dist/index.html` and `dist/cabin-atlas/index.html` for GitHub Pages. Run `npm run preview` to serve the built page at [localhost:5174](http://127.0.0.1:5174/), or `npm run dev` to rebuild first.
 
-- Orbit with the mouse, right-drag to pan, and scroll to zoom. Focus the scene and use **W/A/S/D** to move the camera. **Home** resets the view; **+ / −** adjusts zoom.
-- Use **Options** to show or hide roofs, structural beams, and supporting buildings. Choose a guided tour or a production stage to focus an area.
-- Select an aircraft in the scene or in the aircraft list to inspect its tasks, materials, resources, and alerts. Use **Follow aircraft** to track a moving aircraft; camera input releases tracking.
-- Play, pause, or advance the simulation clock. Open the master schedule, timeline, and production results to inspect work, queues, deliveries, inventory use, and modeled costs.
-- Adjust scenario settings to explore bounded changes to supply, staffing, task durations, quality checks, and the work calendar. **Apply settings & restart** starts a fresh run paused; press **Play** to watch it unfold. The full-horizon calculation in Run results is an optional batch shortcut. Compare runs or use seeded experiments to see a range of possible outcomes.
+`npm run check` verifies report handling, work rules, routing, passenger service units and installation exercises. Run `npm test` after building to include the geometry, offline interaction and HTTP layout tests. The browser tests use Edge by default. Set `ATLAS_CHROMIUM` to an installed Chromium executable to use it instead. The original browser suites save screenshots under `cabin-atlas-tests` in the system temporary directory. Phase 5 screenshots go to `../tmp/atlas-review`.
 
-For ready-to-import runs, see [Example scenarios](examples/README.md). User guides are in [docs](docs/).
+## Repository layout
 
-## Cabin feasibility study and Cabin Atlas
+| Location | Contents |
+| --- | --- |
+| [src](src/) | Viewer, rendering, controls and HTML template |
+| [model](model/) | Python generators for the cabin, systems and exercises |
+| [data](data/) | Generated model and [CPACS inputs and license](data/cpacs/) |
+| [tests](tests/) | Model checks and browser tests |
+| [docs](docs/) | Guide, routing notes, backlog and reference screenshots |
+| [archive/aircraft-assembly](archive/aircraft-assembly/) | Earlier factory simulator with its own dependencies, build, guides and scenarios |
+| [archive/feasibility](archive/feasibility/) | Original aircraft file study, source snapshots and reproducible audit |
 
-The repository also contains the CPACS-based cabin feasibility study and its offline 3D demonstrator, **Cabin Atlas**, under [feasibility/](feasibility/).
+The [Pages workflow](.github/workflows/deploy-pages.yml) publishes Cabin Atlas at the project root and retains the `/cabin-atlas/` address. It builds the archived simulator separately for `/factory/`. Cabin Atlas builds locally with its own dependencies.
 
-- Open [CabinAtlas.html](feasibility/Cabin3D/CabinAtlas.html) directly in a WebGL 2 browser. The page embeds its viewer, data and licences, and needs no server or network.
-- Read [Feasibility.md](feasibility/Feasibility.md) for the source-file assessment and [Cabin3D/README.md](feasibility/Cabin3D/README.md) for the viewer, passenger service unit, systems, manufacturing and air-distribution notes.
-- Rebuild and check the cabin work from `feasibility/Cabin3D`:
-
-```powershell
-npm.cmd ci
-node build.cjs
-node check-psu.mjs
-node check-exercise.mjs
-node test.cjs
-```
-
-Cabin Atlas is independent of the factory simulation and combines DLR CPACS example data with illustrative additions. Its layouts, systems, installation plans and hardware are not certified engineering or maintenance instructions.
-
-## Host live demos
-
-This repository includes a GitHub Actions workflow that builds the factory simulation and publishes it to GitHub Pages, together with the offline Cabin Atlas page, whenever `main` is updated. The published demos are:
-
-- [Factory assembly simulation](https://adamichailov-byte.github.io/aircraftsimdigitaltwin/)
-- [Cabin Atlas](https://adamichailov-byte.github.io/aircraftsimdigitaltwin/cabin-atlas/)
-
-GitHub Pages sites are public, even when the repository itself is private.
-
-## What the model represents
-
-The plant builds one fictional A-100 aircraft through a sequence of assembly bays, paint, acceptance checks, and delivery. Its discrete-event simulation models work tasks, shifts, finite crews and equipment, incoming inventory deliveries, station capacity, aircraft movement, and a shared production schedule. The 3D scene presents the current or historical state of that model.
-
-All aircraft, plant geometry, rates, capacities, schedules, and outcomes are illustrative. They are not based on manufacturer CAD, released work instructions, a validated factory, or live operational data. The demo does not connect to industrial systems and is not an engineering, safety, delivery, or financial forecast. See [asset and model notes](ASSETS.md) and the guides for cost and scenario assumptions.
+The cabin uses [DLR CPACS examples](https://github.com/DLR-SL/CPACS/tree/38b5ac6632f8751a3f30fa0eff6ab7c5c106a4a1/examples) under the [Apache 2.0 license](data/cpacs/license.txt). Equipment details, routes and installation exercises are illustrative. They are unsuitable for engineering approval or maintenance work.
