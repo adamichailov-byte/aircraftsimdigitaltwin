@@ -13,7 +13,7 @@ export function drawProgress(model,cabin,current,select,start,refresh){
    return b
  }
  const complete=[...cabin.lights.values()].filter(l=>cabin.done.has('close:'+l.wire)).length
- pane.innerHTML='<div class="heading"><strong>Cabin progress · '+complete+' / 26 finished</strong><small>'+cabin.done.size+' unique tasks complete</small></div>'
+ pane.innerHTML='<div class="heading"><strong>Lighting practice · '+complete+' / 26 finished</strong><small>'+cabin.done.size+' steps saved</small></div>'
  const board=document.createElement('div')
  board.id='branches'
  for(const [source,list] of cabin.branches){
@@ -34,7 +34,7 @@ export function drawProgress(model,cabin,current,select,start,refresh){
  legend.className='key'
  legend.innerHTML='<span>Planned</span><span>Mounted / routed</span><span>Ready to connect</span><span>Connected</span>'
  pane.append(legend)
- info.innerHTML='<h3>Cabin installation</h3><h2>'+model.nodes[current].title+'</h2><code>'+current+'</code>'
+ info.innerHTML='<h3>Lighting practice · '+complete+' of 26 finished</h3><h2>'+model.nodes[current].title+'</h2><p>Choose a light to practice installation. Your steps stay separate from Aircraft status.</p>'
  if(lamp){
    const desc=cabin.describe(lamp)
    const button=document.createElement('button')
@@ -42,8 +42,8 @@ export function drawProgress(model,cabin,current,select,start,refresh){
    button.textContent=desc.progress===10?'Review installation':desc.progress?'Continue installation':'Start installation'
    button.onclick=()=>start(lamp.id)
    info.append(button)
-   const details=document.createElement('div')
-   details.innerHTML='<p><strong>'+desc.label+' · '+desc.progress+'/10</strong></p>'
+   const details=document.createElement('details')
+   details.innerHTML='<summary>'+desc.label+' · '+desc.progress+' of 10 steps</summary>'
    if(desc.waiting.length){
      details.innerHTML+='<h3>Connection requires</h3>'
      for(const e of desc.waiting)details.innerHTML+='<p>'+cabin.title(e.before)+'<br><small>'+e.why+'</small></p>'
@@ -56,9 +56,9 @@ export function drawProgress(model,cabin,current,select,start,refresh){
  }
  if(branchId){
    const br=cabin.branch(branchId)
-   const section=document.createElement('div')
+   const section=document.createElement(lamp?'details':'div')
    section.id='branchWork'
-   section.innerHTML='<hr><h3>'+branchId+' · '+br.label+'</h3><p>'+br.message+'</p>'
+   section.innerHTML=(lamp?'<summary>Other lights on this branch</summary>':'<h3>'+br.label+'</h3>')+'<p>'+br.message+'</p>'
    for(const l of cabin.branches.get(branchId)){
      const d=cabin.describe(l)
      const b=entry(section,l.id,'Light '+name(l),d.label)

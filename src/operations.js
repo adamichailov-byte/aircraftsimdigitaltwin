@@ -24,8 +24,8 @@ export function manufacturing(model){
    $('#info .row').after(detail)
    for(const key of task.parts){
      const button=document.createElement('button')
-     button.textContent=key
-     button.title=model.nodes[key].title
+     button.textContent=model.nodes[key].title
+     button.title=key
      button.onclick=()=>select(key)
      detail.querySelector('#parts').append(button)
    }
@@ -42,7 +42,7 @@ export function manufacturing(model){
    }
    const before=precedence.filter(e=>e.after===chosen),after=precedence.filter(e=>e.before===chosen)
    const pane=$('#sequence')
-   pane.innerHTML='<div class="heading"><strong>Task precedence</strong><small>Fictional plan · illustrative geometry</small></div><div class="dependencies"></div>'
+   pane.innerHTML='<div class="heading"><strong>Task order</strong><small>Fictional plan · illustrative geometry</small></div><div class="dependencies"></div>'
    const block=(list,direction,label)=>{
      const box=document.createElement('div')
      box.className=direction

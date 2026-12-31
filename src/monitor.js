@@ -39,10 +39,10 @@ export function monitor(model,explorer,actions){
     const active=document.activeElement
     const focus=active?.dataset.subject||active?.textContent
     const parent=dock.contains(active)?dock:info.contains(active)?info:null
-    const scroll=[dock.scrollTop,dock.scrollLeft,info.scrollTop]
+    const scroll=[dock.scrollTop,dock.scrollLeft,info.scrollTop,$('#inspector').scrollTop]
     draw()
     if(parent) [...parent.querySelectorAll('button')].find(b=>(b.dataset.subject||b.textContent)===focus)?.focus({preventScroll:true})
-    ;[dock.scrollTop,dock.scrollLeft,info.scrollTop]=scroll
+    ;[dock.scrollTop,dock.scrollLeft,info.scrollTop,$('#inspector').scrollTop]=scroll
   }
   let lastMinute
   setInterval(()=>{
@@ -65,7 +65,8 @@ export function monitor(model,explorer,actions){
     if(!plan.scope.get(id)?.has(selectedTask))selectedTask=''
     subject=parts.has(id)||links.has(id)||model.psu.rows[id]?id:''
     if(!subject)group=''
-    if(subject)region=null
+    region=null
+    $('#inspector').scrollTop=0
     if(next==='diagram' && !pathsFor(graph,subject).length) subject=''
     options.medium=edge()?.medium||'both'
     options.expand=isolated=false
@@ -79,6 +80,7 @@ export function monitor(model,explorer,actions){
     draw()
   }
   function draw(){
+    const expanded=new Set([...document.querySelectorAll('#inspector details[open]')].map(d=>d.dataset.section))
     dock.replaceChildren()
     info.replaceChildren()
     const toolbar=element(dock,'div','')
@@ -89,16 +91,22 @@ export function monitor(model,explorer,actions){
       b.setAttribute('aria-pressed',String(active))
       return b
     }
-    if(mode==='status')drawStatus(toolbar,toggle)
+    if(mode==='status'){
+      drawStatus(toolbar,toggle)
+      for(const d of document.querySelectorAll('#inspector details'))if(expanded.has(d.dataset.section))d.open=true
+      actions.paint()
+      return
+    }
     if(mode==='diagram'){
       const paths=pathsFor(graph,subject)
       if(paths.length>1) for(const [id,label] of [['both',paths.length===2?'Both':'All paths'],...paths.map(p=>[p.type,labels[p.type]])]){
         toggle(label,options.medium===id,()=>{options.medium=id;draw()})
       }
       if(paths.some(p=>p.count>1)) toggle('Branches',options.expand,()=>{options.expand=!options.expand;draw()})
-      toggle('Isolate',isolated,()=>{isolated=!isolated;draw()})
-      element(toolbar,'button','Fit',()=>{actions.fit();dock.scrollLeft=0})
-      element(toolbar,'button','Overview',()=>select(''))
+      if(subject)toggle('Isolate',isolated,()=>{isolated=!isolated;draw()})
+      if(subject)element(toolbar,'button','Fit',()=>{actions.fit();dock.scrollLeft=0})
+      if(subject)element(toolbar,'button','Overview',()=>select(''))
+      else element(toolbar,'span','Choose a system or trace an example below.')
       const body=element(dock,'div','')
       if(subject) drawDiagram(body,graph,subject,options,select)
       else {
@@ -126,7 +134,7 @@ export function monitor(model,explorer,actions){
       }
     }
     const item=edge()
-    if(!subject && mode==='diagram') element(info,'p','Choose a system to browse its equipment, or select a component below to trace its connections.')
+    if(!subject){actions.paint();return}
     if(mode==='diagram'&&subject&&!pathsFor(graph,subject).length) element(info,'p','No connection modeled for this item.')
     element(info,'h3',item?item.medium+' connection':build.aircraft)
     element(info,'h2',subject?name(subject):mode==='diagram'?'System overview':'Aircraft status')
@@ -155,9 +163,7 @@ export function monitor(model,explorer,actions){
         if(edges.some(e=>!e.points))element(info,'p','Includes a logical connection.')
       }
     }
-    if(mode==='status'&&comparing)drawComparison()
-    else if(mode==='status')drawWork()
-    else if(subject){
+    if(subject){
       const work=plan.scope.get(subject)
       if(work){
         const results=evaluate(plan,feed.records,feed.asOf)
@@ -192,21 +198,109 @@ export function monitor(model,explorer,actions){
     if(layer==='Rework')return rows.some(r=>r.finding?.status==='corrected'||r.finding?.status==='open')?'#ff7e91':rows.some(r=>r.finding)?'#c7a1ff':'#818b9b'
     return colors[['Blocked','Active','Ready','Unknown','Accepted'].find(state=>rows.some(r=>r.state===state))]
   }
+  function fold(parent,label,key){
+    const d=element(parent,'details','')
+    d.dataset.section=key
+    element(d,'summary',label)
+    return d
+  }
+  const captions={Accepted:'Complete',Active:'In progress',Ready:'Ready to start',Blocked:'On hold',Unknown:'No update'}
   function drawStatus(toolbar,toggle){
     results=evaluate(plan,feed.records,feed.asOf)
     const rows=[...results.values()]
-    const count=state=>rows.filter(r=>r.state===state).length
-    const reported=rows.filter(r=>r.fact).length
-    for(const name of ['Progress','Delay','Rework','Quality','Labor','Revisions'])toggle(name,!comparing&&layer===name,()=>{comparing=false;layer=name;region=null;draw()})
-    toggle('Compare builds',comparing,()=>{
-      if(comparing){comparing=false;draw();return}
-      open('status','IFE-7A')
-      comparing=true
-      draw()
-      actions.focus()
-    })
-    element(toolbar,'button','All aircraft',()=>{region=null;select('')})
-    const file=element(toolbar,'input','')
+    const total=summarize(plan,results,plan.applicable)
+    const source=element(toolbar,'small',feed.receipt?'Test feed'+(feed.stale()?' · Stale':''):'Sample data')
+    source.className='source'
+    if(warning||feed.gap)element(dock,'p',feed.gap?'Missing updates. Import a new snapshot.':warning).className='warning'
+    const tabs=element(dock,'div','')
+    tabs.className='statusTabs'
+    const descriptions={
+      Progress:total.accepted+' of '+total.count+' tasks complete',
+      Delay:total.overdue+' overdue · '+total.historical+' finished late',
+      Rework:total.open+' open repairs · '+total.hours+' hours of rework',
+      Quality:total.affected+' of '+total.inspected+' inspected runs needed repair',
+      Labor:total.booked+' hours logged · '+total.planned+' planned',
+      Revisions:'Design mismatches · '+revisions().filter(r=>r.required!==r.installed).length
+    }
+    for(const key of Object.keys(descriptions)){
+      const b=toggle(key,!comparing&&key===layer,()=>{
+        layer=key
+        region=null
+        if(subject||comparing)select('')
+        else draw()
+        dock.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+      })
+      tabs.append(b)
+    }
+    if(subject||region||comparing){
+      element(dock,'button','‹ Aircraft overview',()=>select('')).className='overviewLink'
+      element(info,'h2',region?areaName(region.key):name(subject))
+      if(comparing)drawComparison()
+      else if(region)drawRegion()
+      else {
+        const actionsRow=element(info,'div','')
+        actionsRow.className='row'
+        element(actionsRow,'button','Focus',actions.focus)
+        if(pathsFor(graph,subject).length)element(actionsRow,'button','Diagram',()=>actions.switch('diagram'))
+        drawWork()
+      }
+    }else{
+      element(dock,'h2',descriptions[layer])
+      if(layer==='Progress'){
+        const progress=element(dock,'progress','')
+        progress.max=total.count
+        progress.value=total.accepted
+        progress.setAttribute('aria-label','Completed tasks')
+      }
+      const legends={
+        Progress:Object.fromEntries(Object.entries(colors).map(([k,v])=>[captions[k],v])),
+        Delay:{Late:'#ffb34f','No recorded delay':'#818b9b'},
+        Rework:{'On hold':'#ff7e91',Resolved:'#c7a1ff','No repair recorded':'#818b9b'},
+        Quality:{'Needed repair':'#ff9874',Inspected:'#79e4c5','No inspection':'#818b9b'},
+        Labor:{'Over plan':'#ff9874','Within plan':'#79e4c5','No hours logged':'#818b9b'},
+        Revisions:{Mismatch:'#ff9874',Replacement:'#c7a1ff',Matches:'#79e4c5',Unknown:'#818b9b'}
+      }
+      const legend=element(dock,'div','')
+      legend.className='legend'
+      for(const [label,color] of Object.entries(legends[layer]))element(legend,'span',label).style.setProperty('--mark',color)
+      element(dock,'h3',layer==='Revisions'?'Inspect a part':layer==='Labor'?'Compare hours':'Select a highlighted part')
+      const examples=[]
+      if(layer==='Revisions'){
+        for(const r of revisions())examples.push([r.id.slice(9),r.required!==r.installed?'Needs '+r.required+' · Installed '+r.installed:r.status])
+      }else for(const row of rows){
+        const id=row.id.split(':').at(-1)
+        const supply=feed.records.get(row.material)
+        if(layer==='Progress'&&supply?.status==='missing')examples.push([id,supply.label+' missing',row.id])
+        if(row.finding&&(['Quality','Rework'].includes(layer)||layer==='Progress'&&row.finding.status!=='passed'))
+          examples.push([id,row.finding.status==='passed'?'Repair accepted':'Needs reinspection',row.id])
+        if(layer==='Delay'&&row.late>0)examples.push([id,row.late+' min late',row.id,row.late])
+        if(layer==='Labor'&&row.fact?.bookedHours!=null&&row.fact?.plannedHours!=null)
+          examples.push([id,row.fact.bookedHours+' h of '+row.fact.plannedHours+' h planned',row.id,row.fact.bookedHours-row.fact.plannedHours])
+      }
+      examples.sort((a,b)=>(b[3]||0)-(a[3]||0))
+      if(layer==='Progress')examples.push(['W-LT-04L','View tasks'],['IFE-7A','View screen'],['W-LT-08L','View tasks'])
+      if(!examples.length)element(dock,'p','No examples in this report. Choose a part on the aircraft.')
+      let list=element(dock,'div','')
+      list.className='examples'
+      examples.forEach(([id,label,task],i)=>{
+        if(i===3){
+          list=fold(dock,'Show '+(examples.length-i)+' more','more-'+layer)
+          list.className='examples'
+        }
+        const b=element(list,'button','',()=>{selectedTask=task||'';select(id)})
+        element(b,'strong',name(id).replace(/^data · /,'Data cable to ').replace(/^power · /,'Power cable to '))
+        element(b,'small',label)
+        b.dataset.subject=id
+      })
+      if(layer!=='Revisions')drawRankings(fold(dock,'Compare areas','areas'))
+      element(dock,'button','Compare builds',()=>{select('IFE-7A');comparing=true;draw()}).className='compare'
+    }
+    const data=fold(info,'Data source','report')
+    const report=feed.report
+    element(data,'p',report.source+' · '+build.configuration+' · Revision '+report.revision)
+    element(data,'p','Observed '+time(report.observed)+' · '+(feed.receipt?'Received '+time(new Date(feed.receipt).toISOString()):'Offline sample')+(channel?' · Listening for test updates':''))
+    element(data,'p',rows.filter(r=>r.state==='Ready').length+' ready · '+rows.filter(r=>r.state==='Blocked').length+' blocked · '+total.reported+' reported')
+    const file=element(data,'input','')
     file.type='file'
     file.hidden=true
     file.accept='.json'
@@ -214,211 +308,158 @@ export function monitor(model,explorer,actions){
       try{receive(JSON.parse(await file.files[0].text()))}
       catch{warning='Cannot read this report';refresh()}
     }
-    element(toolbar,'button','Import JSON',()=>file.click())
-    if(comparing){
-      const heading=element(dock,'div','RA-52-001 · A  →  RA-52-002 · B     /     Screen 7A · Seat pair 7L')
-      heading.className='feedLine'
-      const grid=element(dock,'table','')
-      grid.className='ranking'
-      for(const values of [
-        ['Equipment','Screen 7A · A','Screen 7A · B'],
-        ['Data lead','Standard','Shielded'],
-        ['Inspection','Network check','Shield continuity + network check'],
-        ['Seat-pair operations','5','6']
-      ]){
-        const row=element(grid,'tr','')
-        for(const value of values)element(row,'td',value)
-      }
-      return
-    }
-    const line=element(dock,'div',build.aircraft+' · '+(feed.receipt?'Local test feed':'Sample snapshot')+' · '+time(feed.report.observed)+' · '+(feed.stale()?'Stale':'Current')+(channel?' · Listening':''))
-    line.className='feedLine'
-    if(warning||feed.gap)element(dock,'p',feed.gap?'Revision gap · fresh snapshot required':warning).className='warning'
-    const stats=element(dock,'div',count('Accepted')+' / '+rows.length+' accepted · '+count('Ready')+' ready · '+count('Blocked')+' blocked · '+count('Active')+' active · '+count('Unknown')+' unknown · '+reported+' reported')
-    stats.className='feedLine'
-    const list=element(dock,'div','')
-    list.className='branchList'
-    const legends={
-      Progress:colors,Delay:{'Late':'#ffb34f','No delay evidence':'#818b9b'},
-      Rework:{'Hold':'#ff7e91','Resolved':'#c7a1ff','No finding reported':'#818b9b'},
-      Quality:{'Rework recorded':'#ff9874','Inspected':'#79e4c5','No inspection':'#818b9b'},
-      Labor:{'Above plan':'#ff9874','Within plan':'#79e4c5','No labor report':'#818b9b'},
-      Revisions:{'Revision mismatch':'#ff9874','Replacement':'#c7a1ff','Matches design':'#79e4c5','Unknown':'#818b9b'}
-    }
-    const legend=legends[layer]
-    const key=element(dock,'div','')
-    key.className='legend'
-    for(const [label,color] of Object.entries(legend))element(key,'span',label).style.setProperty('--mark',color)
-    if(layer==='Revisions'){
-      for(const record of revisions()){
-        const id=record.id.slice(9)
-        const label=record.required!==record.installed?'Revision mismatch':record.status
-        element(list,'button',name(id)+' · '+label,()=>select(id)).dataset.subject=id
-      }
-    }
-    const alerts=[]
-    for(const row of rows){
-      const id=row.id.split(':').at(-1)
-      if(row.finding)alerts.push([id,(row.finding.status==='passed'?'Repair accepted':'Quality hold')+' · '+row.finding.hours+' h',row.finding.hours])
-      if(row.material&&feed.records.get(row.material)?.status==='missing')alerts.push([id,feed.records.get(row.material).label+' missing',row.late||0])
-      if(row.late>0&&(layer==='Delay'||row.material&&feed.records.get(row.material)?.status!=='missing'))alerts.push([id,plan.tasks.get(row.id).title+' · '+row.late+' min late',row.late,row.id])
-    }
-    const entries=alerts.filter(([id,label])=>layer==='Progress'&&!label.startsWith('Repair accepted')||layer==='Delay'&&label.endsWith('late')||layer==='Rework'&&label.endsWith(' h'))
-    for(const [id,label,,task] of entries.sort((a,b)=>b[2]-a[2])){
-      const b=element(list,'button',name(id)+' · '+label,()=>{selectedTask=task||'';select(id)})
-      b.dataset.subject=id
-      b.setAttribute('aria-pressed',String(subject===id&&(!task||task===selectedTask||!selectedTask&&task.startsWith('join:'))))
-    }
-    if(layer==='Progress'){
-      element(list,'button','Ready work · 4L',()=>select('W-LT-04L')).dataset.subject='W-LT-04L'
-      element(list,'button','Screen 7A',()=>select('IFE-7A')).dataset.subject='IFE-7A'
-      element(list,'button','Missing evidence · 8L',()=>select('W-LT-08L')).dataset.subject='W-LT-08L'
-    }
-    if(!subject&&layer!=='Revisions')drawRankings()
-    if(subject&&pathsFor(graph,subject).length){
-      const flow=element(dock,'div','')
-      drawDiagram(flow,graph,subject,options,select)
-      const badge=flow.querySelector('[aria-pressed=true]')
-      const scope=plan.scope.get(subject)
-      if(badge&&scope){
-        const states=[...scope].map(key=>results.get(key))
-        const primary=states.find(r=>r.material&&r.fact?.status!=='accepted')||states.find(r=>r.finding)
-        if(primary)badge.textContent+=' · '+primary.state
-      }
-    }
+    element(data,'button','Import JSON',()=>file.click())
   }
-  function drawRankings(){
+  const areaName=key=>({L:'Left side',R:'Right side'})[key]||key
+  function areaMetric(summary){
+    if(layer==='Quality'&&summary.inspected)return summary.affected+' of '+summary.inspected+' needed repair'
+    if(layer==='Progress')return summary.accepted+' of '+summary.count+' complete'
+    if(layer==='Labor'&&summary.laborCount)return summary.booked+' h logged · '+summary.planned+' planned'
+    return metric(layer,summary)
+  }
+  function drawRankings(parent){
     const groups=aggregate(plan,results,dimension)
-    const head=element(dock,'div','')
-    head.className='monitorTools'
-    const choice=element(head,'select','')
+    const choice=element(parent,'select','')
     choice.setAttribute('aria-label','Group by')
     for(const key of ['row','side','zone','system'])choice.add(new Option('By '+key,key))
     choice.value=dimension
-    choice.onchange=()=>{dimension=choice.value;region=null;draw()}
-    const total=summarize(plan,results,plan.applicable)
-    element(head,'strong',metric(layer,total))
-    const table=element(dock,'table','')
+    choice.onchange=()=>{dimension=choice.value;draw();dock.querySelector('select').focus()}
+    const table=element(parent,'table','')
     table.className='ranking'
     for(const summary of groups.sort((a,b)=>rank(layer,b)-rank(layer,a))){
       const tr=element(table,'tr','')
-      const b=element(element(tr,'td',''),'button',summary.key,()=>{region=summary;draw()})
-      b.setAttribute('aria-pressed',String(region?.key===summary.key))
-      element(tr,'td',metric(layer,summary))
-      element(tr,'td',summary.reported+' / '+summary.count+' reported')
+      element(element(tr,'td',''),'button',areaName(summary.key),()=>{region=summary;draw();$('#inspector').scrollTop=0})
+      element(tr,'td',areaMetric(summary))
     }
-    if(region)region=groups.find(g=>g.key===region.key)
+  }
+  function drawRegion(){
+    region=aggregate(plan,results,dimension).find(g=>g.key===region.key)
+    element(info,'p',areaMetric(region))
+    const relevant=row=>{
+      if(layer==='Quality'||layer==='Rework')return !!row.finding
+      if(layer==='Delay')return row.late>0
+      if(layer==='Labor')return row.fact?.bookedHours>row.fact?.plannedHours
+      return row.state==='Blocked'
+    }
+    const highlights=region.rows.filter(relevant).slice(0,3)
+    if(!highlights.length)element(info,'p','No flagged tasks in this area.')
+    let list=element(info,'div','')
+    list.className='workList'
+    const rest=region.rows.filter(row=>!highlights.includes(row))
+    for(const row of [...highlights,...rest]){
+      if(row===rest[0]){
+        list=element(fold(info,'Other tasks ('+rest.length+')','area-'+region.key),'div','')
+        list.className='workList'
+      }
+      const id=plan.locations.get(row.id).subject
+      const status=row.finding?(row.finding.status==='passed'?'Repair accepted':'Needs reinspection'):captions[row.state]
+      const btn=element(list,'button',plan.tasks.get(row.id).title+' · '+name(id)+' · '+status,()=>{selectedTask=row.id;select(id)})
+      btn.dataset.subject=row.id
+      btn.style.setProperty('--mark',colors[row.state])
+    }
   }
   function drawComparison(){
     const revised=evaluate(comparison.plan,comparison.feed.records,comparison.feed.asOf)
-    element(info,'h3','Configuration change · 7L')
+    element(info,'h3','Compare builds A and B')
     element(info,'p','Revision B uses a shielded data interface. The power path and seat mount are common to both builds.')
+    element(info,'p','Build B adds one check before the screen can be connected.')
+    const details=fold(info,'Compare installation records','builds')
     for(const link of comparison.links){
-      element(info,'p',name(link.source)+' → '+name(link.target)+' · '+link.interface)
+      element(details,'p',name(link.source)+' → '+name(link.target)+' · '+link.interface)
     }
-    element(info,'h3','Additional inspection')
+    element(details,'h3','Additional inspection')
     for(const id of comparison.added){
-      element(info,'p',comparison.plan.tasks.get(id).title+' · '+revised.get(id).state)
-      element(info,'p',comparison.plan.prerequisites.get(id)[0].why)
+      element(details,'p',comparison.plan.tasks.get(id).title+' · '+revised.get(id).state)
+      element(details,'p',comparison.plan.prerequisites.get(id)[0].why)
     }
     const check='check:data/ZONE-FL/SEB-7L'
-    element(info,'p',comparison.plan.prerequisites.get(check)[0].why)
+    element(details,'p',comparison.plan.prerequisites.get(check)[0].why)
     for(const [label,store,work] of [['Build 001',feed,plan],['Build 002',comparison.feed,comparison.plan]]){
       const record=store.records.get('revision:IFE-7A')
-      element(info,'h3',label+' · '+work.configuration)
-      element(info,'p',record?record.serial+' · Installed '+record.installed:'No installation report')
+      element(details,'h3',label+' · '+work.configuration)
+      element(details,'p',record?record.serial+' · Installed '+record.installed:'No installation report')
       const state=evaluate(work,store.records,store.asOf)
       for(const id of work.scope.get('IFE-7A')){
         if(!id.includes('data/'))continue
         const row=state.get(id)
-        element(info,'p',work.tasks.get(id).title+' · '+row.state+(row.fact?.finished?' · '+time(row.fact.finished):''))
+        element(details,'p',work.tasks.get(id).title+' · '+row.state+(row.fact?.finished?' · '+time(row.fact.finished):''))
       }
     }
   }
   function drawWork(){
-    const report=feed.report
-    element(info,'p',report.source+' · '+build.configuration+' · Revision '+report.revision)
-    element(info,'p','Reported '+time(report.recorded)+' · '+(feed.receipt?'Received '+time(new Date(feed.receipt).toISOString()):'Bundled snapshot')+' · '+Math.max(0,Math.floor((Date.now()-Date.parse(report.observed))/60000))+' min old')
-    if(!subject&&region){
-      element(info,'h3',region.key)
-      element(info,'p',metric(layer,region))
-      const list=element(info,'div','')
-      list.className='workList'
-      for(const row of region.rows){
-        const id=plan.locations.get(row.id).subject
-        const btn=element(list,'button',plan.tasks.get(row.id).title+' · '+name(id)+' · '+row.state,()=>{selectedTask=row.id;select(id)})
-        btn.dataset.subject=row.id
-        btn.style.setProperty('--mark',colors[row.state])
-      }
-      return
-    }
-    if(!subject){
-      element(info,'h3','Needs attention')
-      element(info,'p','Select a flagged run to inspect the work, evidence and affected tasks. Ready work reflects modeled requirements only.')
-      return
-    }
     const scope=plan.scope.get(subject)
     if(!scope){
-      element(info,'p','No plan modeled')
+      element(info,'p','This part has no sample tasks. Choose another part on the aircraft.')
       return
     }
     const rows=[...scope].map(id=>results.get(id))
+    const priority=layer==='Delay'?rows.find(r=>r.late>0):layer==='Labor'?rows.find(r=>r.fact?.bookedHours>r.fact?.plannedHours):null
+    const chosen=rows.find(r=>r.id===selectedTask)||priority||rows.find(r=>r.finding)||rows.find(r=>r.material&&feed.records.get(r.material)?.status==='missing')||rows.find(r=>!r.fact)||rows.find(r=>r.state==='Blocked')||rows.find(r=>r.state==='Active')||rows.find(r=>r.state==='Ready')||rows[0]
     const revision=feed.records.get('revision:'+subject)
     if(revision){
-      element(info,'h3','Installation history')
       element(info,'p','Required '+revision.required+' · Installed '+revision.installed+' · '+revision.status)
-      element(info,'p',revision.serial+(revision.previous?' · Replaced '+revision.previous:''))
     }
-    const summary=summarize(plan,results,scope)
-    if(['Quality','Labor','Rework'].includes(layer)){
-      element(info,'p',metric(layer,summary))
-      if(layer==='Labor')element(info,'p',summary.hours+' corrective person-hours recorded separately.')
-    }
-    const accepted=rows.filter(r=>r.state==='Accepted').length
-    element(info,'h3',accepted+' / '+rows.length+' accepted · '+rows.filter(r=>r.fact).length+' reported')
-    const list=document.createElement('div')
+    if(!chosen){element(info,'p','No tasks for this part.');return}
+    const state=element(info,'h3',captions[chosen.state])
+    state.style.setProperty('--mark',colors[chosen.state])
+    state.className='taskState'
+    element(info,'strong',plan.tasks.get(chosen.id).title)
+    const supply=feed.records.get(chosen.material)
+    const missing=chosen.gates.find(g=>!g.met)
+    const f=chosen.finding
+    let message={
+      Accepted:'This step is complete.',
+      Active:'Work has started on this step.',
+      Ready:'All requirements are met. This step can start.',
+      Unknown:'No task report received.',
+      Blocked:'Waiting for an earlier step.'
+    }[chosen.state]
+    if(f)message=(f.status==='passed'?'Repair accepted. ':'Reinspection needed. ')+f.detail+' · '+f.action
+    else if(supply?.status==='missing')message='Waiting for '+supply.label+'.'
+    else if(missing&&chosen.fact)message='Waiting for '+(plan.tasks.get(missing.id)?.title||'a status update')+'.'
+    element(info,'p',message)
+    if(chosen.late>0)element(info,'p',chosen.late+' minutes late')
+    if(layer==='Labor'&&chosen.fact?.bookedHours!=null)element(info,'p',chosen.fact.bookedHours+' hours logged · '+chosen.fact.plannedHours+' planned')
+    const tasks=fold(info,'All tasks ('+rows.length+')','tasks-'+subject)
+    const list=element(tasks,'div','')
     list.className='workList'
     for(const row of rows){
-      const title=plan.tasks.get(row.id).title
-      const b=element(list,'button',title+' · '+row.state,()=>{selectedTask=row.id;draw();info.scrollTop=0})
+      const b=element(list,'button',plan.tasks.get(row.id).title+' · '+captions[row.state],()=>{
+        selectedTask=row.id
+        draw()
+        $('#inspector').scrollTop=0
+        info.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+      })
       b.dataset.subject=row.id
-      b.setAttribute('aria-pressed',String(selectedTask===row.id))
+      b.setAttribute('aria-pressed',String(chosen.id===row.id))
       b.style.setProperty('--mark',colors[row.state])
     }
-    const chosen=rows.find(r=>r.id===selectedTask)||rows.find(r=>r.finding)||rows.find(r=>!r.fact)||rows.find(r=>r.material&&feed.records.get(r.material)?.status==='missing')||rows.find(r=>r.material&&r.fact?.status!=='accepted')||rows.find(r=>r.state==='Ready')||rows[0]
-    element(info,'h3',plan.tasks.get(chosen.id).title+' · '+chosen.state)
-    element(info,'code',chosen.id)
-    if(chosen.fact)element(info,'p','Observed '+time(chosen.fact.observed)+(feed.stale(chosen.fact)?' · Stale':''))
-    else element(info,'p','No task report received.')
-    if(chosen.fact?.due)element(info,'p','Due '+time(chosen.fact.due)+' · '+chosen.late+' min late')
-    if(chosen.fact?.finished)element(info,'p','Finished '+time(chosen.fact.finished))
-    if(chosen.fact?.plannedHours!==undefined)element(info,'p',chosen.fact.bookedHours+' booked / '+chosen.fact.plannedHours+' planned person-hours')
+    const details=fold(info,'Task records','records-'+subject)
+    element(details,'code',subject)
+    element(details,'p',chosen.id)
+    if(revision)element(details,'p',revision.serial+(revision.previous?' · Replaced '+revision.previous:''))
+    if(chosen.fact)element(details,'p','Observed '+time(chosen.fact.observed)+(feed.stale(chosen.fact)?' · Stale':''))
+    else element(details,'p','No task report received.')
+    if(chosen.fact?.due)element(details,'p','Due '+time(chosen.fact.due)+' · '+chosen.late+' min late')
+    if(chosen.fact?.finished)element(details,'p','Finished '+time(chosen.fact.finished))
+    if(chosen.fact?.plannedHours!==undefined)element(details,'p',chosen.fact.bookedHours+' booked / '+chosen.fact.plannedHours+' planned person-hours')
     for(const gate of [...chosen.gates].sort((a,b)=>Number(a.met)-Number(b.met))){
       const evidence=feed.records.get(gate.id)
       const label=plan.tasks.get(gate.id)?.title||evidence?.label|| (gate.id.startsWith('finding:')?'Quality hold':gate.id)
-      const row=element(info,'p',(gate.met===null?'? ':gate.met?'✓ ':'× ')+label+' · '+gate.reason)
+      const row=element(details,'p',(gate.met===null?'? ':gate.met?'✓ ':'× ')+label+' · '+gate.reason)
       if(evidence)element(row,'small',' · '+time(evidence.observed)+(feed.stale(evidence)?' · Stale':''))
       if(evidence?.promised)element(row,'small',' · Promised '+time(evidence.promised)+' · '+evidence.status)
     }
     if(chosen.finding){
       const f=chosen.finding
-      element(info,'h3',f.status==='passed'?'Repair accepted':'Closure held · Reinspection required')
-      element(info,'p',f.detail+' · '+f.action+' · '+f.hours+' corrective person-hours · '+f.cycles+' cycle')
+      element(details,'h3',f.status==='passed'?'Repair accepted':'Closure held · Reinspection required')
+      element(details,'p',f.detail+' · '+f.action+' · '+f.hours+' corrective person-hours · '+f.cycles+' cycle')
     }
     const affected=plan.affected(chosen.id).filter(id=>results.has(id)&&results.get(id).state!=='Accepted')
     if(affected.length){
-      element(info,'h3','Dependent work')
-      for(const id of affected)element(info,'p',plan.tasks.get(id).title+' · '+(results.get(id)?.late?'Overdue':'Awaiting prerequisite'))
-    }
-    element(info,'h3','Work package')
-    info.append(list)
-    const alternative=[...results.values()].find(r=>r.state==='Ready'&&!scope.has(r.id)&&r.id.startsWith('join:'))||[...results.values()].find(r=>r.state==='Ready'&&!scope.has(r.id))
-    if(alternative){
-      element(info,'h3','Other ready work')
-      const id=alternative.id.split(':').at(-1)
-      element(info,'button',plan.tasks.get(alternative.id).title+' · '+name(id),()=>{selectedTask=alternative.id;select(id)})
-      element(info,'p','All modeled gates satisfied. Staffing and tools are outside this plan.')
+      element(details,'h3','Dependent work')
+      for(const id of affected)element(details,'p',plan.tasks.get(id).title+' · '+(results.get(id)?.late?'Overdue':'Awaiting prerequisite'))
     }
   }
-  return {open,draw,color,get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
+  return {open,draw,color,progress(){layer='Progress';draw()},get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
 }

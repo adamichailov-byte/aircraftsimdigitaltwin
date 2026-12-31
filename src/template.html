@@ -202,6 +202,7 @@ dialog#notes p strong{color:#253f4b}
   <div class="headerMeta">
     <button id="partsButton" aria-expanded="false" aria-controls="explorer"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg> Parts</button>
     <button id="layerButton" aria-controls="layerList" aria-expanded="false">Layers</button>
+    <button id="tourButton" aria-label="Quick tour" title="Quick tour">Tour</button>
     <button id="about" title="Model notes" aria-label="Model notes">ⓘ</button>
   </div>
 </header>
@@ -312,15 +313,20 @@ dialog#notes p strong{color:#253f4b}
   <button id="connections" hidden>Connections</button>
   <div id="caption"><button id="dismiss" aria-label="Dismiss legend">×</button><span>52 seats · 13 rows</span></div>
 </main>
+<aside id="tour" hidden aria-label="Quick tour">
+  <div aria-live="polite" aria-atomic="true"><small></small><h2></h2><p></p></div>
+  <div class="tourActions"><button id="skipTour">Skip</button><button id="prevTour">Back</button><button id="nextTour">Start tour</button></div>
+</aside>
 <footer hidden id="status"></footer>
 <dialog id="notes" aria-labelledby="notesTitle">
   <form method="dialog" class="notesHead"><h2 id="notesTitle">Model notes</h2><button class="toolBtn">Close</button></form>
   <div class="notesBody">
-    <p><strong>Using the workspace.</strong> The top bar switches between Systems, Engineering and Manufacturing. Each workspace remembers its last subview: returning to Manufacturing, for example, restores whichever of Task planning or Cabin progress you used last.</p>
+    <p><strong>Using the workspace.</strong> The top bar switches between Systems, Engineering and Manufacturing. Each workspace remembers its last subview: returning to Manufacturing, for example, restores your last view. Use Tour for a short introduction.</p>
     <p><strong>Engineering.</strong> 3D model, Plan and Walk inspect the CPACS cabin layout. Walk starts near the aft galley facing forward; drag to look and use W/S or the scroll wheel to move along the aisle. Structure opens the partial structural example. Select objects in the view or explorer; double-click to focus. Teal marks the selection, and Show links highlights one hop; blue marks directly linked objects. Selecting an Instance of relationship shows other occurrences.</p>
     <p><strong>Systems.</strong> Cabin shows the aircraft. Turn on one or more systems to see their equipment and routes together. All systems turns every system on or off. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
     <p><strong>Electrical.</strong> The Electrical view is a fictional single-line example. Select a light to trace its supply or distribution equipment and highlight downstream loads. Cable routes, hardware and lengths are illustrative. Return paths and protection are omitted. Installation plan opens the corresponding task in Manufacturing.</p>
     <p><strong>Passenger services.</strong> Each overhead passenger service unit groups two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Orbit around the unit to inspect its air, lighting, call and oxygen connections. Trace actions open the existing air or electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p>
+    <p><strong>Aircraft status.</strong> Colors show sample work on one aircraft. Select a part to see what is holding up work or open Diagram to trace its connections. Data source accepts local test reports. Lighting practice has separate progress.</p>
     <p><strong>Manufacturing.</strong> Task planning is a fictional planning example only. Supports and local hinged covers are illustrative. In Access detail, the indicator tests the sight line from the camera to one cable point against the cover only; it is not a clearance or inspection certification. Orange marks parts involved in the selected task. Prerequisites and successors explain why the order matters; the operations list is an index, not a mandatory sequence. Start installation runs the illustrative light and harness exercise.</p>
     <p><strong>Cabin progress.</strong> Progress shares a junction box across its branch. Counts include shared tasks per light and count them once cabin-wide. Ready to connect requires both mounted endpoints and harness retention. Restart light retains the junction box. Reset only changes the view; Clear cabin progress removes saved work. Successful steps are stored in this browser under cabin-atlas.ra52.installations.v1.</p>
     <p><strong>Data and coordinates.</strong> RA-52 is a demonstration name for the DLR CPACS short-range cabin example. CPACS labels indicate XML references. Spatial links are inferred from placement and do not prove a physical attachment. Deck coordinates in metres use X aft, Y right and Z up. Positions are footprint centres at the base for cabin equipment. Use the source for exact definitions.</p>

@@ -1,3 +1,4 @@
+import {quickTour} from './tour.js'
 import {monitor} from './monitor.js'
 import {interfaceControls} from './interface.js'
 import {seatPair,interior} from './interior.js'
@@ -157,7 +158,7 @@ const modes={engineering:['orbit','plan','walk','structure'],systems:['systems',
 const workspaceFor=view=>Object.keys(modes).find(space=>modes[space].includes(view))
 const monitoring=()=>mode==='diagram'||mode==='status'
 const passengerScene=()=>mode==='systems'||monitoring()&&!monitorView.lighting
-const lastView={engineering:'orbit',systems:'systems',manufacturing:'manufacturing'}
+const lastView={engineering:'orbit',systems:'systems',manufacturing:'status'}
 let current='mainDeck_row7L',baseSelection='mainDeck_row7L',mode='orbit',links=false,solo=false,dirty=true,heading=0,pitch=0
 const neighbors=id=>model.edges.filter(e=>e.a===id||e.b===id).map(e=>({id:e.a===id?e.b:e.a,rel:e.a===id?e.kind:e.reverse,evidence:e.evidence}))
 const normal=new T.Vector3(-.68,1,1).normalize()
@@ -274,7 +275,7 @@ function walkLook(){
  cam.lookAt(cam.position.clone().add(new T.Vector3(Math.cos(heading),Math.tan(pitch),Math.sin(heading))))
  dirty=true
 }
-function setMode(next){
+function setMode(next,overview=false){
  const space=workspaceFor(next)
  if(!modes[space].includes(next))return
  const previous=mode
@@ -307,14 +308,18 @@ function setMode(next){
  $('#related').hidden=isSystem(mode)
  controls.enabled=mode!=='walk';controls.enableRotate=mode!=='plan'
  solo=false;links=false
- $('#atlasDock').hidden=!monitoring()
+ const dock=$('#atlasDock')
+ $('#inspector').classList.toggle('statusPanel',mode==='status')
+ if(mode==='status')$('#info').before(dock)
+ else $('#viewport').append(dock)
+ dock.hidden=!monitoring()
  statusParts.visible=false
  if(monitoring()){
    $('#viewport').append($('#detailbar'))
    fixtures.show(null,update)
    const initialSeat=origin==='mainDeck_row7L'&&previous==='orbit'
    const defaultLight=previous==='manufacturing'&&next==='status'&&current==='LT-07L'
-   const id=initialSeat||defaultLight?'':origin
+   const id=overview||initialSeat||defaultLight?'':origin
    monitorView.open(next,id)
    current=monitorView.subject
    if(!monitorView.lighting) explorer.focus()
@@ -356,7 +361,7 @@ function openWorkspace(space){
  const subject=mode==='systems'?explorer.component:current
  const device=explorer.graph.nodes[subject]
  if(space==='manufacturing'&&device?.host&&subject.startsWith('IFE-'))return setMode('status')
- setMode(lastView[space])
+ setMode(lastView[space],space==='manufacturing'&&lastView[space]==='status')
 }
 function select(id,zoom=false){
  if(monitoring()){
@@ -445,7 +450,7 @@ function update(){
  if(m.placementOrigin)rows['Origin X']=m.placementOrigin[0].toFixed(3)+' m'
  if(['Seats','Galleys','Lavatories','Passages'].includes(m.kind))rows['L × W × H']=m.size.join(' × ')+' m'
  $('#viewport').append($('#detailbar'))
- $('#info').innerHTML='<h3>'+m.kind+'</h3><h2>'+m.title+'</h2><code>'+m.id+'</code><div class="row"><button id="focus">Focus</button><button id="solo">'+(solo?'Show all':'Isolate')+'</button></div><hr><h3>Properties</h3><dl>'+Object.entries(rows).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><hr><h3>Relationships · '+near.length+'</h3><div id="links"></div><hr><h3>Source</h3><code>'+m.source+'<br>'+m.tag+'</code><p>Spatial matches describe proximity only. Geometry is illustrative.</p>'
+ $('#info').innerHTML='<h3>'+m.kind+'</h3><h2>'+m.title+'</h2><code>'+m.id+'</code><div class="row"><button id="focus">Focus</button><button id="solo">'+(solo?'Show all':'Isolate')+'</button></div><dl>'+Object.entries(rows).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><hr><h3>Relationships · '+near.length+'</h3><div id="links"></div><hr><h3>Source</h3><code>'+m.source+'<br>'+m.tag+'</code><p>Spatial matches describe proximity only. Geometry is illustrative.</p>'
  if(mode==='progress'){
    drawProgress(model,cabin,current,select,launch,update)
    ui?.applyLayers()
@@ -464,9 +469,9 @@ function update(){
      $('#info .row').before(startButton)
    }
    $('#info .row').after($('#detailbar'))
-   const hw=document.createElement('div')
+   const hw=document.createElement('details')
    hw.id='fixtureList'
-   hw.innerHTML='<h3>Installation hardware</h3>'
+   hw.innerHTML='<summary>Installation hardware</summary>'
    for(const id of assembly.taskFor(current).hardware){
      const b=document.createElement('button')
      const f=model.manufacturing.hardware[id]
@@ -478,7 +483,7 @@ function update(){
      }
      hw.append(b)
    }
-   $('#parts').after(hw)
+   if(hw.querySelector('button'))$('#parts').after(hw)
    $('#status span').textContent='Synthetic plan | '+Object.keys(model.manufacturing.tasks).length+' tasks'
    $('#info p:last-child').textContent='Illustrative installation logic only. The CPACS example provides no installation instructions.'
    $('#solo').textContent=solo?'Show all':'Isolate task';$('#solo').hidden=detail
@@ -523,6 +528,19 @@ function update(){
    }
    $('#links').append(b)
  }
+ const technical=document.createElement('details')
+ technical.innerHTML='<summary>Dimensions and source</summary>'
+ const properties=$('#info dl')
+ const source=$('#info #links').nextElementSibling
+ technical.append(properties,source,source.nextElementSibling,source.nextElementSibling.nextElementSibling)
+ $('#info').append(technical)
+ if(manufacturingMode){
+   const extra=document.createElement('details')
+   extra.innerHTML='<summary>Related parts</summary>'
+   const links=$('#links')
+   extra.append(links.previousElementSibling,links)
+   technical.before(extra)
+ }
  ui?.applyLayers()
  dirty=true
 }
@@ -531,13 +549,13 @@ function zoom(k){
  cam.position.sub(controls.target).multiplyScalar(k).add(controls.target);controls.update()
 }
 $('#plus').onclick=()=>zoom(.8);$('#minus').onclick=()=>zoom(1.25)
-$('#fit').onclick=()=>{if(fixtures.active())return $('#hardware').click();solo=false;update();fit()}
+$('#fit').onclick=()=>{if(monitoring())return fit();if(fixtures.active())return $('#hardware').click();solo=false;update();fit()}
 $('#related').onclick=()=>{links=!links;update()}
 $('#reset').onclick=()=>{ui?.clear();current=baseSelection='mainDeck_row7L';$('#tree').replaceChildren();$('#search').value='';setMode('orbit');$('#info').scrollTop=0}
 for(const b of $('#workspace').children)b.onclick=()=>ui.navigate(()=>openWorkspace(b.dataset.workspace))
 for(const b of document.querySelectorAll('#subnav [data-mode]'))b.onclick=()=>{
  if(b.dataset.mode==='systems')ui.system(b.dataset.focus||'')
- else ui.navigate(()=>setMode(b.dataset.mode))
+ else ui.navigate(()=>setMode(b.dataset.mode,b.dataset.mode==='status'))
 }
 $('#about').onclick=()=>$('#notes').showModal()
 $('#export').href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}))
@@ -663,3 +681,24 @@ ui=interfaceControls(model,explorer,cam,controls,{
  }
 })
 renderer.setAnimationLoop(()=>{if(dirty){renderer.render(passengerScene()?explorer.world:scene,cam);fixtures.status();dirty=false}})
+
+quickTour(step=>{
+  ui.clear()
+  if($('#explorer').matches('.open'))$('#closeParts').click()
+  explorer.geometry.state.systems.clear()
+  current='mainDeck_row7L'
+  if(step<=1){
+    setMode('systems')
+    explorer.select('')
+    if(step)ui.system('all')
+    ui.sync()
+    fit()
+  }else if(step===2){
+    setMode('diagram',true)
+    ui.select('IFE-7A',true)
+    if(innerWidth<=760)$('#closeInfo').click()
+  }else if(step===3)setMode('plan')
+  else if(step===4){setMode('status',true);monitorView.progress()}
+  else {current='LT-07L';setMode('manufacturing')}
+  lastView.manufacturing='status'
+})

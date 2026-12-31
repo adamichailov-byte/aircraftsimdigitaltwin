@@ -6,11 +6,15 @@ Explore the fictional RA-52 cabin in 3D, trace power and data through a seat pai
 
 ![Cabin Atlas cutaway](docs/screenshots/systems.png)
 
+## Quick tour
+
+Choose **Start tour** on first opening or **Tour** in the top bar later. Follow the examples, skip ahead to exploring by selecting the model, or press Escape to leave the tour.
+
 ## Aircraft status and diagrams
 
-Open **Manufacturing → Aircraft status** to see the fictional RA-52-001 build. Select the row 7 connector shortage or explore Progress, Delay, Rework, Quality, Labor and Revisions. Group the 536 operations by row, side, zone or system. **Compare builds** shows the revised seat display and harness on Build 002. Use **Systems → Diagram** to trace power, entertainment, air, cabin communication and emergency oxygen.
+Open **Manufacturing → Aircraft status** to see the fictional RA-52-001 build. Select the row 7 connector shortage or explore Progress, Delay, Rework, Quality, Labor and Revisions. Open **Compare areas** to group the 536 operations by row, side, zone or system. **Compare builds** shows the revised seat display and harness on Build 002. Use **Systems → Diagram** to trace power, entertainment, air, cabin communication and emergency oxygen.
 
-For a live local update, run `npm run preview` after building. Open [the viewer](http://127.0.0.1:5174/) and [the publisher](http://127.0.0.1:5174/publisher) in separate windows. Send the row 7 kit receipt. In the standalone HTML, use **Import JSON** with `data/status/receipt.json`. See the [feed guide](docs/guide.md#aircraft-status) for status definitions and the report format.
+For a live local update, run `npm run preview` after building. Open [the viewer](http://127.0.0.1:5174/) and [the publisher](http://127.0.0.1:5174/publisher) in separate windows. Send the row 7 kit receipt. In the standalone HTML, use **Data source → Import JSON** with `data/status/receipt.json`. See the [feed guide](docs/guide.md#aircraft-status) for status definitions and the report format.
 
 ## Explore the cabin
 

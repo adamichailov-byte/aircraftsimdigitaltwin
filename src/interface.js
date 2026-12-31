@@ -26,7 +26,13 @@ export function interfaceControls(model,explorer,cam,controls,app){
      other.classList.remove('open')
      if(el===inspector)$('#partsButton').setAttribute('aria-expanded','false')
    }
-   if(el===parts&&on)input.focus()
+   if(el===parts&&on){
+     input.focus()
+     if(narrow()&&app.monitoring){
+       tray.hidden=false
+       tray.textContent=app.mode==='status'?'Show status':'Details'
+     }
+   }
    frameSpace()
  }
  function frameSpace(){
@@ -40,7 +46,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    const factor=mobile?1:Math.min(1,Math.max(.34,(w-left-right-32)/w))
    let scale=mobile&&bottom?.85:left||right?factor:1
    const map=app.monitoring?$('#atlasDock'):$('#systemMap')
-   if((app.monitoring||app.mode==='systems'&&explorer.id)&&map.offsetHeight){
+   if((app.mode==='diagram'||app.mode==='systems'&&explorer.id)&&map.offsetHeight){
      const room=map.getBoundingClientRect().top
      const top=h<520?48:78
      dy=(top+room-h)/2
@@ -286,7 +292,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  }
  function showPaths(on){
    document.body.classList.toggle('paths',on)
-   const label=app.mode==='manufacturing'?'Task precedence':app.mode==='progress'?'Cabin progress':'Connections'
+   const label=app.mode==='manufacturing'?'Task order':app.mode==='progress'?'Light map':'Connections'
    tray.textContent=on?'Close '+label.toLowerCase():label
    tray.setAttribute('aria-expanded',String(on))
    frameSpace()
@@ -323,11 +329,12 @@ export function interfaceControls(model,explorer,cam,controls,app){
    $('#back').hidden=!history.length&&!narrow()
    if(app.monitoring){
      showPaths(false)
-     tray.hidden=false
-     tray.textContent=inspector.matches('.open')?'Close details':'Details'
      $('#caption').classList.remove('focused')
-     panel(inspector,innerWidth>760||!!active)
-     tray.textContent=inspector.matches('.open')?'Close details':'Details'
+     const status=app.mode==='status'
+     if(status)$('#back').hidden=true
+     panel(inspector,status||!!active)
+     tray.hidden=true
+     tray.textContent='Details'
      treeList()
      previous=snapshot()
      return
@@ -439,7 +446,8 @@ export function interfaceControls(model,explorer,cam,controls,app){
        }
        if(item.namespace==='psu')info.querySelector('.fittingList')?.after(links)
        const target=info.querySelector('.sysActions,.row,code')
-       if(target&&item.namespace!=='psu')target.after(links)
+       if(app.mode==='manufacturing'&&info.querySelector('#links'))info.querySelector('#links').before(links)
+       else if(target&&item.namespace!=='psu')target.after(links)
        const name=app.mode==='systems'?item.namespace==='air'&&!explorer.id.startsWith('PSU-')?'Air equipment':item.namespace==='device'?'Entertainment equipment':'Overhead services':
          item.category.index===6?'Structure':item.route?'Wiring':item.system?'Lighting and electrical':'Furnishings'
        if(!context&&state.localLayers.has(name)){
@@ -497,11 +505,13 @@ export function interfaceControls(model,explorer,cam,controls,app){
    tree.scrollTop=old.scroll
    restoring=false
  }
+ function selectOverview(){app.select('');sync()}
  function closeInfo(){
    context=null
    if(app.monitoring){
      panel(inspector,false)
-     tray.textContent='Details'
+     tray.hidden=false
+     tray.textContent=app.mode==='status'?'Show status':'Details'
      return
    }
    if(app.mode==='systems'){
@@ -548,7 +558,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  tray.onclick=()=>{
    if(app.monitoring){
      panel(inspector,!inspector.matches('.open'))
-     tray.textContent=inspector.matches('.open')?'Close details':'Details'
+     tray.hidden=inspector.matches('.open')
    }else showPaths(!document.body.classList.contains('paths'))
  }
  const options=$('#options')
@@ -692,6 +702,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(e.key!=='Escape')return false
    if(popup)pop(null)
    else if(document.body.classList.contains('paths'))showPaths(false)
+   else if(app.mode==='status'&&inspector.matches('.open')&&app.current)selectOverview()
    else if(inspector.matches('.open'))closeInfo()
    else if(parts.matches('.open'))panel(parts,false)
    else return false

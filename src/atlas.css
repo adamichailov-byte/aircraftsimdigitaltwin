@@ -423,7 +423,7 @@ body:has(#atlasDock:not([hidden])) #caption{display:none}
 .flow .power:after,.flow .data:after{content:" ─▶";color:inherit}
 #atlasDock .branchList{margin-top:8px}
 @media(max-width:760px){
- body:has(#inspector.open) #atlasDock,body:has(#explorer.open) #atlasDock{display:none}
+ body:has(#inspector.open) #viewport #atlasDock,body:has(#explorer.open) #viewport #atlasDock{display:none}
  #atlasDock{max-height:40dvh}
 }
 
@@ -461,3 +461,62 @@ body:has(#atlasDock:not([hidden])) #viewTools #cameraTools #related{display:none
 #atlasDock .monitorTools:has(select){margin:12px 0 6px}
 #atlasDock .monitorTools:has(select) strong{font-size:13px;font-weight:500}
 @media(max-width:760px){#atlasDock .ranking td{padding:4px;font-size:12px}#atlasDock .ranking td:last-child{display:none}}
+/* Aircraft status occupies the inspector, leaving the model unobstructed. */
+#inspector.statusPanel{overflow-y:auto;scrollbar-width:thin;width:min(360px,calc(100vw - 2 * var(--gap)))}
+#inspector.statusPanel #inspectBar{position:sticky;top:0;background:var(--panel);z-index:1;padding:10px 16px}
+#inspector.statusPanel #atlasDock{display:block;position:static;flex:none;overflow:visible;max-height:none;background:none;box-shadow:none;border:0;padding:0 18px}
+#inspector.statusPanel #info{flex:none;overflow:visible;padding-top:4px}
+.statusPanel .source{color:var(--blue);font-size:12px}
+#atlasDock .statusTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#atlasDock .statusTabs button{padding:6px 3px}
+#atlasDock h2{font-size:17px;margin:20px 0 6px;line-height:1.35}
+#atlasDock progress{display:block;width:100%;height:8px;accent-color:var(--green)}
+#atlasDock .legend{gap:6px 14px;color:var(--muted);margin:12px 0 20px}
+#atlasDock h3{font-size:13px;margin:16px 0 8px;color:var(--muted);font-weight:500}
+#atlasDock .examples button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;width:100%;margin:4px 0;gap:2px 10px;padding:10px 12px}
+#atlasDock .examples button:after{content:"›";grid-column:2;grid-row:1/3;color:var(--blue);font-size:18px}
+#atlasDock .examples small{grid-column:1;font-size:13px;color:var(--muted);font-weight:400}
+#atlasDock .examples button:hover small{color:white}
+#atlasDock .overviewLink,#atlasDock .compare{margin-top:10px;color:var(--blue);background:transparent;border:0;padding-left:0}
+#atlasDock .overviewLink:hover,#atlasDock .compare:hover{color:white}
+#inspector.statusPanel summary{color:var(--muted);font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#inspector.statusPanel details[open]>summary{margin-bottom:8px;color:white}
+#inspector.statusPanel .ranking td{display:table-cell;padding:5px 2px}
+#inspector.statusPanel #info .taskState{color:var(--mark);margin-top:20px}
+#inspector.statusPanel #info>strong{color:white;font-size:17px}
+body:has(.statusPanel) #connections{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
+#tour{position:fixed;z-index:25;left:var(--gap);top:var(--top);width:min(308px,100vw - 2 * var(--gap));background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line-strong);border-radius:16px;padding:16px;max-height:calc(100dvh - var(--top) - 10px);overflow:auto}
+#tour small{font-size:12px;color:var(--blue);font-weight:600}
+#tour h2{font-size:18px;margin:4px 0}
+#tour p{margin:6px 0 16px;font-size:14px;color:var(--muted)}
+.tourActions{display:flex;gap:6px}
+#skipTour{margin-right:auto;color:var(--muted)}
+#nextTour{background:var(--teal);color:white;padding:10px 14px}
+#nextTour:hover{background:var(--teal-strong)}
+#tourButton[aria-expanded=true]{background:var(--teal-soft)}
+@media(max-width:760px){
+ #inspector.statusPanel{width:auto}
+ header .brand{display:none}
+ #viewMenu{max-width:42vw;min-width:0}
+ #viewMenu strong{overflow:hidden;text-overflow:ellipsis}
+ .headerMeta button,#about{padding:10px 6px}
+ #tour{padding:12px}
+ #tour h2{font-size:15px;display:inline;margin-left:8px}
+ #tour p{font-size:13px}
+ #tour button{padding:8px 10px}
+ #tour p{margin:4px 0 10px}
+}
+@media(max-width:380px){.headerMeta button,#about{padding:10px 4px}}
+@media(max-height:520px){#inspector.statusPanel{width: min(310px,48vw)}#tour{max-width:44vw}}
+
+@media(max-width:760px) and (min-height:521px){
+ body:has(#inspector.statusPanel){--dock:54px}
+ #inspector.statusPanel:has(.overviewLink) .statusTabs{display:none}
+ #inspector.statusPanel #inspectBar{padding:6px 12px}
+ #inspector.statusPanel .monitorTools{margin-bottom:0}
+ #inspector.statusPanel #atlasDock .overviewLink{margin:0}
+ #inspector.statusPanel #info .row{margin-top:6px}
+ #inspector.statusPanel #info .taskState{margin-top:12px}
+ #inspector.statusPanel #info p{margin:6px 0}
+ body:has(#inspector.statusPanel) #connections{bottom:var(--bottom)}
+}
