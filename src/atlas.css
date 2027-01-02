@@ -12,7 +12,7 @@ main,section,#viewport{display:block;position:absolute;inset:0;height:auto;min-h
 body #workspaceView #viewport canvas{height:100%;width:100%}
 header{position:fixed;inset:var(--gap) var(--gap) auto;height:58px;background:none;padding:0;align-items:center;pointer-events:none;gap:10px}
 header>*{pointer-events:auto}
-.brand,#viewMenu,.headerMeta,#viewTools,#explorer,#inspector,#options,#layerList,#sliceTools,#caption,#connections,#viewbar.open,#viewport #systemMap,#viewport #diagram,#detailbar,#tag,dialog{
+.brand,#viewMenu,.headerMeta,#viewTools,#explorer,#inspector,#options,#layerList,#sliceTools,#caption,#connections,#viewbar.open,#viewport #systemMap,#viewport #diagram,#tag,dialog{
  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;color:var(--ink)
 }
 .brand{padding:9px 16px;gap:10px;min-width:0}
@@ -170,7 +170,6 @@ input[type=range]{accent-color:#7093ff;cursor:pointer}
 #info code{background:#ffffff0b;border-color:var(--line);font-size:12px}
 #info button,#info .row button,#info .peer button,#info .sysActions button,#info #links button{color:var(--ink);background:#ffffff0b;border:1px solid var(--line);font-size:13px;height:auto;min-height:34px;border-radius:10px;white-space:normal;padding:8px 10px}
 #info button:hover,#info .row button:hover,#info .peer button:hover,#info .sysActions button:hover{background:#ffffff1a}
-#info button.active,#info .sysActions button.active,#info .row button:first-child,#info #startInstall{background:#385ac2;color:white}
 #info .row{gap:6px}
 #info .row button{padding:8px 6px}
 #info .peer,#info .sysActions{gap:6px;margin:8px 0;flex-wrap:wrap}
@@ -198,13 +197,12 @@ body.paths .systems #systemMap,body.paths .power #diagram{display:block}
 #systemMap .sysPath.airReturn button{color:#d7baff}
 #systemMap .sysPath button.active,#systemMap button.active,#systemMap button:hover{color:white;background:#385ac2}
 #schematic{height:180px;background:#e6edf6;border-radius:12px}
-#detailbar{top:var(--top);max-width:90vw;overflow:auto}
 #tag{z-index:25;font-size:13px;pointer-events:none}
 #notes .notesHead,#notes .notesBody,#notes button,#notes p,#notes h2{background:var(--panel);color:var(--ink)}
 #notes a{color:#a0c6ff}
 #notes{max-height:85dvh}
 button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #91b6ff}
-body:has(#explorer.open) #caption,body:has(#sim) #viewTools,body:has(#sim) #connections,body:has(#sim) #caption{display:none}
+body:has(#explorer.open) #caption{display:none}
 @media(max-width:1100px){#caption{display:none}#viewMenu{font-size:12px}#inspector,#explorer{width:300px}}
 @media(max-width:760px){
  :root{--gap:10px;--top:72px;--dock:96px}
@@ -285,10 +283,8 @@ body:has(#inspector.open) #caption{display:none}
 #viewTools.local #cameraTools{display:flex}
 #viewTools.local #cameraTools[hidden]{display:none!important}
 #viewTools.local #cameraTools #fit,#viewTools.local #cameraTools #reset{display:block}
-#viewTools.local #cameraTools #hardware{background:#385ac2}
 #viewTools.local #cameraTools #related{background:#ffffff0d}
 #viewTools.local #cameraTools #related[aria-pressed=true]{background:#385ac2}
-#viewTools.local #cameraTools #hardware[hidden]{display:none}
 #viewTools.local #cameraTools #related[hidden]{display:none}
 #viewTools.local #cameraTools .toolCluster{display:flex;background:none;border:0}
 #viewTools.local #cameraTools .toolCluster button{padding:8px}
@@ -300,74 +296,16 @@ body:has(#inspector.open) #caption{display:none}
 #viewTools.local #passengerTools #sysFit[hidden],#viewTools.local #passengerTools #sysReset[hidden]{display:block!important}
 #viewTools.local #cameraTools #reset{display:block}
 #viewTools.local #passengerTools{gap:6px}
-#info #detailbar{position:static;transform:none;max-width:100%;background:var(--panel-2);border-color:var(--line);flex-wrap:wrap;white-space:normal}
-#info #check{color:var(--green)}
-#info #check[data-blocked=true]{color:var(--amber)}
-#info #hardwareId{color:var(--muted)}
-#info #route button,#info #parts button,#info #fixtureList button,#info #branches button,#info .before button,#info .after button{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
-#info #route button.active,#info #branches button.active{background:var(--teal)}
-#info #branches button.connected{color:#84ebbb}
-#info #branches button.installed{color:#97c2ff}
-#info #branches button.ready{color:#ffc67c}
-#info .here,#info .before,#info .after,#info #route,#info #parts,#info #branches,#info .definition,#info #fixtureList{background:none;border-color:var(--line)}
-#info #branches button:hover,#info #route button:hover{background:#414a60}
-#info #startInstall{min-height:38px}
-#sim[open],#sim .simHead,#sim .simPanel,#sim .simHead strong,#sim .simHead small,#sim .simPanel p,#sim .simPanel h3,#sim .simPanel h2,#sim .simPanel code,#sim .simPanel label,#sim .simHead button,#sim .simPanel button{background:var(--panel);color:var(--ink);border-color:var(--line)}
-#sim .simPanel button:hover,#sim .simHead button:hover{background:#414a60;color:white}
-#sim #perform{background:var(--teal);color:white}
-#sim #stage{background:radial-gradient(#333d50,#11151e)}
+#info #route button{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
+#info #route button.active{background:var(--teal)}
+#info #route,#info .definition{background:none;border-color:var(--line)}
+#info #route button:hover{background:#414a60}
 #info #links button{min-height:40px}
 #info #links button *{color:var(--ink)}
 #info #links button small{color:var(--muted)}
 #info #links button:hover{background:#33405b}
 #info #links button span{color:var(--ink)}
-#viewport #sequence{display:none;position:fixed;left:50%;right:auto;bottom:calc(var(--bottom) + 44px);transform:translateX(-50%);width:min(690px,calc(100vw - 40px));height:auto;max-height:37dvh;overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:20px;z-index:14;box-shadow:var(--shadow);padding:8px}
-body.paths .assembly #viewport #sequence{display:block}
-body.paths .assembly #viewport #diagram{display:none}
-#sequence .heading strong,#sequence .dependencies h3,#sequence .dependencies span,#sequence .dependencies small,#sequence .dependencies strong,#sequence .dependencies button,#sequence .key{color:var(--ink)}
-#sequence .dependencies button{background:#ffffff0b;border-color:var(--line)}
-#sequence .dependencies button:hover{background:#3b4b77}
-#sequence .dependencies .here{background:#385ac2}
-#sequence .dependencies .here code{color:white}
-#sequence #branches button{background:var(--panel-2);color:white;border-color:var(--line)}
-#sequence #branches button.connected{background:#205a51;color:#b6ffed}
-#sequence #branches button.installed{background:#284474;color:#d1e5ff}
-#sequence #branches button.ready{background:#604021;color:#ffdaaa}
-#sequence #branches button.picked{outline:2px solid #a6c2ff}
-#sim nav,#sim .simMain,#sim .simPanel,#sim .simHead,#sim nav button,#sim nav button b{color:var(--ink);background:var(--panel);border-color:var(--line)}
-#sim nav button.active,#sim nav button:hover{background:#385ac2;color:white}
-#sim nav button small,#sim .simPanel small,#sim .simPanel strong{color:var(--muted)}
-#sim .simActions button:not(.primary){background:#343b4d;color:var(--ink);border-color:var(--line)}
-#sim .simActions button:not(.primary):hover{background:#495674}
-#sim #warning,#sim .blocker{background:#513a26;color:#ffe0b9;border-color:#d5a15c}
-#sim #warning:hover,#sim .blocker:hover{background:#704927}
-#info #branchWork button,#info #branchWork button.picked{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
-#info #branchWork button.picked{outline:2px solid #91b6ff}
-#info #branchWork button:hover{background:#405077}
-#info #branchWork button.ready{color:#ffc67c}
-#info #branchWork button.connected{color:#84ebbb}
-#info #branchWork button.installed{color:#97c2ff}
-#info #branchWork button small{color:inherit}
-#info #branchWork button span{color:inherit}
-#info #branchWork button b{color:inherit}
-#info #branchWork button strong{color:inherit}
-#info #branchWork button[disabled]{opacity:.55}
-#info #branchWork button[disabled]:hover{background:var(--panel-2)}
-#info #branchWork{background:none}
-#info #branchWork h3{color:var(--muted)}
-#info #branchWork .picked{outline-color:#91b6ff}
-#info #branchWork button.picked:hover{background:#405077}
-#info #branchWork button.active{background:var(--teal)}
-#info #branchWork button.active:hover{background:var(--teal-strong)}
-#info #branchWork button.active small{color:inherit}
-#info #branchWork button.active b{color:inherit}
-#info #branchWork button.active span{color:inherit}
-#info #branchWork button.active strong{color:inherit}
-#info #branchWork button.active code{color:inherit}
-#info #branchWork button.active label{color:inherit}
-@media(min-width:1101px){body:has(#inspector.open) #viewport #sequence{max-width:calc(100vw - 750px)}}
 @media(max-width:1100px){body.paths #inspector,body.paths #explorer{display:none}}
-body.paths .assembly #viewport #diagram{display:none!important}
 #viewport #schematic{background:#252c3b}
 #schematic rect{fill:#30394b;stroke:#687890}
 #schematic text{fill:#e1e8f7}
@@ -376,9 +314,6 @@ body.paths .assembly #viewport #diagram{display:none!important}
 #schematic .picked rect{fill:#385ac2;stroke:#91b6ff}
 #schematic .lit path,#schematic .picked path{stroke:#ffad53}
 #diagram .heading strong{color:var(--muted)}
-#sim #stage button,#sim #stage output,#sim .simPanel .primary{background:#31394d;color:white;border-color:var(--line)}
-#sim #stage button.active,#sim .simPanel .primary{background:#385ac2}
-#sim nav button.done b{background:var(--teal);color:white}
 #viewTools.local #passengerTools #sysFit,#viewTools.local #passengerTools #sysReset{display:block}
 #viewTools:not(.local) #sysFit,#viewTools:not(.local) #sysReset{display:none}
 #info .sysActions button#hidePart{background:#ffffff0b}
@@ -519,4 +454,51 @@ body:has(.statusPanel) #connections{bottom:var(--bottom);left:50%;transform:tran
  #inspector.statusPanel #info .taskState{margin-top:12px}
  #inspector.statusPanel #info p{margin:6px 0}
  body:has(#inspector.statusPanel) #connections{bottom:var(--bottom)}
+}
+
+#info .ontology{border-top:1px solid var(--line);margin-top:12px;overflow-wrap:anywhere}
+#info .ontology summary{font-weight:600;text-transform:capitalize}
+#info .ontology button{display:block;width:100%;text-align:left;margin:4px 0}
+#info .ontology small{display:block;margin:4px 0 8px}
+
+#info .orderWhy{border-block:1px solid var(--line);margin:10px 0;overflow-wrap:anywhere}
+#info .orderWhy>summary,#info .orderWhy strong{color:var(--ink);font-weight:600}
+#info .orderWhy small{display:block;font-size:12px;margin:5px 0 8px;line-height:1.45}
+#info .orderParent{padding:9px 12px;margin:6px 0;border-left:2px solid #7ea5fd;background:#819dff0d;border-radius:2px 8px 8px 2px}
+#info .orderParent small{float:right;margin:1px 0 3px 5px}
+#info .orderParent p{clear:both;margin:5px 0 0;font-size:13px}
+
+/* One question at a time in Aircraft status. */
+#atlasDock .statusTabs[hidden]{display:none}
+#inspector.statusPanel .monitorTools{align-items:baseline;gap:4px}
+#inspector.statusPanel .source{margin:0;max-width:100%}
+#inspector.statusPanel .source>summary{font-size:12px;color:var(--blue);padding:4px 0;border:0}
+#inspector.statusPanel .source[open]{width:100%;padding:6px 10px 12px;border-radius:10px;background:#ffffff08;color:var(--muted)}
+#inspector.statusPanel .source p{margin:6px 0 10px;font-size:12px;line-height:1.5}
+#inspector.statusPanel .source strong{display:block;font-size:12px;color:var(--ink)}
+#atlasDock .partPicker{width:100%;margin:4px 0 8px;font:inherit;font-size:13px;padding:10px}
+#atlasDock .layerSummary{margin:16px 0 8px;font-size:18px;font-variant-numeric:tabular-nums}
+#atlasDock .examples strong{font-weight:600}
+#atlasDock .examples button{background:#ffffff06;border-color:var(--line);border-radius:11px}
+#atlasDock .examples button:hover{background:#3659ba}
+#atlasDock .examples button:hover:after{color:white}
+#atlasDock .examples small{line-height:1.35}
+#atlasDock .legend{margin:12px 0 16px}
+#atlasDock .compare{display:block;margin:0 0 8px}
+#inspector.statusPanel #info .taskState{display:table;border:1px solid currentColor;border-radius:20px;padding:4px 9px;letter-spacing:.04em}
+#inspector.statusPanel #info .taskReason{margin:6px 0 16px;color:var(--ink);font-size:14px}
+#info .orderWhy{border:0}
+#info .orderWhy>summary{color:var(--blue)}
+#info .orderParent{background:#ffffff06}
+#info .orderParent strong{font-size:13px}
+#info .orderParent small{float:none;margin:3px 0}
+#tour{border-top:0;background:linear-gradient(90deg,#85aaff var(--tour-progress),#414c62 0) top/100% 3px no-repeat,var(--panel)}
+#tour h2{letter-spacing:-.02em}
+#tour p{line-height:1.5}
+#tour .tourActions button{border-radius:9px;min-height:36px}
+@media(max-width:760px){
+ #tour h2{display:block;margin:5px 0}
+ #tour{width:calc(100vw - 2 * var(--gap))}
+ #inspector.statusPanel #info .taskState{margin:8px 0}
+ #inspector.statusPanel #info .taskReason{margin-bottom:8px}
 }

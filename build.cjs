@@ -15,7 +15,7 @@ function renderViewer({ instrument = '', minify = true } = {}) {
     minify,
     write: false
   }).outputFiles[0].text
-  const styles = ['installation.css', 'systems.css', 'atlas.css'].map(source).join('')
+  const styles = ['systems.css', 'atlas.css'].map(source).join('')
   const license = file => 'data:text/plain;charset=utf-8,' +
     encodeURIComponent(fs.readFileSync(path.join(__dirname, file), 'utf8'))
 

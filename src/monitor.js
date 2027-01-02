@@ -1,3 +1,5 @@
+import {showOrder} from './precedence/view.mjs'
+import {showRelationships} from './ontology/inspector.mjs'
 import {compareBuilds} from './configuration.mjs'
 import alternate from '../data/status/alternate.json'
 import {aggregate,metric,rank,summarize} from './analytics.mjs'
@@ -93,6 +95,10 @@ export function monitor(model,explorer,actions){
     }
     if(mode==='status'){
       drawStatus(toolbar,toggle)
+      if(subject&&!comparing){
+        const records=info.querySelector('[data-section^="records-"]')
+        showRelationships(records||info,model,graph,subject,parts.has(subject)||model.psu.rows[subject]?'occurrence':'connection',{plan,feed})
+      }
       for(const d of document.querySelectorAll('#inspector details'))if(expanded.has(d.dataset.section))d.open=true
       actions.paint()
       return
@@ -171,6 +177,7 @@ export function monitor(model,explorer,actions){
         element(info,'p',blocked+' blocked · '+work.size+' applicable tasks')
       }
     }
+    showRelationships(info,model,graph,subject,item?'connection':'occurrence')
     actions.paint()
     if(subject&&mode==='diagram'){
       const active=dock.querySelector('.flow [aria-pressed=true]')
@@ -209,10 +216,11 @@ export function monitor(model,explorer,actions){
     results=evaluate(plan,feed.records,feed.asOf)
     const rows=[...results.values()]
     const total=summarize(plan,results,plan.applicable)
-    const source=element(toolbar,'small',feed.receipt?'Test feed'+(feed.stale()?' · Stale':''):'Sample data')
-    source.className='source'
+    const data=fold(toolbar,feed.receipt?'Test report'+(feed.stale()?' · Stale':''):'Sample report','report')
+    data.className='source'
     if(warning||feed.gap)element(dock,'p',feed.gap?'Missing updates. Import a new snapshot.':warning).className='warning'
     const tabs=element(dock,'div','')
+    tabs.hidden=!!(subject||region)
     tabs.className='statusTabs'
     const descriptions={
       Progress:total.accepted+' of '+total.count+' tasks complete',
@@ -245,7 +253,8 @@ export function monitor(model,explorer,actions){
         drawWork()
       }
     }else{
-      element(dock,'h2',descriptions[layer])
+      const heading=element(dock,'h2',descriptions[layer])
+      heading.className='layerSummary'
       if(layer==='Progress'){
         const progress=element(dock,'progress','')
         progress.max=total.count
@@ -263,7 +272,9 @@ export function monitor(model,explorer,actions){
       const legend=element(dock,'div','')
       legend.className='legend'
       for(const [label,color] of Object.entries(legends[layer]))element(legend,'span',label).style.setProperty('--mark',color)
-      element(dock,'h3',layer==='Revisions'?'Inspect a part':layer==='Labor'?'Compare hours':'Select a highlighted part')
+      const prompts={Progress:'What needs attention?',Delay:'Which tasks ran late?',Rework:'Which repairs need review?',
+        Quality:'Which inspections found issues?',Labor:'Where did hours go?',Revisions:'Which parts changed?'}
+      element(dock,'h3',prompts[layer])
       const examples=[]
       if(layer==='Revisions'){
         for(const r of revisions())examples.push([r.id.slice(9),r.required!==r.installed?'Needs '+r.required+' · Installed '+r.installed:r.status])
@@ -278,27 +289,44 @@ export function monitor(model,explorer,actions){
           examples.push([id,row.fact.bookedHours+' h of '+row.fact.plannedHours+' h planned',row.id,row.fact.bookedHours-row.fact.plannedHours])
       }
       examples.sort((a,b)=>(b[3]||0)-(a[3]||0))
+      // Keep the overview to the largest overruns. Every task remains in its area.
+      if(layer==='Labor')examples.splice(3)
       if(layer==='Progress')examples.push(['W-LT-04L','View tasks'],['IFE-7A','View screen'],['W-LT-08L','View tasks'])
       if(!examples.length)element(dock,'p','No examples in this report. Choose a part on the aircraft.')
-      let list=element(dock,'div','')
+      const list=element(dock,'div','')
       list.className='examples'
-      examples.forEach(([id,label,task],i)=>{
-        if(i===3){
-          list=fold(dock,'Show '+(examples.length-i)+' more','more-'+layer)
-          list.className='examples'
-        }
-        const b=element(list,'button','',()=>{selectedTask=task||'';select(id)})
-        element(b,'strong',name(id).replace(/^data · /,'Data cable to ').replace(/^power · /,'Power cable to '))
+      const title=id=>name(id).replace(/^data · /,'Data cable to ').replace(/^power · /,'Power cable to ')
+      function choose([id,,task]){
+        selectedTask=task||''
+        select(id)
+      }
+      for(const example of examples.slice(0,3)){
+        const [id,label]=example
+        const b=element(list,'button','',()=>choose(example))
+        element(b,'strong',title(id))
         element(b,'small',label)
         b.dataset.subject=id
-      })
-      if(layer!=='Revisions')drawRankings(fold(dock,'Compare areas','areas'))
-      element(dock,'button','Compare builds',()=>{select('IFE-7A');comparing=true;draw()}).className='compare'
+      }
+      if(examples.length>3){
+        const picker=element(dock,'select','')
+        picker.className='partPicker'
+        picker.setAttribute('aria-label','Browse '+layer.toLowerCase()+' examples')
+        picker.add(new Option('Browse all '+examples.length+' examples',''))
+        examples.forEach(([id,label,task],i)=>{
+          const option=new Option(title(id)+' · '+(task&&layer==='Labor'?plan.tasks.get(task).title+' · ':'')+label,i)
+          option.dataset.subject=id
+          picker.add(option)
+        })
+        picker.onchange=()=>{if(picker.value!=='')choose(examples[Number(picker.value)])}
+      }
+      const compare=fold(dock,layer==='Revisions'?'Build comparison':'Compare areas or builds','areas')
+      element(compare,'button','Compare builds',()=>{select('IFE-7A');comparing=true;draw()}).className='compare'
+      if(layer!=='Revisions')drawRankings(compare)
     }
-    const data=fold(info,'Data source','report')
     const report=feed.report
-    element(data,'p',report.source+' · '+build.configuration+' · Revision '+report.revision)
-    element(data,'p','Observed '+time(report.observed)+' · '+(feed.receipt?'Received '+time(new Date(feed.receipt).toISOString()):'Offline sample')+(channel?' · Listening for test updates':''))
+    element(data,'strong',report.source+' · '+build.configuration+' · Revision '+report.revision)
+    element(data,'p','Last observation · '+time(report.observed))
+    if(feed.receipt)element(data,'p','Received · '+time(new Date(feed.receipt).toISOString()))
     element(data,'p',rows.filter(r=>r.state==='Ready').length+' ready · '+rows.filter(r=>r.state==='Blocked').length+' blocked · '+total.reported+' reported')
     const file=element(data,'input','')
     file.type='file'
@@ -308,7 +336,7 @@ export function monitor(model,explorer,actions){
       try{receive(JSON.parse(await file.files[0].text()))}
       catch{warning='Cannot read this report';refresh()}
     }
-    element(data,'button','Import JSON',()=>file.click())
+    element(data,'button','Import report (.json)',()=>file.click())
   }
   const areaName=key=>({L:'Left side',R:'Right side'})[key]||key
   function areaMetric(summary){
@@ -323,7 +351,7 @@ export function monitor(model,explorer,actions){
     choice.setAttribute('aria-label','Group by')
     for(const key of ['row','side','zone','system'])choice.add(new Option('By '+key,key))
     choice.value=dimension
-    choice.onchange=()=>{dimension=choice.value;draw();dock.querySelector('select').focus()}
+    choice.onchange=()=>{dimension=choice.value;draw();dock.querySelector('[aria-label="Group by"]').focus()}
     const table=element(parent,'table','')
     table.className='ranking'
     for(const summary of groups.sort((a,b)=>rank(layer,b)-rank(layer,a))){
@@ -360,10 +388,10 @@ export function monitor(model,explorer,actions){
   }
   function drawComparison(){
     const revised=evaluate(comparison.plan,comparison.feed.records,comparison.feed.asOf)
-    element(info,'h3','Compare builds A and B')
-    element(info,'p','Revision B uses a shielded data interface. The power path and seat mount are common to both builds.')
-    element(info,'p','Build B adds one check before the screen can be connected.')
-    const details=fold(info,'Compare installation records','builds')
+    element(info,'h3','Build A and build B')
+    element(info,'p','Both screens use the same power and seat mount. Build B adds a shielded data cable.')
+    element(info,'p','Build B checks the shield after connection and before the network check.')
+    const details=fold(info,'Compare screen records','builds')
     for(const link of comparison.links){
       element(details,'p',name(link.source)+' → '+name(link.target)+' · '+link.interface)
     }
@@ -374,6 +402,7 @@ export function monitor(model,explorer,actions){
     }
     const check='check:data/ZONE-FL/SEB-7L'
     element(details,'p',comparison.plan.prerequisites.get(check)[0].why)
+    showOrder(info,model,comparison.plan,comparison.feed,revised.get(check))
     for(const [label,store,work] of [['Build 001',feed,plan],['Build 002',comparison.feed,comparison.plan]]){
       const record=store.records.get('revision:IFE-7A')
       element(details,'h3',label+' · '+work.configuration)
@@ -417,9 +446,15 @@ export function monitor(model,explorer,actions){
     if(f)message=(f.status==='passed'?'Repair accepted. ':'Reinspection needed. ')+f.detail+' · '+f.action
     else if(supply?.status==='missing')message='Waiting for '+supply.label+'.'
     else if(missing&&chosen.fact)message='Waiting for '+(plan.tasks.get(missing.id)?.title||'a status update')+'.'
-    element(info,'p',message)
-    if(chosen.late>0)element(info,'p',chosen.late+' minutes late')
+    if(feed.gap||feed.receipt&&chosen.fact&&feed.stale(chosen.fact)){
+      state.textContent='Last report · '+chosen.state
+      const warning=feed.gap?'Missing updates. Import a full snapshot.':'This report is stale. Check for a new update.'
+      message=chosen.state==='Ready'?warning:message+' '+warning
+    }
+    element(info,'p',message).className='taskReason'
+    if(chosen.late>0&&layer==='Delay')element(info,'p',chosen.late+' minutes late')
     if(layer==='Labor'&&chosen.fact?.bookedHours!=null)element(info,'p',chosen.fact.bookedHours+' hours logged · '+chosen.fact.plannedHours+' planned')
+    showOrder(info,model,plan,feed,chosen)
     const tasks=fold(info,'All tasks ('+rows.length+')','tasks-'+subject)
     const list=element(tasks,'div','')
     list.className='workList'
@@ -434,7 +469,7 @@ export function monitor(model,explorer,actions){
       b.setAttribute('aria-pressed',String(chosen.id===row.id))
       b.style.setProperty('--mark',colors[row.state])
     }
-    const details=fold(info,'Task records','records-'+subject)
+    const details=fold(info,'Report details','records-'+subject)
     element(details,'code',subject)
     element(details,'p',chosen.id)
     if(revision)element(details,'p',revision.serial+(revision.previous?' · Replaced '+revision.previous:''))
@@ -443,12 +478,9 @@ export function monitor(model,explorer,actions){
     if(chosen.fact?.due)element(details,'p','Due '+time(chosen.fact.due)+' · '+chosen.late+' min late')
     if(chosen.fact?.finished)element(details,'p','Finished '+time(chosen.fact.finished))
     if(chosen.fact?.plannedHours!==undefined)element(details,'p',chosen.fact.bookedHours+' booked / '+chosen.fact.plannedHours+' planned person-hours')
-    for(const gate of [...chosen.gates].sort((a,b)=>Number(a.met)-Number(b.met))){
+    for(const gate of chosen.gates){
       const evidence=feed.records.get(gate.id)
-      const label=plan.tasks.get(gate.id)?.title||evidence?.label|| (gate.id.startsWith('finding:')?'Quality hold':gate.id)
-      const row=element(details,'p',(gate.met===null?'? ':gate.met?'✓ ':'× ')+label+' · '+gate.reason)
-      if(evidence)element(row,'small',' · '+time(evidence.observed)+(feed.stale(evidence)?' · Stale':''))
-      if(evidence?.promised)element(row,'small',' · Promised '+time(evidence.promised)+' · '+evidence.status)
+      if(evidence?.promised)element(details,'p','Material expected · '+time(evidence.promised))
     }
     if(chosen.finding){
       const f=chosen.finding
@@ -457,9 +489,9 @@ export function monitor(model,explorer,actions){
     }
     const affected=plan.affected(chosen.id).filter(id=>results.has(id)&&results.get(id).state!=='Accepted')
     if(affected.length){
-      element(details,'h3','Dependent work')
-      for(const id of affected)element(details,'p',plan.tasks.get(id).title+' · '+(results.get(id)?.late?'Overdue':'Awaiting prerequisite'))
+      const dependent=fold(details,'Later tasks ('+affected.length+')','dependent-'+chosen.id)
+      for(const id of affected)element(dependent,'p',plan.tasks.get(id).title+' · '+captions[results.get(id).state])
     }
   }
-  return {open,draw,color,progress(){layer='Progress';draw()},get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
+  return {open,draw,color,progress(){layer='Progress';draw()},example(){selectedTask='join:W-LT-07L';select('W-LT-07L')},get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
 }

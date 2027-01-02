@@ -61,13 +61,10 @@ function cover(g){
  for(const x of [-.069,0,.069])pin(g,steel,x,0,0,.009,.055).rotation.z=Math.PI/2
  plate(g,ink,0,0,.215,.045,.015,.013)
 }
-const $=s=>document.querySelector(s)
-export function hardware(model,scene,groups,cam,look,redraw){
+export function hardware(model){
  const fixtures=model.manufacturing.hardware
- const root=new T.Group()
- scene.add(root)
- const objects={},ray=new T.Raycaster()
- for(const [id,f] of Object.entries(fixtures)){
+ return {copy(id){
+   const f=fixtures[id]
    const g=new T.Group(),[x,y,z]=f.center
    g.name=id;g.rotation.order='YXZ'
    g.position.set(x,z,y)
@@ -76,103 +73,6 @@ export function hardware(model,scene,groups,cam,look,redraw){
      g.translateZ(-.107);g.position.y+=.054;cover(g)
    }else if(f.axis)saddle(g)
    else cradle(g,f)
-   objects[id]=g
-   root.add(g)
- }
- let task,owner,detail=false,variant=false,selected,anchor,dir,open
- const active=()=>detail&&!!task
- function focus(){
-   if(!active())return
-   const target=anchor.clone()
-   target.y+=open ? .087 : .14
-   const distance=open ? .89 : Math.max(...model.nodes[owner].size)*3.75
-   look(target,dir,distance/Math.min(1,cam.aspect))
-   status()
- }
- function status(){
-   if(!active())return
-   const output=$('#check')
-   if(!open){
-     output.textContent=variant?'Separated · mounting points exposed':'Seated on cradle'
-     return
-   }
-   // Test the actual camera-to-cable sight line, against the solid cover.
-   const v=anchor.clone().sub(cam.position)
-   ray.far=v.length()
-   ray.set(cam.position,v.normalize())
-   const hidden=ray.intersectObject(objects['CV-'+owner],true).length>0
-   output.textContent=hidden?'Cover blocks inspection point':'Inspection point clear of cover'
-   output.dataset.blocked=hidden
- }
- function pose(){
-   const n=model.nodes[owner]
-   if(open)objects['CV-'+owner].rotation.x=variant?0:-1.92
-   else groups[owner].position.y=n.pos[2]+(variant ? .16 : 0)
-   root.updateMatrixWorld(true)
-   $('#pose').textContent=open?(variant?'Open cover':'Close cover'):(variant?'Seat component':'Separate mount')
-   $('#pose').setAttribute('aria-pressed',variant)
-   status();redraw()
- }
- function show(t,refresh){
-   if(owner&&!model.nodes[owner].route)groups[owner].position.y=model.nodes[owner].pos[2]
-   if(t!==task){
-     selected=null
-     for(const g of Object.values(objects))for(const m of g.children)if(m.userData.original)m.material=m.userData.original
-     detail=!!t&&/^(inspect|close|retain|mount|site):/.test(t.id)
-     variant=!!t&&/^(close|site):/.test(t.id)
-   }
-   task=t
-   $('#hardware').hidden=!t
-   $('#detailbar').hidden=!active()
-   for(const g of Object.values(objects))g.visible=false
-   if(!t)return
-   owner=t.parts[0]
-   open=!!model.nodes[owner].route
-   const main=(open?'CL-':'BR-')+owner
-   const part=fixtures[main]
-   const [x,y,z]=part.center
-   anchor=new T.Vector3(x,z,y)
-   dir=new T.Vector3(.22,.83,.85)
-   if(part.axis==='Y')dir.applyAxisAngle(new T.Vector3(0,1,0),-Math.PI/2)
-   if(open)anchor.y+=.01
-   dir.normalize()
-   $('#hardware').textContent=detail?'Cabin view':open?'Access detail':'Mount detail'
-   $('#hardware').onclick=()=>{detail=!detail;refresh()}
-   $('#pose').onclick=()=>{variant=!variant;pose()}
-   $('#sight').onclick=focus
-   for(const id of t.hardware){
-     const g=objects[id]
-     g.visible=(!detail||fixtures[id].owner===owner)
-     if(id.startsWith('CV-'))g.rotation.x=variant?0:-1.92
-   }
-   $('#hardwareId').textContent=fixtures[selected||main].kind+' | '+(selected||main)
-   if(detail){pose();focus()}
- }
- function highlight(id){
-   selected=id
-   $('#hardwareId').textContent=fixtures[id].kind+' · '+id
-   for(const [key,g] of Object.entries(objects))if(g.visible){
-     g.traverse(o=>{
-       if(!o.isMesh)return
-       o.userData.original??=o.material
-       o.material=key===selected?highlightMat:o.userData.original
-     })
-   }
-   redraw()
- }
- const highlightMat=new T.MeshStandardMaterial({color:0x19af9e})
- function pick(ray){
-   const hits=ray.intersectObjects(root.children.filter(g=>g.visible),true)
-   return hits[0]
- }
- function copy(id){
-   const group=objects[id].clone()
-   group.visible=true
-   group.children.forEach((m,i)=>{
-     const original=objects[id].children[i]
-     m.material=original.userData.original||original.material
-   })
-   return group
- }
- return {active,focus,status,show,pick,highlight,copy,owner:()=>owner}
+   return g
+ }}
 }

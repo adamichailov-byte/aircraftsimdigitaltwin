@@ -53,6 +53,10 @@ for(const [id,location] of plan.locations){
   if(records.has(id))continue
   const {row,side,system}=location
   if(row===null){
+    if(id.startsWith('install:')){
+      records.set(id,{id,status:'accepted',observed,finished:'2026-12-30T10:00:00Z'})
+      continue
+    }
     if(id.endsWith('J-AL'))continue
     task(id)
     continue
@@ -95,6 +99,7 @@ const alternate={
   ...snapshot,aircraft:'RA-52-002',configuration:'RA-52-B',id:'sample-B-1',
   records:[
     {id:'revision:IFE-7A',status:'installed',serial:'RA52-002-7A',installed:'B',required:'B',observed},
+    ...[...records.values()].filter(r=>r.id.startsWith('install:Fuselage_paxRailL')),
     {id:'mount:mainDeck_row7L',status:'accepted',finished:'2026-12-30T11:05:00Z',observed},
     {id:'shielded:data/ZONE-FL/SEB-7L',label:'Shielded data lead',status:'received',promised:due,observed},
     {id:'connect:data/ZONE-FL/SEB-7L',status:'accepted',finished:'2026-12-30T11:30:00Z',observed},

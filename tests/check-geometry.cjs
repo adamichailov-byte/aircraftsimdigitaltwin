@@ -18,6 +18,15 @@ const html=renderViewer({minify:false,instrument:'window.sceneCheck={explorer,re
      const {explorer,renderer,cam,model,T}=window.sceneCheck
      const {state,objects,routes,lookup}=explorer.geometry
      const fail=(ok,message)=>{if(!ok)throw Error(message)}
+     const slots=new Set()
+     for(const group of lookup.values()){
+       for(const mesh of group)mesh.traverse(child=>{
+         for(const slot of child.userData.sourceSlots||[])slots.add(slot.layer)
+       })
+     }
+     for(const layer of ['carpet','ends','bins1','bins-1','wall1','wall-1','roof1','roof-1','frame','arms','belt','shell','tray','pocket','loom','carrier','trim']){
+       fail(slots.has(layer),'Missing batch source '+layer)
+     }
      const nominal=JSON.stringify(model)
      const base=new Map()
      const position=g=>g.getWorldPosition(new T.Vector3())

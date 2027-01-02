@@ -10,6 +10,7 @@ const text=v=>typeof v==='string'&&v.length>0&&v.length<=160
 
 export function createFeed(plan,clock=Date.now,identity=build){
   const seen=new Map()
+  const history=[]
   const materials=new Set(plan.materials.values())
   let snapshot,records=new Map(),gap=false,receipt=null
   function validate(record,report){
@@ -70,12 +71,13 @@ export function createFeed(plan,clock=Date.now,identity=build){
     }
     records=next
     snapshot=structuredClone(report)
+    receipt=local?clock():null
+    history.push({report:structuredClone(snapshot),receipt})
     seen.set(report.id,signature)
     gap=false
-    receipt=local?clock():null
     return true
   }
-  return {apply,get records(){return records},get report(){return snapshot},get receipt(){return receipt},get gap(){return gap},
+  return {apply,get history(){return structuredClone(history)},get records(){return records},get report(){return snapshot},get receipt(){return receipt},get gap(){return gap},
     get asOf(){return receipt===null?snapshot.observed:new Date(clock()).toISOString()},
     stale(row=snapshot){return clock()-Date.parse(row.observed)>staleAfter}}
 }

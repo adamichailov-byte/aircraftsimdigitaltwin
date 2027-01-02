@@ -1,32 +1,24 @@
+import {finishSurface,seatOcclusion,panelLight} from './finishes.js'
 import {combine} from './mesh.js'
 import {leg} from './seatPath.mjs'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
-const dark=0x182634,navy=0x193551,denim=0x284965,trim=0x4c718b,chrome=0x8999a5,pearl=0xcbd1d5
+const dark=0x182634,navy=0x142647,denim=0x20365a,trim=0x667e9d,chrome=0x8999a5,pearl=0xcbd1d5
 const paint=(w,h,draw)=>{
  const c=document.createElement('canvas');c.width=w;c.height=h
  draw(c.getContext('2d'),w,h)
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
  return t
 }
-const cloth=paint(128,128,(ctx,w,h)=>{
- let seed=101
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   seed=seed*16807%2147483647
-   const k=200+seed%38+((x+y)%3)*8
-   ctx.fillStyle='rgb('+[k,k,k]+')';ctx.fillRect(x,y,1,1)
- }
-})
-cloth.wrapS=cloth.wrapT=T.RepeatWrapping
-cloth.repeat.set(3,3)
 function batch(coarse=false){
  const shapes=new Map()
  let layer=''
  function add(geo,c,x,y,z,t=0){
    const flat=geo.index?geo.toNonIndexed():geo
    flat.rotateZ(t).translate(x,y,z)
+   flat.userData.sourceSlot={layer,position:[x,y,z],rotationZ:t,shape:geo.type}
    const id=layer+':'+c
    if(!shapes.has(id))shapes.set(id,[])
    shapes.get(id).push(flat)
@@ -39,12 +31,20 @@ function batch(coarse=false){
    for(const [id,geos] of shapes){
      const [part,hex]=id.split(':'),color=Number(hex)
      const mat=new T.MeshStandardMaterial({color,roughness:.64,metalness:color===chrome?.43:.04})
-     if(['trim','belt','carpet'].includes(part))mat.map=cloth
      if(part==='belt')mat.side=T.DoubleSide
-     if(part==='trim')mat.roughness=.88
      if(part==='frame'&&color===chrome)mat.metalness=.62
      mat.userData.initial=color
-     const mesh=new T.Mesh(mergeGeometries(geos),mat)
+     const geometry=mergeGeometries(geos)
+     const seat=['frame','trim','belt','shell','tray','carrier','arms','loom','pocket'].includes(part)
+     if(seat){
+       seatOcclusion(geometry,part)
+       mat.vertexColors=true
+     }
+     if(seat||part==='carpet'||part==='ends'||color===0xdde1e4||color===0xe1e3df)
+       finishSurface(mat,part,geometry)
+     if(color===0x203257||/^(roof|bins|wall)/.test(part))panelLight(mat,part)
+     const mesh=new T.Mesh(geometry,mat)
+     mesh.userData.sourceSlots=geos.map(geo=>geo.userData.sourceSlot)
      mesh.userData.part=part==='pocket'?'tray':part
      mesh.userData.hinged=part==='tray'
      group.add(mesh)
@@ -124,9 +124,9 @@ function trayInsert(bat,z){
 }
 function makePair(sign,coarse){
  const {b,add,tube,finish,layer}=batch(coarse)
- const form=(c,z,stations,pan)=>add(loft(stations,z,pan,coarse?10:32),c,0,0,0)
+ const form=(c,z,stations,pan)=>add(loft(stations,z,pan,coarse?18:36),c,0,0,0)
  const disk=(c,x,y,z,r,h)=>add(new T.CylinderGeometry(r,r,h,coarse?8:20).rotateX(Math.PI/2),c,x,y,z)
- const polymer=0xa9b6c0,ink=0x283746,accent=0x498c93
+ const polymer=0xc1c8d2,ink=0x283342,accent=0x7696be
  layer('frame')
  for(const x of [-.153,.166])add(new T.CylinderGeometry(.023,.023,.94,16).rotateX(Math.PI/2),chrome,x,.332,0)
  for(const z of [-.25,.25]){
@@ -196,7 +196,7 @@ function makePair(sign,coarse){
      [.918,.171,.061,.3],[.933,.166,.094,.355],[.982,.166,.121,.397],
      [1.06,.176,.129,.398],[1.103,.184,.109,.355],[1.123,.19,.077,.282],[1.129,.193,.052,.207]
    ])
-   form(0x426685,z,[
+   form(0x1c3053,z,[
      [.939,.142,.036,.26],[.955,.126,.058,.296],[.979,.119,.067,.313],
      [1.065,.13,.069,.31],[1.096,.146,.051,.28],[1.108,.157,.03,.236]
    ])
@@ -205,13 +205,23 @@ function makePair(sign,coarse){
      [1.068,.113,.095,.072],[1.098,.129,.067,.047]
    ])
    tube(accent,.004,[[.149,1.108,z-.139],[.146,1.115,z-.092],[.145,1.117,z],[.146,1.115,z+.092],[.149,1.108,z+.139]])
+   // Double piping follows the rounded headrest and its wing seams.
+   for(const s of [-1,1]){
+     tube(0x425778,.0018,[[.089,.962,z+s*.123],[.079,1.012,z+s*.13],[.089,1.068,z+s*.128],[.111,1.098,z+s*.111],[.135,1.108,z+s*.077]])
+     tube(0x101d36,.002,[[.094,.96,z+s*.13],[.08,1.012,z+s*.135],[.089,1.071,z+s*.134],[.112,1.101,z+s*.115]])
+   }
+   for(const [y,x] of [[.609,.057],[.676,.077],[.764,.097],[.88,.11]]){
+     const path=[-1,-.7,0,.7,1].map(t=>[x+.012*t*t,y+.006*t*t,z+t*.14])
+     tube(0x0e1a32,.0025,path)
+     tube(0x405679,.0013,path.map(([u,v,w])=>[u,v-.003,w]))
+   }
    layer('belt')
    for(const s of [-1,1]){
      const strap=new T.BufferGeometry()
-     const points=[[.128,.427,.208],[.076,.517,.186],[.032,.521,.15],[-.015,.522,.106],[-.069,.519,.04]]
+     const points=[[.128,.427,.208],[.076,.517,.186],[.032,.521,.15],[-.015,.522,.106],[-.069,.519,.025]]
      const positions=[],uv=[],idx=[]
      for(const [i,[x,y,d]] of points.entries()){
-       positions.push(x-.019,y,z+s*(d-.014),x+.019,y,z+s*(d+.014))
+       positions.push(x-.019,y,z+s*(d+.015),x+.019,y,z+s*(d-.015))
        uv.push(0,i*.1,1,i*.1)
        if(i)idx.push(i*2-2,i*2-1,i*2,i*2,i*2-1,i*2+1)
      }
@@ -454,7 +464,8 @@ function envelope(bat,extras,model,rows,s){
  const cove=[[1.38,1.55],[1.35,1.736],[1.265,1.875],[1.15,2.016],[.91,2.081],[.64,2.116],[.53,2.109]]
  strip(bat,[line(min,cove),line(max,cove)],0xc7d3d8,s)
  profile(bat,[[.445,2.078],[.47,2.116],[.585,2.112],[.614,2.032],[.515,2.002],[.492,2.067]],min,max-min,s,0x73818c)
- b(0xfff2d7,7.6,2.066,s*.52,15.33,.014,.048,.006)
+ b(0xeaf4ff,7.6,2.087,s*.438,15.33,.014,.023,.005)
+ b(0x7d9cde,7.6,2.091,s*.455,15.33,.012,.011,.003)
 }
 
 export function interior(model){
@@ -462,7 +473,7 @@ export function interior(model){
  const bat=batch(),{b,layer}=bat
  const rows=Object.values(model.nodes).filter(n=>n.kind==='Seats'&&n.pos[1]<0)
  layer('carpet')
- b(0x29394b,7.6,.007,0,15.36,.01,2.66)
+ b(0x203257,7.6,.007,0,15.36,.01,2.66)
  b(0x5d6c7e,7.6,-.033,0,15.36,.066,2.695)
  for(const s of [-1,1])profile(bat,[[1.315,.01],[1.402,.01],[1.409,-.023],[1.381,-.067],[1.298,-.098],[1.248,-.066]],-.08,15.36,s,0x80909b)
  for(const s of [-1,1]){
@@ -479,7 +490,7 @@ export function interior(model){
        b(0x8796a2,x+.09,y/2-.034,s*line,.024,-y-.068,.019)
      }
    }
-   for(const z of [.225,.236])b(0x778797,7.6,.013,s*z,15.25,.002,.004)
+   for(const z of [.225,.236])b(0x6486b6,7.6,.013,s*z,15.25,.002,.004)
    for(const z of [.52,1.02]){
      b(0x1e2d3a,7.6,.012,s*z,15.28,.004,.057)
      b(0x657580,7.6,.014,s*z,15.28,.004,.034)
@@ -487,22 +498,26 @@ export function interior(model){
    envelope(bat,extras,model,rows,s)
    layer("bins"+s)
    // Continuous coves, individual curved bin fronts and recessed release handles.
-   profile(bat,[[1.28,1.52],[1.15,1.42],[.79,1.49],[.61,1.62],[.59,1.85],[.72,2.04],[1.29,1.92]],0,15.2,s,0x657686)
-   for(let i=0;i<12;i++){
-     const x=.06+i*1.25
+   const binStart=rows[0].pos[0]-.49,binEnd=rows.at(-1).pos[0]+.49
+   const count=9,bay=(binEnd-binStart)/count
+   profile(bat,[[1.28,1.52],[1.15,1.42],[.79,1.49],[.61,1.62],[.59,1.85],[.72,2.04],[1.29,1.92]],binStart+.008,binEnd-binStart-.016,s,0x657686)
+   for(let i=0;i<count;i++){
+     const x=binStart+i*bay
      const curve=[[1.24,1.52],[1.14,1.425],[.81,1.475],[.68,1.52]]
      for(let k=0;k<=44;k++){
        const a=-1.02+k*1.836/44
        curve.push([.709-.178*Math.cos(a),1.774+.29*Math.sin(a)])
      }
      curve.push([.74,2.027],[1.24,1.95])
-     profile(bat,curve,x,1.239,s,0xdde1e4)
-     b(0x536375,x+.62,1.659,s*.544,.182,.053,.04,.009)
-     b(0x233343,x+.62,1.659,s*.522,.161,.039,.009,.004)
-     b(0xa8b2ba,x+.62,1.652,s*.522,.15,.027,.014,.006)
+     profile(bat,curve,x-.004,bay-.009,s,0xdde1e4)
+     b(0x536375,x+bay/2,1.659,s*.544,.182,.053,.04,.009)
+     b(0x233343,x+bay/2,1.659,s*.522,.161,.039,.009,.004)
+     b(0xa8b2ba,x+bay/2,1.652,s*.522,.15,.027,.014,.006)
    }
+   // Molded fascia covers the service panel mounts above the vents.
+   profile(bat,[[.578,1.604],[.566,1.528],[.574,1.491],[.59,1.467],[.644,1.459],[.656,1.6]],binStart-.007,binEnd-binStart+.014,s,0xdde1e4)
    // Service channel beneath the bin supports the flush vent plates.
-   const boundaries=[rows[0].pos[0]-.49,...rows.slice(1).map((row,i)=>(rows[i].pos[0]+row.pos[0])/2),rows.at(-1).pos[0]+.49]
+   const boundaries=[binStart,...rows.slice(1).map((row,i)=>(rows[i].pos[0]+row.pos[0])/2),binEnd]
    for(const [i,row] of rows.entries()){
      const start=boundaries[i],end=boundaries[i+1],x=row.pos[0]
      for(const [a,b] of [[start,x-.374],[x+.374,end]])profile(bat,[[.614,1.58],[.62,1.51],[.688,1.437],[1.064,1.437],[1.09,1.53]],a,b-a,s,0xc4d1dc)
@@ -516,12 +531,16 @@ export function interior(model){
        c.font='bold 22px Arial';c.fillText(s<0?'A   B':'C   D',88,36)
      })
      const label=new T.Mesh(new T.PlaneGeometry(.144,.042),new T.MeshBasicMaterial({map:sign}))
-     label.position.set(row.pos[0]+.145,1.553,s*.584)
+     label.position.set(row.pos[0]+.145,1.553,s*.565)
      label.rotation.y=s>0?Math.PI:0
      label.userData.part='bins'+s
      extras.add(label)
    }
-   b(0xfdf7e7,7.6,1.427,s*1.12,15.2,.019,.099)
+   for(let i=0;i<count;i++){
+     const x=binStart+(i+.5)*bay
+     b(0xfdf7e7,x,1.417,s*1.139,bay-.019,.014,.076,.006)
+     b(0xeaf4ff,x,1.49,s*.674,bay-.024,.013,.018,.005)
+   }
  }
  layer("ends")
  const contour=[...section,...section.slice(0,-1).reverse().map(([z,y])=>[-z,y])]
@@ -548,8 +567,10 @@ export function interior(model){
    const back=sign.clone();back.rotation.y=-Math.PI/2;extras.add(back)
  }
  for(const m of fitted.children){
-   if([0xe1e3df,0xdde1e4,0xc8d1d5].includes(m.material.userData.initial))m.material.emissive.set(0x323335)
-   if([0xfdf7e7,0xfff2d7].includes(m.material.userData.initial))m.material.emissive.set(0xffedc3)
+   if([0xe1e3df,0xdde1e4,0xc8d1d5].includes(m.material.userData.initial))m.material.emissive.set(0x252739)
+   if(m.material.userData.initial===0xfdf7e7)m.material.emissive.set(0xffebd5)
+   if(m.material.userData.initial===0xeaf4ff)m.material.emissive.set(0xebf6ff)
+   if(m.material.userData.initial===0x7d9cde)m.material.emissive.set(0x89afff)
    if(m.userData.part.startsWith("wall")||m.userData.part.startsWith("roof")||m.userData.part.startsWith("bins"))m.material.side=T.DoubleSide
  }
  shell.add(fitted,extras)

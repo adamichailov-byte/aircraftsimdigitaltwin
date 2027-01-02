@@ -15,11 +15,14 @@ fs.mkdirSync(output,{recursive:true})
   const shot=async name=>{await page.waitForTimeout(350);await page.screenshot({path:path.join(output,'tour-'+name+'.png')})}
   await page.goto(pathToFileURL(path.resolve('CabinAtlas.html')).href)
   await shot('welcome')
-  for(const mode of ['allSystems','diagramView','plan','aircraftStatus','manufacturing']){
+  for(const mode of ['allSystems','diagramView','plan','aircraftStatus','aircraftStatus']){
     await page.click('#nextTour')
     assert.ok(await page.locator('#'+mode+'.active').count(),mode)
     await shot(mode)
   }
+  assert.ok(await page.locator('#info .orderWhy').isVisible())
+  assert.match(await page.locator('#info').innerText(),/Connector kit 07L/)
+  assert.equal(await page.locator('#progress,#sim,#startInstall').count(),0)
   await page.click('#prevTour')
   await page.click('#nextTour')
   await page.click('#nextTour')

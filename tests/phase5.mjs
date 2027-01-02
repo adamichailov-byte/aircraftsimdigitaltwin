@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import model from '../data/aircraft.json' with {type:'json'}
 import {systemGraph} from '../src/systemGraph.mjs'
-import {cabinState} from '../src/cabin.mjs'
 import {identities,indexById,validateWork} from '../src/identity.mjs'
 
 const graph=systemGraph(model)
@@ -10,7 +9,6 @@ const tasks=indexById(Object.values(model.manufacturing.tasks))
 const edges=model.manufacturing.precedence
 const prerequisites=validateWork(tasks,edges,index.parts)
 assert.equal(tasks.size,250)
-assert.equal(new Set([...cabinState(model).lights.values()].flatMap(l=>l.order)).size,216)
 assert.equal(index.links.get('W-LT-07L').source,'J-FL')
 assert.equal(index.links.get('W-LT-07L').target,'LT-07L')
 assert.deepEqual(graph.edges.filter(e=>e.target==='IFE-7A').map(e=>e.medium).sort(),['data','power'])
@@ -39,7 +37,7 @@ assert.equal(evaluateNow().get(join).state,'Ready')
 assert.deepEqual(plan.affected(join),['inspect:W-LT-07L','close:W-LT-07L'])
 assert.equal(plan.scope.get('IFE-7A').size,5)
 assert.equal(plan.scope.get('J-FL').size,58)
-assert.equal(plan.applicable.size,536)
+assert.equal(plan.applicable.size,540)
 console.log('Phase 5 work rules passed')
 import {createFeed} from '../src/feed.mjs'
 import sample from '../data/status/snapshot.json' with {type:'json'}
@@ -78,7 +76,7 @@ feed.apply({...resubmit,id:'inspection-7',revision:7,base:6,records:[{...inspect
 assert.equal(current().get('close:W-LT-06L').state,'Ready')
 assert.equal(current().get('close:W-LT-06L').finding.hours,2)
 const totals=Object.fromEntries(['Accepted','Ready','Blocked','Active','Unknown'].map(state=>[state,[...evaluate(plan,indexById(sample.records),sample.observed).values()].filter(r=>r.state===state).length]))
-assert.deepEqual(totals,{Accepted:367,Ready:64,Blocked:77,Active:1,Unknown:27})
+assert.deepEqual(totals,{Accepted:371,Ready:64,Blocked:77,Active:1,Unknown:27})
 console.log('Reinspection and sample totals passed')
 const duplicate=createFeed(plan)
 duplicate.apply(sample)
@@ -105,7 +103,7 @@ for(const edge of graph.edges){
 console.log('All diagram links reconciled')
 assert.equal(plan.packages.size,26)
 assert.equal(new Set([...plan.packages.values()].flatMap(p=>p.ids)).size,494)
-assert.equal([...plan.locations.values()].filter(l=>l.row===null).length,42)
+assert.equal([...plan.locations.values()].filter(l=>l.row===null).length,46)
 for(const unit of Object.values(model.psu.rows)){
   assert.equal(plan.scope.get(unit.host).size,5)
   assert.equal(plan.scope.get(unit.id).size,6)
@@ -134,7 +132,7 @@ import {compareBuilds} from '../src/configuration.mjs'
 import alternate from '../data/status/alternate.json' with {type:'json'}
 import reference from './seat-reference.json' with {type:'json'}
 const comparison=compareBuilds(model,plan,alternate)
-assert.equal(comparison.plan.applicable.size,537)
+assert.equal(comparison.plan.applicable.size,541)
 assert.equal(comparison.added.length,1)
 assert.equal(comparison.links.length,2)
 assert.equal(model.systems.devices['IFE-7A'].title,'Screen 7A')

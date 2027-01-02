@@ -1,3 +1,4 @@
+import {railIDs,railFor} from './seatRails.mjs'
 import {indexById,validateWork} from './identity.mjs'
 
 export function workPlan(model,index,configuration='RA-52-A'){
@@ -31,6 +32,11 @@ export function workPlan(model,index,configuration='RA-52-A'){
       locations.set(id,{...position,system,subject})
     }
   }
+  for(const rail of railIDs){
+    const install=add('install:'+rail,'Install '+model.nodes[rail].title.replace('Seat','seat')+' and extensions',[rail],[])
+    assign([install],{row:null,side:'Shared',zone:'Shared'},'Seats',rail)
+    include(rail,[install])
+  }
   for(const unit of Object.values(model.psu.rows)){
     const {host,light,seats}=unit
     const row=Number(unit.id.slice(4,-1)),side=unit.id.at(-1)
@@ -40,7 +46,9 @@ export function workPlan(model,index,configuration='RA-52-A'){
     assign(lighting,position,'Lighting',wire)
     const pair=Object.values(model.systems.devices).filter(n=>n.host===host)
     const seatTasks=[]
-    const mount=add('mount:'+host,'Mount seat pair',[host],[])
+    const supports=seats.map(s=>'install:'+railFor(s.seat))
+    const mount=add('mount:'+host,'Mount seat pair',[host],supports,
+      'Both seat rail lines must be installed before mounting the four feet.')
     seatTasks.push(mount)
     assign([mount],position,'Seats',host)
     for(const type of ['power','data']){

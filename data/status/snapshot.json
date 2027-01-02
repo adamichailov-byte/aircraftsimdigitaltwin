@@ -429,6 +429,38 @@
       "promised": "2026-12-30T10:00:00Z"
     },
     {
+      "id": "install:Fuselage_paxRailL2",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T10:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "install:Fuselage_paxRailL1",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T10:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "install:Fuselage_paxRailR1",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T10:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
+      "id": "install:Fuselage_paxRailR2",
+      "status": "accepted",
+      "observed": "2026-12-30T12:00:00Z",
+      "finished": "2026-12-30T10:00:00Z",
+      "plannedHours": 0.5,
+      "bookedHours": 0.5
+    },
+    {
       "id": "access:W-LT-01L",
       "status": "accepted",
       "observed": "2026-12-30T12:00:00Z",

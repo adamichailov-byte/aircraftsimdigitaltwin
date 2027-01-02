@@ -1,11 +1,15 @@
 {
   "RA-52-A": [
+    ["install:Fuselage_paxRailL2", "mount:mainDeck_row7L"],
+    ["install:Fuselage_paxRailL1", "mount:mainDeck_row7L"],
     ["mount:mainDeck_row7L", "connect:power/ZONE-FL/SEB-7L"],
     ["mount:mainDeck_row7L", "connect:data/ZONE-FL/SEB-7L"],
     ["connect:power/ZONE-FL/SEB-7L", "check:power/ZONE-FL/SEB-7L"],
     ["connect:data/ZONE-FL/SEB-7L", "check:data/ZONE-FL/SEB-7L"]
   ],
   "RA-52-B": [
+    ["install:Fuselage_paxRailL2", "mount:mainDeck_row7L"],
+    ["install:Fuselage_paxRailL1", "mount:mainDeck_row7L"],
     ["mount:mainDeck_row7L", "connect:power/ZONE-FL/SEB-7L"],
     ["mount:mainDeck_row7L", "connect:data/ZONE-FL/SEB-7L"],
     ["connect:power/ZONE-FL/SEB-7L", "check:power/ZONE-FL/SEB-7L"],

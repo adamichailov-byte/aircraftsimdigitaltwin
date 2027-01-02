@@ -1,23 +1,28 @@
 const $=q=>document.querySelector(q)
-const key='cabin-atlas.quick-tour.v1'
+const key='cabin-atlas.quick-tour.v2'
 const steps=[
-  ['Explore the cabin','Drag to rotate and scroll to zoom. Use the top-left view menu to switch workspaces.'],
-  ['Systems','All systems shows five networks together. Open Systems to turn individual networks on or off.'],
-  ['Diagram','Follow the lines to Screen 7A. Choose Power or Data to see one path at a time.'],
-  ['Engineering','Plan shows the cabin from above. Choose Walk to look down the aisle, or Parts to find a seat.'],
-  ['Aircraft status','Colors show sample progress. Choose Delay or Rework, then select a part to see what needs attention.'],
-  ['Lighting practice','Task planning lets you try installing a light. Cabin progress tracks your practice separately.']
+  ['Explore Cabin Atlas','Drag to turn the aircraft. Scroll or pinch to zoom. The menu at the top left switches between Systems, Engineering and Manufacturing.'],
+  ['See what connects','These colors show five systems together. In Systems, choose a network to turn it on or off. Choose Cabin to clear the lines.'],
+  ['Follow a screen connection','Screen 7A needs power and a picture. In Diagram, choose Power or Data to follow either path to the screen.'],
+  ['Find a part','Engineering shows where parts fit. This is row 7L from above. Open Parts and search for 7A to find the screen or its seat.'],
+  ['Read the aircraft status','Manufacturing shows a sample build. Orange means work is on hold. Choose a highlighted part to see the reason.'],
+  ['Understand a hold','This cable needs a connector kit. Open Why this order? to see what comes first. Aircraft overview takes you back to the other parts.']
 ]
 export function quickTour(preview){
   const card=$('#tour'),trigger=$('#tourButton'),next=$('#nextTour'),prev=$('#prevTour')
   let index=0
   function show(i){
     index=i
+    card.dataset.step=String(i)
+    card.style.setProperty('--tour-progress',((i+1)/steps.length*100)+'%')
     card.hidden=false
     trigger.setAttribute('aria-expanded','true')
     card.querySelector('small').textContent='Quick tour · '+(i+1)+' of '+steps.length
     card.querySelector('h2').textContent=steps[i][0]
-    card.querySelector('p').textContent=steps[i][1]
+    const text=i===5&&!document.querySelector('#info .taskState')?.textContent.includes('On hold')
+      ?'This is the row 7 lighting cable. Read its latest report and open Why this order? to see what comes first.'
+      :steps[i][1]
+    card.querySelector('p').textContent=text
     prev.hidden=!i
     next.textContent=!i?'Start tour':i===steps.length-1?'Finish':'Next'
     if(i||document.activeElement===prev)next.focus({preventScroll:true})
@@ -32,7 +37,7 @@ export function quickTour(preview){
     preview(i)
     show(i)
   }
-  trigger.onclick=()=>{if(card.hidden){show(0);next.focus()}else dismiss(true)}
+  trigger.onclick=()=>{if(card.hidden){go(0);next.focus()}else dismiss(true)}
   $('#skipTour').onclick=()=>dismiss(true)
   prev.onclick=()=>go(index-1)
   next.onclick=()=>{

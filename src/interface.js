@@ -1,3 +1,4 @@
+import {showRelationships} from './ontology/inspector.mjs'
 import {layers as routeLayers,media} from './systemGraph.mjs'
 import {catalog} from './catalog.js'
 import * as T from 'three'
@@ -14,7 +15,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
  const browse=$('#browse')
  let presenting=false
  let browser='Systems',path=[],context=null,changing=false
- const manufacturing=()=>app.space==='manufacturing'
  let category=null,active='',previous=null,popup=null,query='',restoring=false
  const overview=()=>app.mode==='systems'&&!explorer.id
  const key=()=>app.mode==='systems'?explorer.component:app.current
@@ -132,11 +132,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
      return
    }
    if(mode===app.mode)return
-   if((mode==='status'||mode==='diagram')&&app.mode==='manufacturing'){
-     context=null
-     sync()
-     return
-   }
    const structure=item?.category.index===6
    const compatible=app.mode==='structure'?structure:!structure
    const defaultSeat=item?.kind==='Seats'&&!history.length&&app.space!=='engineering'
@@ -199,10 +194,8 @@ export function interfaceControls(model,explorer,cam,controls,app){
    $('#clear').hidden=!query
    const matches=query?search(query):null
    const group=path.at(-1)?.group
-   const tasks=browser==='Tasks'
    $('#treeContext').textContent=matches?matches.length+' results':group?group.members.length+' parts':''
    for(const b of browse.children){
-     b.hidden=b.textContent==='Tasks'&&!manufacturing()
      b.setAttribute('aria-pressed',String(b.textContent===browser))
    }
    if(matches){
@@ -224,28 +217,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
          for(const n of list)member(tree,n)
        }
      }else for(const item of matches)member(tree,item)
-   }else if(tasks){
-     const lists=Object.entries(model.manufacturing.plans)
-     const filters=document.createElement('select')
-     filters.setAttribute('aria-label','Filter installation work')
-     for(const name of ['All parts','Planned','Ready','Installed','Connected'])filters.add(new Option(name))
-     filters.value=taskFilter
-     filters.onchange=()=>{taskFilter=filters.value;treeList()}
-     if(app.mode==='progress')tree.append(filters)
-     for(const [id,plans] of lists){
-       const item=entries.get(id)
-       if(!item)continue
-       const status=app.status(id)
-       if(app.mode==='progress'&&taskFilter!=='All parts'&&status!==taskFilter.toLowerCase())continue
-       const section=document.createElement('details')
-       section.open=id===app.current
-       section.innerHTML='<summary>'+item.title+'<small>'+status+'</small></summary>'
-       member(section,item)
-       if(app.mode==='manufacturing')for(const key of plans){
-         button(section,model.manufacturing.tasks[key].title,()=>{choose(item);app.operation(key);sync()})
-       }
-       tree.append(section)
-     }
    }else{
      const groups=group?children(group):browser==='Systems'?systems:assemblies
      if(group){
@@ -277,7 +248,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
    }
    tree.scrollTop=scroll
  }
- let taskFilter='All parts'
  const openGroup=group
  const groupBack=()=>group(null)
  for(const b of browse.children)b.onclick=()=>{
@@ -292,7 +262,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  }
  function showPaths(on){
    document.body.classList.toggle('paths',on)
-   const label=app.mode==='manufacturing'?'Task order':app.mode==='progress'?'Light map':'Connections'
+   const label='Connections'
    tray.textContent=on?'Close '+label.toLowerCase():label
    tray.setAttribute('aria-expanded',String(on))
    frameSpace()
@@ -302,7 +272,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(context&&previous?.component!==key()&&!restoring&&!presenting)context=null
    const id=context?.id||key()
    const item=entries.get(id)
-   if(!manufacturing()&&browser==='Tasks')browser='Systems'
    active=id
    controls.maxPolarAngle=app.mode==='systems'&&explorer.isPSU?Math.PI:Math.PI*.92
    const activeSystems=systems.filter(g=>state.systems.has(g.key))
@@ -344,7 +313,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
      if(app.mode!=='systems')geometry.show(false)
    }
    if(!restoring&&(overview()||previous?.mode!==app.mode))showPaths(false)
-   tray.hidden=overview()||!['systems','electrical','manufacturing','progress'].includes(app.mode)
+   tray.hidden=overview()||!['systems','electrical'].includes(app.mode)
    if(active!==state.reveal)state.reveal=null
    if(!overview()&&!context)app.applyLayers()
    if(overview()&&!context){
@@ -382,9 +351,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
          d.innerHTML='<summary>Host engineering details</summary>'
          d.append(...detail.filter(el=>!el.matches('h2,.contextLinks')))
          info.append(d)
-       }else if(manufacturing()){
-         info.insertAdjacentHTML('beforeend','<p>No manufacturing tasks are linked to this component.</p>')
-         button(actions,'Browse tasks',()=>{browser='Tasks';query=input.value='';treeList();panel(parts,true)})
        }else info.insertAdjacentHTML('beforeend','<p>Detailed geometry is available in another view.</p>')
        const electrical=item.system&&item.namespace==='engineering'
        const label=electrical?'Open in Electrical':item.namespace==='engineering'?'Open in Engineering':'Inspect in Passenger systems'
@@ -441,13 +407,9 @@ export function interfaceControls(model,explorer,cam,controls,app){
          button(links,'Screen '+seat.seat,()=>choose(entries.get('IFE-'+seat.seat)))
          button(links,'USB '+seat.seat,()=>choose(entries.get('USB-'+seat.seat)))
        }
-       if(item.namespace==='engineering'&&item.system&&app.space==='engineering'&&model.manufacturing.plans[id]){
-         button(links,'View installation tasks',()=>{remember();app.setMode('manufacturing');present(item)})
-       }
        if(item.namespace==='psu')info.querySelector('.fittingList')?.after(links)
        const target=info.querySelector('.sysActions,.row,code')
-       if(app.mode==='manufacturing'&&info.querySelector('#links'))info.querySelector('#links').before(links)
-       else if(target&&item.namespace!=='psu')target.after(links)
+       if(target&&item.namespace!=='psu')target.after(links)
        const name=app.mode==='systems'?item.namespace==='air'&&!explorer.id.startsWith('PSU-')?'Air equipment':item.namespace==='device'?'Entertainment equipment':'Overhead services':
          item.category.index===6?'Structure':item.route?'Wiring':item.system?'Lighting and electrical':'Furnishings'
        if(!context&&state.localLayers.has(name)){
@@ -472,6 +434,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
          hide.id='hidePart'
        }
      }
+     if(item)showRelationships(info,model,explorer.graph,id,item.namespace==='layer'?'module':'occurrence')
      panel(inspector,true)
    }
    input.value=query
@@ -651,7 +614,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  })
  document.addEventListener('click',e=>{
    if(e.target.closest('#subnav')&&!e.target.closest('[data-focus]'))pop(null)
-   if(!app.monitoring&&e.target.closest('#info,#systemMap,#diagram,#sequence')&&!e.target.closest('.contextLinks')&&e.target.closest('button,g')&&!e.target.closest('.member')){
+   if(!app.monitoring&&e.target.closest('#info,#systemMap,#diagram')&&!e.target.closest('.contextLinks')&&e.target.closest('button,g')&&!e.target.closest('.member')){
      const before=snapshot()
      setTimeout(()=>{
        if(key()!==active||before?.id!==explorer.id&&app.mode==='systems'||before?.mode!==app.mode){
