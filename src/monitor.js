@@ -493,5 +493,5 @@ export function monitor(model,explorer,actions){
       for(const id of affected)element(dependent,'p',plan.tasks.get(id).title+' · '+captions[results.get(id).state])
     }
   }
-  return {open,draw,color,progress(){layer='Progress';draw()},example(){selectedTask='join:W-LT-07L';select('W-LT-07L')},get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
+  return {plan,feed,open,draw,color,progress(){layer='Progress';draw()},example(){selectedTask='join:W-LT-07L';select('W-LT-07L')},get status(){return mode==='status'},get subject(){return subject},get lighting(){return lighting()},get device(){return device()},get isolated(){return isolated},get medium(){return options.medium}}
 }

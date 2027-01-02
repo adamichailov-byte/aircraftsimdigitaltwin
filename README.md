@@ -20,7 +20,7 @@ For a live local update, run `npm run preview` after building. Open [the viewer]
 
 - **Systems** opens in Cabin. Check individual systems to combine them, or select **All systems** to turn all five on or off. Use **Layers** to bring the shell, floor and seats back into a systems view.
 - **Screen 7A** is a good starting point. Find it under **Parts**, select **Explode seat pair**, set **Pull apart** to zero and choose **Seat harness**. Orbit underneath to follow the feeds through the leg and into the electronics box. Select **Electrical power** or **Wired data** to trace a single connection.
-- **Engineering** includes the 3D model, Plan, Walk and Structure. In Walk, use W and S to move along the aisle.
+- **Engineering** includes the 3D model, Ontology and Walk. In Walk, use W and S to move along the aisle.
 - **Manufacturing** opens Aircraft status. Select a highlighted part to see its current state and use **Why this order?** to understand prerequisites.
 
 The [viewer guide](docs/guide.md) covers the controls, model assumptions and source data. See [routing coverage](docs/ROUTING.md) for the connection checks and performance measurements.

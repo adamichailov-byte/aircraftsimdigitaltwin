@@ -2,7 +2,7 @@
 
 Open [CabinAtlas.html](../CabinAtlas.html) directly in a WebGL 2 browser. The page embeds the viewer and aircraft data. No server or external network is needed.
 
-Try Row 1L → Rail below → Crossbeam reference → Frame reference. The first step is inferred from overlapping deck coordinates. The other two follow explicit XML references. Selecting a structural item opens the separate structure view. Show links highlights one hop. Select an Instance of relationship to see other occurrences. Double-click to focus. Walk follows a fixed aisle path.
+Try Row 1L → Rail below → Crossbeam reference → Frame reference. The first step is inferred from overlapping deck coordinates. The other two follow explicit XML references. Selecting a structural item opens its connections in Ontology. Show links highlights one hop. Select an Instance of relationship to see other occurrences. Double-click to focus. Walk follows a fixed aisle path.
 
 ## Data
 
@@ -21,7 +21,7 @@ Run the [root build and test commands](../README.md#build-and-test). The build r
 Open the workspace menu beside the Cabin Atlas title. Choose a workspace to restore its most recent view. The menu stays open with that workspace’s views until you choose one, click outside or press Escape.
 
 - **Systems** opens in Cabin. Check any combination of Electrical power, Entertainment and connectivity, Environmental control, Cabin communication and Emergency oxygen. All systems selects all five. Select it again to clear the checks. Cabin returns to the aircraft view. Shared equipment stays visible while any selected system uses it.
-- **Engineering** includes 3D model, Plan, Walk and Structure.
+- **Engineering** includes 3D model, Ontology and Walk. Open Ontology to search records or relationships, follow a linked record, and use Back to return to the previous results.
 - **Manufacturing** opens Aircraft status with sample data.
 
 The first visit offers a quick tour. Select **Tour** to replay it or press Escape to dismiss it. The initial view is the assembled cabin cutaway. Drag to orbit, right-drag to pan, and scroll to zoom. Fit frames the view. In Walk, drag to look and use W/S or scroll to move. Press / to open Parts, type a name, ID or seat such as 7A, and use the arrow keys and Enter to select. Use Systems to browse functional groups or Assemblies to find a seat row or overhead unit. Select a group to see its members in Parts and use the parent link to go back. Search covers the whole cabin. A component without linked work has an explicit message. Engineering can show a related seat pair when the selected fitting has no separate mesh. Select a fitting in the model or the inspector and open Connections for the system path. Back returns to the preceding selection. Escape closes open controls and panels before returning to Engineering.

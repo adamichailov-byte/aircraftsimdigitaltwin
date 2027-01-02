@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {panelLight} from './finishes.js'
 import {radius as jacket} from './seatPath.mjs'
 import {media,layers,segmentsFor} from './systemGraph.mjs'
 const $=s=>document.querySelector(s)
@@ -14,6 +15,8 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
    for(const m of group.children){
      const copy=m.clone()
      copy.material=m.material.clone()
+     const part=m.userData.part
+     if(m.material.isMeshStandardMaterial&&(/^(wall|bins|roof)/.test(part)||m.material.userData.initial===0x203257))panelLight(copy.material,part)
      copy.material.side=T.DoubleSide
      surfaces.push(copy)
    }
@@ -250,7 +253,7 @@ export function cabinGeometry(model,interior,world,installed,pairs,equipment,cam
    for(const [g,{key,layer,initial,offset,stowed}] of objects){
      const shell=layer==='Shell'
      const near=key.endsWith(side===1?'1':'-1')&&(side===-1||!key.endsWith('-1'))
-     const cut=shape==='Cutaway'&&shell&&(near||key==='ends'||key.startsWith('roof'))
+     const cut=shape==='Cutaway'&&shell&&!key.startsWith('wallSill')&&(near||key==='ends'||key.startsWith('roof'))
      const showGroup=selected.has(key)||selected.has(g.parent.name)||selected.has(g.children[0]?.name)
      const focused=belongs(key)
      const contains=g.children.some(child=>belongs(child.name))

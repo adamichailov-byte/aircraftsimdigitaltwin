@@ -1,9 +1,10 @@
+import {ontologyBrowser} from './ontology/browser.mjs'
 import {cabinEnvironment,finishSurface} from './finishes.js'
 import {spans} from './seatRails.mjs'
 import {quickTour} from './tour.js'
 import {monitor} from './monitor.js'
 import {interfaceControls} from './interface.js'
-import {seatPair,interior} from './interior.js'
+import {seatPair,interior,cabinDoor,cutawayShell} from './interior.js'
 import {systems} from './systems.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -53,7 +54,7 @@ function finish(g,opacity=1){
    mat.userData.initial=+color
    const geo=mergeGeometries(parts)
    const type=model.nodes[g.name]?.kind
-   if(['Galleys','Lavatories','Doors'].includes(type)){
+   if(['Galleys','Lavatories'].includes(type)){
      mat.metalness=[steel,0x8594a0,0x738696,0xb5c2ca].includes(+color)?.54:.035
      finishSurface(mat,'fitting',geo)
      if(+color===0xfff6db)mat.emissive.set(0xffedcb)
@@ -154,18 +155,8 @@ function build(m){
    if(gal)box(g,0xfff6db,side*(w/2+.055),1.023,0,.065,.019,d-.053,.006)
    box(g,0x738b9a,0,h-.12,0,w+.005,.039,d+.008,.012)
    box(g,0xdbe2e2,0,h-.092,0,w+.018,.022,d+.02,.009)
- }else if(m.kind==='Doors'){
-   box(g,0x748695,0,h/2,0,w+.028,h+.026,d+.019,.032)
-   box(g,0xb6c8cf,0,h/2,0,w,h,d+.026,.03)
-   box(g,dark,0,h*.70,0,.234,.31,d+.043,.037)
-   box(g,0xbbe4ee,0,h*.70,0,.19,.263,d+.052,.04)
-   box(g,0x657a85,0,h*.36,0,w*.56,.104,d+.044,.02)
-   box(g,0xd06a36,0,h*.36,0,w*.45,.042,d+.072)
-   for(const sign of [-1,1]){
-     box(g,steel,sign*(w/2-.04),h*.49,0,.013,h*.93,d+.026)
-     for(const level of [.18,.48,.86])box(g,light,sign*(w/2-.044),level*h,0,.06,.084,d+.052,.009)
-   }
- }else if(m.kind==='Frames'){
+ }else if(m.kind==='Doors')return cabinDoor(g,m)
+ else if(m.kind==='Frames'){
    for(let k=0;k<30;k++){
      const a=k*Math.PI/15
      box(g,steel,0,0,0,.048,.048,.318)
@@ -216,20 +207,10 @@ for(const item of items.filter(n=>['Seats','Galleys','Doors','Lavatories'].inclu
 const enclosed=interior(model)
 scene.add(enclosed)
 enclosed.traverse(mesh=>{if(mesh.userData.part==='carpet')mesh.receiveShadow=true})
-box(context,0x718493,7.6,-.075,0,15.4,.138,2.87,.04)
-box(context,0x465b70,7.6,-.009,0,15.34,.018,.5)
-for(const z of [-.245,.245])box(context,0xa6b6c1,7.6,.001,z,15.3,.003,.012)
-for(const m of items.filter(m=>m.kind==='Seats')){
- const x=m.pos[0]
- box(context,light,x,.70,-1.429,.786,1.4,.06,.027)
- box(context,steel,x,1.01,-1.393,.306,.413,.035,.055)
- box(context,0xd1ebf4,x,1.01,-1.371,.264,.37,.036,.06)
- box(context,0x627585,x,.003,m.pos[1],.636,.005,.952)
-}
-finish(context)
+cutawayShell(enclosed,context)
 const structural=m=>m?.source==='fuselageStructure.xml'
 const center=m=>new T.Vector3(m.pos[0],m.pos[2]+m.size[2]/2,m.pos[1])
-const modes={engineering:['orbit','plan','walk','structure'],systems:['systems','electrical','diagram'],manufacturing:['status']}
+const modes={engineering:['orbit','ontology','walk'],systems:['systems','electrical','diagram'],manufacturing:['status']}
 const workspaceFor=view=>Object.keys(modes).find(space=>modes[space].includes(view))
 const monitoring=()=>mode==='diagram'||mode==='status'
 const passengerScene=()=>mode==='systems'||monitoring()&&!monitorView.lighting
@@ -328,11 +309,8 @@ function fit(){
    look(new T.Vector3(7.25,1,0),new T.Vector3(-.15,1,.44).normalize(),Math.max(8.35/(cam.aspect*t)+1,4.1/t))
    return
  }
- const top=mode==='plan',structure=mode==='structure'
- const dir=top?new T.Vector3(0,1,.00001):normal
  const t=Math.tan(T.MathUtils.degToRad(cam.fov/2))
- const w=structure?2.8:7.7
- look(new T.Vector3(structure?3.65:7.6,structure?.45:.56,0),dir,Math.max((w+1)/(cam.aspect*t)+1,(top?2:structure?3.6:4.9)/t+2))
+ look(new T.Vector3(7.6,.56,0),normal,Math.max(8.7/(cam.aspect*t)+1,4.9/t+2))
 }
 function focus(){
  if(monitoring()&&!monitorView.lighting)return explorer.focus()
@@ -344,18 +322,24 @@ function focus(){
  const m=model.nodes[current]
  if(mode==='walk'){cam.position.x=Math.max(1.4,Math.min(14,m.pos[0]-1));heading=Math.atan2(m.pos[1],m.pos[0]-cam.position.x);pitch=-.55;walkLook();return}
  const r=Math.max(...m.size)*2.2+.95
- look(center(m),mode==='plan'?new T.Vector3(0,1,.00001):normal,r/Math.min(1,cam.aspect))
+ look(center(m),normal,r/Math.min(1,cam.aspect))
 }
 function walkLook(){
  cam.lookAt(cam.position.clone().add(new T.Vector3(Math.cos(heading),Math.tan(pitch),Math.sin(heading))))
  dirty=true
 }
+const browseOntology=ontologyBrowser(model,explorer.graph,monitorView,id=>{
+ setMode('orbit')
+ select(id,true)
+})
 function setMode(next,overview=false){
  const space=workspaceFor(next)
  if(!modes[space].includes(next))return
  const previous=mode
  const origin=monitoring()?monitorView.subject:mode==='systems'?explorer.component:current
  mode=next
+ document.body.classList.toggle('browsing',mode==='ontology')
+ $('#knowledge').hidden=mode!=='ontology'
  const inside=mode==='walk'
  renderer.shadowMap.enabled=inside
  renderer.shadowMap.needsUpdate=inside
@@ -388,7 +372,7 @@ function setMode(next,overview=false){
 
  $('#info').scrollTop=0
  $('#related').hidden=isSystem(mode)
- controls.enabled=mode!=='walk';controls.enableRotate=mode!=='plan'
+ controls.enabled=mode!=='walk'
  solo=false;links=false
  const dock=$('#atlasDock')
  $('#inspector').classList.toggle('statusPanel',mode==='status')
@@ -418,9 +402,7 @@ function setMode(next,overview=false){
    return
  }
  if(space==='engineering'){
-   if(mode==='structure'){
-     if(!structural(model.nodes[current]))current='Fuselage_paxPanelL21'
-   }else if(!model.nodes[current]||structural(model.nodes[current])||previous==='systems'||isSystem(previous)){
+   if(!model.nodes[current]||structural(model.nodes[current])||previous==='systems'||isSystem(previous)){
      current=baseSelection&&model.nodes[baseSelection]&&!structural(model.nodes[baseSelection])?baseSelection:'mainDeck_row7L'
    }
    if(!structural(model.nodes[current]))baseSelection=current
@@ -432,6 +414,7 @@ function setMode(next,overview=false){
  }
  fit();update()
  ui?.sync()
+ if(mode==='ontology')browseOntology(current,overview)
 }
 function openWorkspace(space){
  if(workspaceFor(mode)===space)return
@@ -458,9 +441,13 @@ function select(id,zoom=false){
  const next=model.nodes[id]
  if(!next)return
  if(!!next.system!==(isSystem(mode)))setMode(next.system?'electrical':'orbit')
- if(structural(next)!==structural(model.nodes[current]))setMode(structural(next)?'structure':'orbit')
+ if(structural(next)){
+   if(mode!=='ontology')setMode('ontology')
+   browseOntology(id,true)
+   return
+ }
  current=id
- if(['orbit','plan','walk','structure'].includes(mode)&&!structural(next))baseSelection=id
+ if(['orbit','walk'].includes(mode)&&!structural(next))baseSelection=id
  update()
  $('#info').scrollTop=0
  if(zoom)focus()
@@ -473,7 +460,7 @@ function update(){
  for(const n of items){
    const g=groups[n.id],sel=n===m,adj=links&&near.some(e=>e.id===n.id)
    const traced=power&&(trace.active.has(n.id)||sel)
-   g.visible=power?(!structural(n)&&(!solo||traced)):(!n.system&&(sel||adj||(!solo&&structural(n)===(mode==='structure'))))
+   g.visible=power?(!structural(n)&&(!solo||traced)):(!n.system&&(sel||adj||(!solo&&!structural(n))))
    if(mode==='walk'&&n.kind==='Passages')g.visible=false
    for(const o of g.children){
      const mat=o.material
@@ -488,7 +475,7 @@ function update(){
        o.renderOrder=sel?6:traced?(n.route?3:4):0
        continue
      }
-     mat.depthTest=!(adj&&structural(n)&&mode!=='structure');o.renderOrder=mat.depthTest?0:3
+     mat.depthTest=!(adj&&structural(n));o.renderOrder=mat.depthTest?0:3
      mat.color.set(mat.userData.initial)
      if((sel||adj)&&mode!=='walk')mat.color.lerp(new T.Color(sel?0x00aa88:0x238bec),.84)
    }
@@ -499,10 +486,10 @@ function update(){
    o.material.color.set(o.material.userData.initial)
    if(power)o.material.color.lerp(new T.Color(0xc5d3da),.7)
  })
- context.visible=mode!=='walk'&&mode!=='structure'&&!solo
+ context.visible=mode!=='walk'&&!solo
  $('#related').setAttribute('aria-pressed',links)
- $('#hint').textContent=mode==='walk'?'Drag to look · W / S or scroll to move · Esc to exit':mode==='plan'?'Right drag to pan · Scroll to zoom':'Drag to orbit · Right drag to pan · Scroll to zoom'
- $('#status').innerHTML=items.length+' components &nbsp; / &nbsp; '+model.edges.length+' relationships <span>Metres &nbsp; · &nbsp; '+(mode==='structure'?'Partial structural example':'52 seats · 13 rows')+'</span>'
+ $('#hint').textContent=mode==='walk'?'Drag to look · W / S or scroll to move · Esc to exit':'Drag to orbit · Right drag to pan · Scroll to zoom'
+ $('#status').innerHTML=items.length+' components &nbsp; / &nbsp; '+model.edges.length+' relationships <span>Metres &nbsp; · &nbsp; 52 seats · 13 rows</span>'
  const rows={'Centre X':m.pos[0].toFixed(3)+' m','Deck Y':m.pos[1].toFixed(3)+' m','Deck Z':m.pos[2].toFixed(3)+' m',...m.props}
  if(m.placementOrigin)rows['Origin X']=m.placementOrigin[0].toFixed(3)+' m'
  if(['Seats','Galleys','Lavatories','Passages'].includes(m.kind))rows['L × W × H']=m.size.join(' × ')+' m'
@@ -659,7 +646,6 @@ ui=interfaceControls(model,explorer,cam,controls,{
  },
  layers(){
    if(monitoring()&&!monitorView.lighting)return explorer.layers()
-   if(mode==='structure')return ['Structure']
    if(mode==='walk')return ['Shell','Furnishings','Overhead services']
    if(mode==='status')return ['Shell','Furnishings','Lighting and electrical','Wiring','Overhead services','Entertainment equipment']
    return isSystem(mode)||monitoring()?['Shell','Furnishings','Lighting and electrical','Wiring']:['Shell','Furnishings']
@@ -701,7 +687,7 @@ quickTour(step=>{
     setMode('diagram',true)
     ui.select('IFE-7A',true)
     if(innerWidth<=760)$('#closeInfo').click()
-  }else if(step===3)setMode('plan')
+  }else if(step===3)setMode('ontology',true)
   else {
     setMode('status',true)
     monitorView.progress()

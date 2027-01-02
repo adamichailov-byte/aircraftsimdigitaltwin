@@ -43,6 +43,7 @@ function batch(coarse=false){
      if(seat||part==='carpet'||part==='ends'||color===0xdde1e4||color===0xe1e3df)
        finishSurface(mat,part,geometry)
      if(color===0x203257||/^(roof|bins|wall)/.test(part))panelLight(mat,part)
+     if(part.startsWith('wall')&&[0xc8d1d5,0x9dabb9].includes(color))finishSurface(mat,'liner',geometry)
      const mesh=new T.Mesh(geometry,mat)
      mesh.userData.sourceSlots=geos.map(geo=>geo.userData.sourceSlot)
      mesh.userData.part=part==='pocket'?'tray':part
@@ -349,6 +350,7 @@ const section=[
  [1.15,2.016],[.91,2.081],[.64,2.116],[.42,2.143],[.21,2.162],[0,2.168]
 ]
 const profileAt=y=>{
+ if(y<=0)return section[0][0]
  const i=section.findIndex(p=>p[1]>=y)
  const [z,a]=section[i-1],[w,b]=section[i]
  return z+(w-z)*(y-a)/(b-a)
@@ -372,11 +374,110 @@ function strip(bat,rows,color,side){
  geo.computeVertexNormals()
  bat.add(geo,color,0,0,0)
 }
+// Follow the same cross-section on the pressure skin, door liner and fittings.
+// Coordinates in the door group are relative to the original deck anchor.
+export function cabinDoor(group,node){
+ const [,lateral,base]=node.pos
+ const [width,,height]=node.size
+ const side=Math.sign(lateral)
+ const bat=batch()
+ bat.layer('door')
+ function panel(color,x,y,w,h,r,offset){
+   const rows=[]
+   const radius=Math.min(r,w/2,h/2)
+   const half=h/2-radius
+   for(let i=0;i<=48;i++){
+     const t=Math.sin((i/48-.5)*Math.PI)*h/2
+     const corner=Math.max(0,Math.abs(t)-half)
+     const span=w/2-radius+Math.sqrt(Math.max(0,radius*radius-corner*corner))
+     const level=base+y+t
+     const radiusAtLevel=profileAt(level)
+     const z=side*(radiusAtLevel+offset)-lateral
+     const localY=offset>=.085?skin(radiusAtLevel,level)[1]-base:y+t
+     rows.push([[x-span,localY,z],[x+span,localY,z]])
+   }
+   strip(bat,rows,color,side)
+ }
+ // The jamb closes the full rectangular cutout behind the rounded seal.
+ for(const face of [-1,1]){
+   const outside=face===1
+   const depth=outside?.085:0
+   const surface=(color,x,y,w,h,r,relief)=>panel(color,x,y,w,h,r,depth+face*relief)
+   surface(0xaab9c5,0,height/2,width,height,0,0)
+   surface(0x425160,0,height/2,width-.014,height-.018,.093,.003)
+   surface(0x899aa8,0,height/2,width-.031,height-.035,.086,.006)
+   surface(outside?0xd4dce3:0xd9dedf,0,height/2,width-.052,height-.057,.08,.009)
+   const eye=height>1?1.31:height*.666
+   surface(0x8797a5,0,eye,.287,.365,.126,.012)
+   surface(0xf1efea,0,eye,.274,.35,.12,.015)
+   surface(0x384a5c,0,eye,.222,.296,.1,.018)
+   surface(0x87bbd6,0,eye,.202,.273,.095,.021)
+   const handle=height>1?.96:.319
+   surface(0x758799,0,handle,width*.64,.122,.047,.013)
+   surface(0x304253,0,handle,width*.59,.094,.04,.016)
+   const latch=bat.b(outside?0xb6c3cb:0xd96735,0,handle,0,width*.48,.044,.041,.015)
+   const pos=latch.attributes.position
+   for(let i=0;i<pos.count;i++){
+     const z=profileAt(base+pos.getY(i))+depth+face*.034
+     pos.setZ(i,pos.getZ(i)+side*z-lateral)
+   }
+   surface(0x778b99,0,.048,width-.117,.033,.009,.015)
+   if(height>1){
+     surface(0x8798a7,0,.39,width*.72,.29,.031,.012)
+     surface(0xb6c2cc,0,.39,width*.7,.267,.024,.014)
+     for(let i=0;i<6;i++)surface(0x718494,0,.316+i*.027,width*.57,.009,.003,.016)
+   }
+ }
+ // Close the door edges so they remain solid in isolation and cutaway.
+ const edges=[base,...section.map(p=>p[1]).filter(y=>y>base&&y<base+height),base+height]
+ const edgeAt=(x,y)=>{
+   const z=profileAt(y)
+   const [outer,level]=skin(z,y)
+   return [[x,y-base,side*z-lateral],[x,level-base,side*outer-lateral]]
+ }
+ for(const x of [-width/2,width/2])strip(bat,edges.map(y=>edgeAt(x,y)),0x647789,side)
+ for(const y of [base,base+height])strip(bat,[edgeAt(-width/2,y),edgeAt(width/2,y)],0x647789,side)
+ const fitted=bat.finish()
+ for(const mesh of [...fitted.children]){
+   mesh.material.side=T.DoubleSide
+   if(mesh.material.userData.initial===0x87bbd6){
+     const {position,uv}=mesh.geometry.attributes
+     const eye=height>1?1.31:height*.666
+     for(let i=0;i<position.count;i++)uv.setXY(i,.5+position.getX(i)/.202,.5+(position.getY(i)-eye)/.273)
+     mesh.material.map=windowMap
+     mesh.material.color.set(0xffffff)
+     mesh.material.userData.initial=0xffffff
+     mesh.material.roughness=.19
+   }else finishSurface(mesh.material,'fitting',mesh.geometry)
+   group.add(mesh)
+ }
+}
+
+// Share the installed cabin surfaces with the open engineering model.
+export function cutawayShell(interior,context){
+ interior.traverse(mesh=>{
+   if(!mesh.isMesh||!['wall-1','carpet','wallSill1','wallSill-1'].includes(mesh.userData.part))return
+   const copy=mesh.clone()
+   copy.material=mesh.material.clone()
+   const part=mesh.userData.part
+   if(part.startsWith('wall')&&copy.material.isMeshStandardMaterial)panelLight(copy.material,part)
+   if(part==='carpet'&&copy.material.userData.initial===0x203257)panelLight(copy.material,part)
+   copy.material.userData.initial=copy.material.color.getHex()
+   context.add(copy)
+ })
+ const bat=batch()
+ bat.layer('edge')
+ profile(bat,[[1.32,0],[1.34,.18],[1.425,.18],[1.405,0]],-.08,15.36,1,0x91a2b1)
+ bat.b(0x566b7e,7.6,.183,1.381,15.36,.014,.097,.006)
+ const edge=bat.finish()
+ for(const mesh of [...edge.children])context.add(mesh)
+}
+
 function envelope(bat,extras,model,rows,s){
  const {layer,b}=bat
  const min=-.08,max=15.28
- const doors=Object.values(model.nodes).filter(n=>n.kind==='Doors'&&Math.sign(n.pos[1])===s)
- const windows=rows.map(row=>row.pos[0]).filter(x=>doors.every(d=>Math.abs(d.pos[0]-x)>d.size[0]/2+.19))
+ const doors=Object.values(model.nodes).filter(n=>n.kind==='Doors'&&Math.sign(n.pos[1])===s).sort((a,b)=>a.pos[0]-b.pos[0])
+ const windows=rows.map(row=>row.pos[0]).filter(x=>doors.every(d=>Math.abs(d.pos[0]-x)>d.size[0]/2+.207))
  const wall=section.slice(0,12)
  const roof=section.slice(11)
  const line=(x,points,outer=false)=>points.map(([z,y])=>{
@@ -385,9 +486,29 @@ function envelope(bat,extras,model,rows,s){
  })
  const wallPart='wall'+s
  layer(wallPart)
- const paintWall=(a,b,points)=> {
+ const span=(a,b,points)=> {
    strip(bat,[line(a,points),line(b,points)],0xc8d1d5,s)
    strip(bat,[line(a,points,true),line(b,points,true)],0x9dabb9,-s)
+ }
+ // Split both skins at the actual door limits, including the overwing exits.
+ const paintWall=(a,b,points)=>{
+   let start=a
+   for(const door of doors){
+     const [x,,low]=door.pos
+     const [width,,height]=door.size
+     const left=x-width/2,right=x+width/2
+     if(right<=a||left>=b)continue
+     if(left>start)span(start,left,points)
+     const high=low+height
+     if(low>0){
+       layer('wallSill'+s)
+       span(left,right,[...wall.filter(p=>p[1]<low),[profileAt(low),low]])
+       layer(wallPart)
+     }
+     span(left,right,[[profileAt(high),high],...wall.filter(p=>p[1]>high)])
+     start=right
+   }
+   if(start<b)span(start,b,points)
  }
  let prev=min
  const y0=.832,y1=1.238
@@ -421,6 +542,7 @@ function envelope(bat,extras,model,rows,s){
    strip(bat,[ring(1.34,-.002),ring(1.25,-.016),ring(1.1,-.021),ring(1,-.002)],0xe6e6e1,s)
    strip(bat,[ring(1,-.002),ring(.94,.024),ring(.9,.053)],0xa9b8c2,s)
    strip(bat,[ring(.9,.053),ring(.91,.059),ring(1,.085)],0x475869,s)
+   strip(bat,[ring(1.13,.086),ring(1.06,.091),ring(1,.085)],0x76899b,s)
    const points=ring(.925,.062)
    const geo=new T.BufferGeometry()
    const pos=[x,1.035,s*1.522],uv=[.5,.5],idx=[]
@@ -446,12 +568,26 @@ function envelope(bat,extras,model,rows,s){
    strip(bat,[line(x,wall),line(x,wall,true)],0x687789,s)
  }
  b(0x677785,7.6,.068,s*1.319,15.36,.111,.031,.01)
- b(0x97a6b1,7.6,.643,s*1.419,15.36,.032,.032,.012)
+ let railStart=min
+ for(const door of doors){
+   const end=door.pos[0]-door.size[0]/2
+   b(0x97a6b1,(railStart+end)/2,.643,s*1.419,end-railStart,.032,.032,.012)
+   railStart=end+door.size[0]
+ }
+ b(0x97a6b1,(railStart+max)/2,.643,s*1.419,max-railStart,.032,.032,.012)
+ const seam=wall.slice(1).map(([z,y])=>[z-.001,y])
+ for(const x of windows){
+   const edge=x-.395
+   if(doors.some(d=>Math.abs(d.pos[0]-edge)<d.size[0]/2))continue
+   strip(bat,[line(edge,seam),line(edge+.004,seam)],0x83909c,s)
+ }
  for(const row of rows){
    const x=row.pos[0]
    b(0x546577,x-.385,.364,s*1.374,.004,.515,.009)
    b(0x647889,x-.13,.22,s*1.38,.423,.206,.021,.008)
  }
+ const lip=[wall.at(-1)]
+ strip(bat,[[...line(min,lip),...line(min,lip,true)],[...line(max,lip),...line(max,lip,true)]],0x60758a,s)
  layer('roof'+s)
  strip(bat,[line(min,roof,true),line(max,roof,true)],0x9dabb9,-s)
  for(let k=0;k<12;k++){

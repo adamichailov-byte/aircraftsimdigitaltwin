@@ -10,12 +10,13 @@ fs.mkdirSync(output,{recursive:true})
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
   page.setDefaultTimeout(10000)
+  page.setDefaultNavigationTimeout(60000)
   const errors=[]
   page.on('pageerror',e=>{console.error(e);errors.push(e.message)})
   const shot=async name=>{await page.waitForTimeout(350);await page.screenshot({path:path.join(output,'tour-'+name+'.png')})}
   await page.goto(pathToFileURL(path.resolve('CabinAtlas.html')).href)
   await shot('welcome')
-  for(const mode of ['allSystems','diagramView','plan','aircraftStatus','aircraftStatus']){
+  for(const mode of ['allSystems','diagramView','ontologyView','aircraftStatus','aircraftStatus']){
     await page.click('#nextTour')
     assert.ok(await page.locator('#'+mode+'.active').count(),mode)
     await shot(mode)

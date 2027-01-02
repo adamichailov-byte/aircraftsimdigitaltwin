@@ -4,7 +4,7 @@ const steps=[
   ['Explore Cabin Atlas','Drag to turn the aircraft. Scroll or pinch to zoom. The menu at the top left switches between Systems, Engineering and Manufacturing.'],
   ['See what connects','These colors show five systems together. In Systems, choose a network to turn it on or off. Choose Cabin to clear the lines.'],
   ['Follow a screen connection','Screen 7A needs power and a picture. In Diagram, choose Power or Data to follow either path to the screen.'],
-  ['Find a part','Engineering shows where parts fit. This is row 7L from above. Open Parts and search for 7A to find the screen or its seat.'],
+  ['Explore the ontology','These are the connections for row 7L. Choose a linked part to follow it, or choose All records to search the aircraft.'],
   ['Read the aircraft status','Manufacturing shows a sample build. Orange means work is on hold. Choose a highlighted part to see the reason.'],
   ['Understand a hold','This cable needs a connector kit. Open Why this order? to see what comes first. Aircraft overview takes you back to the other parts.']
 ]

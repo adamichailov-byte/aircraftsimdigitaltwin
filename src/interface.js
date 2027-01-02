@@ -105,7 +105,6 @@ export function interfaceControls(model,explorer,cam,controls,app){
    }else if(app.space==='engineering'&&node&&!node.system){
      app.select(item.id)
    }else if(app.space==='engineering'&&model.nodes[host]){
-     if(app.mode==='structure')app.setMode('orbit')
      app.select(host)
      context=item
    }else if(app.mode!=='systems'&&app.space!=='engineering'&&node?.system){
@@ -131,9 +130,9 @@ export function interfaceControls(model,explorer,cam,controls,app){
      sync()
      return
    }
-   if(mode===app.mode)return
-   const structure=item?.category.index===6
-   const compatible=app.mode==='structure'?structure:!structure
+   if(mode===app.mode){sync();return}
+   if(app.mode==='ontology'||mode==='ontology'){context=null;sync();return}
+   const compatible=item?.category.index!==6
    const defaultSeat=item?.kind==='Seats'&&!history.length&&app.space!=='engineering'
    if(item&&compatible&&!defaultSeat&&!(app.mode==='systems'&&item.namespace==='engineering')){
      present(item)
@@ -356,7 +355,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
        const label=electrical?'Open in Electrical':item.namespace==='engineering'?'Open in Engineering':'Inspect in Passenger systems'
        button(actions,label,()=>{
          remember()
-         const mode=electrical?'electrical':item.namespace==='engineering'?item.category.index===6?'structure':'orbit':'systems'
+         const mode=electrical?'electrical':item.namespace==='engineering'?'orbit':'systems'
          app.setMode(mode)
          present(item)
        })

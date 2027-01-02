@@ -235,9 +235,9 @@ dialog#notes p strong{color:#253f4b}
         </div>
         <div class="tabgroup" data-space="engineering" role="tablist" aria-label="Engineering views">
           <button id="orbit" data-mode="orbit" role="tab" aria-selected="false">3D model</button>
-          <button id="plan" data-mode="plan" role="tab" aria-selected="false">Plan</button>
+          <button id="ontologyView" data-mode="ontology" role="tab" aria-selected="false">Ontology</button>
           <button id="walk" data-mode="walk" role="tab" aria-selected="false">Walk</button>
-          <button id="structure" data-mode="structure" role="tab" aria-selected="false">Structure</button>
+
         </div>
         <div class="tabgroup" data-space="manufacturing" role="tablist" aria-label="Manufacturing views">
           <button id="aircraftStatus" data-mode="status" role="tab" aria-selected="false">Aircraft status</button>
@@ -304,6 +304,19 @@ dialog#notes p strong{color:#253f4b}
   </div>
   <button id="connections" hidden>Connections</button>
   <div id="caption"><button id="dismiss" aria-label="Dismiss legend">×</button><span>52 seats · 13 rows</span></div>
+  <div id="knowledge" hidden aria-label="Aircraft ontology" role="region">
+    <div class="recordHead">
+      <div><h2 tabindex="-1"></h2><div class="recordMeta"></div></div>
+      <div class="recordActions"></div>
+    </div>
+    <div class="recordTools">
+      <div><button class="allRecords">All records</button><button class="allLinks">Relationships</button></div>
+      <input type="search" aria-label="Search ontology">
+      <select aria-label="Filter ontology"></select>
+    </div>
+    <div class="records"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+    <div class="recordFoot"><output></output><button class="prev">Previous</button><button class="next">Next</button></div>
+  </div>
 </main>
 <aside id="tour" hidden aria-label="Quick tour">
   <div aria-live="polite" aria-atomic="true"><small></small><h2></h2><p></p></div>
@@ -314,7 +327,7 @@ dialog#notes p strong{color:#253f4b}
   <form method="dialog" class="notesHead"><h2 id="notesTitle">Model notes</h2><button class="toolBtn">Close</button></form>
   <div class="notesBody">
     <p><strong>Using the workspace.</strong> The top bar switches between Systems, Engineering and Manufacturing. Each workspace remembers its last subview: returning to Manufacturing, for example, restores your last view. Use Tour for a short introduction.</p>
-    <p><strong>Engineering.</strong> 3D model, Plan and Walk inspect the CPACS cabin layout. Walk starts near the aft galley facing forward; drag to look and use W/S or the scroll wheel to move along the aisle. Structure opens the partial structural example. Select objects in the view or explorer; double-click to focus. Teal marks the selection, and Show links highlights one hop; blue marks directly linked objects. Selecting an Instance of relationship shows other occurrences.</p>
+    <p><strong>Engineering.</strong> 3D model and Walk show the cabin layout. Walk starts near the aft galley facing forward; drag to look and use W/S or the scroll wheel to move along the aisle. Open Ontology to search aircraft records and follow connections between parts. Select objects in the view or explorer; double-click to focus. Teal marks the selection, and Show links highlights one hop; blue marks directly linked objects. Selecting an Instance of relationship shows other occurrences.</p>
     <p><strong>Systems.</strong> Cabin shows the aircraft. Turn on one or more systems to see their equipment and routes together. All systems turns every system on or off. Use the view selector for quick examples, Explode to separate devices for legibility, and Isolate path to remove unrelated geometry. The local network has no internet backhaul in this model. Double-click a display, or choose Explode seat pair, to inspect the seat pair's physical subassemblies. Seat parts, fixtures, signage, upholstery and finishes are original illustrative geometry; exploded offsets and hinge motion are visual aids only. Coordinates in the inspector are assembled positions.</p>
     <p><strong>Electrical.</strong> The Electrical view is a fictional single-line example. Select a light to trace its supply or distribution equipment and highlight downstream loads. Cable routes, hardware and lengths are illustrative. Return paths and protection are omitted.</p>
     <p><strong>Passenger services.</strong> Each overhead passenger service unit groups two air vents, two reading lights, two call switches and two oxygen masks behind a shared hinged cover. Orbit around the unit to inspect its air, lighting, call and oxygen connections. Trace actions open the existing air or electrical views. Trigger logic, oxygen sizing and certification are outside this model.</p>

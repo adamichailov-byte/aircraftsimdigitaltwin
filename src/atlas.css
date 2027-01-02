@@ -502,3 +502,53 @@ body:has(.statusPanel) #connections{bottom:var(--bottom);left:50%;transform:tran
  #inspector.statusPanel #info .taskState{margin:8px 0}
  #inspector.statusPanel #info .taskReason{margin-bottom:8px}
 }
+
+
+body.browsing :is(#viewTools,#inspector,#explorer,#partsButton,#layerButton,#connections,#caption,#layerList,#options,#sliceTools){display:none!important}
+body.browsing #viewport{visibility:hidden}
+body.browsing #workspaceView{background:radial-gradient(ellipse at top,#293142,#10141d 72%)}
+#knowledge.inspecting table :is(td,th):nth-child(2){width:64%}
+#knowledge:not([hidden]){
+ position:absolute;inset:var(--top) var(--gap) var(--gap);z-index:4;
+ display:flex;flex-direction:column;max-width:1200px;margin:auto;
+ background:#171b25;border:1px solid var(--line);border-radius:18px;overflow:hidden
+}
+#knowledge :is(.recordHead,.recordTools,.recordFoot,.recordActions,.recordTools>div){display:flex;align-items:center;gap:8px}
+#knowledge .recordHead{justify-content:space-between;padding:20px 24px 14px;flex-wrap:wrap}
+#knowledge h2{font-size:22px;line-height:1.25;margin:0 0 4px;color:var(--ink);outline:none}
+#knowledge .recordMeta,#knowledge small,#knowledge output{color:var(--muted);font-size:13px}
+#knowledge .recordHead>div{min-width:0;overflow-wrap:anywhere}
+#knowledge .recordTools{padding:0 24px 16px;flex-wrap:wrap}
+#knowledge :is(button,input,select){background:#242b39;color:var(--ink);border:1px solid var(--line);font:inherit;border-radius:9px;min-height:38px;padding:7px 13px}
+#knowledge button:hover{background:#333e54}
+#knowledge button:disabled{opacity:.46}
+#knowledge button[aria-pressed=true]{background:var(--teal);color:white}
+#knowledge input{flex:1;min-width:160px;background:#111620}
+#knowledge select{max-width:240px}
+#knowledge .records{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+#knowledge table{table-layout:fixed;width:100%;border-collapse:collapse;text-align:left}
+#knowledge th{position:sticky;top:0;background:#2a3040;color:var(--ink-2);font-weight:600}
+#knowledge :is(th,td){padding:10px 24px;overflow-wrap:anywhere;text-align:left;font-size:14px}
+#knowledge :is(td,th):nth-child(2){width:24%}
+#knowledge td{border-bottom:1px solid var(--line);color:var(--ink-2)}
+#knowledge tbody tr:hover{background:#202737}
+#knowledge td button{padding:0;text-align:left;color:var(--blue);background:none;border:0;font-weight:600;overflow-wrap:anywhere;max-width:100%}
+#knowledge td button:hover{text-decoration:underline}
+#knowledge small{display:block;font-weight:400;margin-top:3px}
+#knowledge .recordFoot{padding:10px 24px;border-top:1px solid var(--line)}
+#knowledge output{margin-right:auto}
+@media(max-width:760px),(max-height:540px){
+ #knowledge .recordHead,#knowledge .recordTools,#knowledge .recordFoot{padding:8px 12px}
+ #knowledge h2{font-size:18px}
+ #knowledge :is(th,td){padding:8px;font-size:12px}
+ #knowledge small,#knowledge .recordMeta{font-size:11px}
+ #knowledge :is(button,input,select){font-size:12px;min-height:32px;padding:5px 8px}
+ #knowledge select{max-width:42%}
+ #knowledge .recordTools>div{flex-basis:100%}
+ #knowledge .recordHead{max-height:24dvh;overflow:auto}
+}
+@media(max-height:540px){
+ #knowledge .recordTools>div{flex-basis:auto}
+ #knowledge .recordTools{padding-top:0}
+ #knowledge .recordFoot{padding-block:3px}
+}

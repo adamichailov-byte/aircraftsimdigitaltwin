@@ -96,6 +96,7 @@ export function cabinEnvironment(){
 // Static light spill in the assembled cabin, evaluated on the panel itself.
 // No fog, light shafts or screen-space effects.
 export function panelLight(mat,part){
+ if(mat.userData.initial===0x9dabb9)return
  const roof=part.startsWith('roof')
  const bins=part.startsWith('bins')
  mat.onBeforeCompile=shader=>{
