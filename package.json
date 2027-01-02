@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "ai": "node server/ai.mjs",
+    "ai:offline": "node server/ai.mjs --offline",
     "build": "node build.cjs",
     "dev": "npm run build && npm run preview",
     "preview": "node preview.cjs",

@@ -429,6 +429,68 @@ body:has(.statusPanel) #connections{bottom:var(--bottom);left:50%;transform:tran
 #nextTour{background:var(--teal);color:white;padding:10px 14px}
 #nextTour:hover{background:var(--teal-strong)}
 #tourButton[aria-expanded=true]{background:var(--teal-soft)}
+#askAtlas{display:flex;align-items:center;margin-left:auto;min-width:0;width:min(26vw,340px);padding:5px;background:var(--glass);border:1px solid var(--line-strong);box-shadow:var(--shadow);border-radius:28px}
+#askAtlas:focus-within{border-color:var(--blue)}
+#askAtlas input{background:none;border:none;outline:none;min-width:0;flex:1;padding:0 12px}
+#askAtlas input::placeholder,#ask textarea::placeholder{color:var(--muted)}
+#askAtlas button{background:var(--teal);border-radius:24px;display:flex;align-items:center;gap:6px;padding:10px}
+#askAtlas span{display:none}
+#aiConnection{position:fixed;z-index:19;inset:var(--top) auto var(--bottom) var(--gap);width:clamp(320px,27vw,386px);display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line-strong);border-radius:20px;box-shadow:var(--shadow);color-scheme:dark;overflow-wrap:anywhere}
+#aiConnection .askHead,#aiConnection .askTools{display:flex;align-items:center;gap:6px;flex:none}
+#aiConnection .askHead{border-bottom:1px solid var(--line);padding:12px 14px}
+#aiConnection strong{font-size:16px;margin-right:auto}
+#aiConnection button,#aiConnection select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);padding:8px 10px;border-radius:11px}
+#aiConnection .dismiss{font-size:22px;line-height:1;border:0;background:transparent;padding:6px 8px}
+#aiConnection .thread{padding:16px;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#aiConnection small,#aiConnection .welcome p{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin:6px 0}
+#aiConnection .welcome h2{font-size:20px;line-height:1.3;margin:10px 0 16px}
+#aiConnection .prompts{display:grid;gap:8px}
+#aiConnection .prompts button{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:14px;padding:12px 14px;gap:8px}
+#aiConnection .prompts button:after{content:"›";color:var(--blue);font-size:19px}
+#aiConnection .turn+.turn{margin-top:22px}
+#aiConnection .asked{margin:0 0 12px auto;width:fit-content;max-width:92%;padding:9px 13px;background:#354d88;border-radius:15px 15px 3px 15px}
+#aiConnection .answer{white-space:pre-line;line-height:1.55}
+#aiConnection details{margin:8px 0;font-size:13px}
+#aiConnection summary{cursor:pointer;color:var(--blue)}
+#aiConnection ul{padding-left:18px;color:var(--ink-2)}
+#aiConnection .turn button{margin:4px 5px 0 0;color:#c6dcff;text-align:left}
+#aiConnection .askError{color:var(--amber)}
+#ask{flex:none;border-top:1px solid var(--line);padding:12px 14px;background:#1b1f29}
+#ask .subject{max-width:100%;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:8px;padding:5px 10px;color:#c6dcff}
+#ask textarea{display:block;width:100%;margin-bottom:8px;background:#111620;border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;resize:none}
+#ask textarea:focus-visible{outline:2px solid var(--blue)}
+#ask select{min-width:0;width:104px;margin-right:auto}
+#ask button[type=submit]{background:var(--teal);padding-inline:15px}
+#aiConnection button:hover{background:#3659ba}
+#aiConnection button:disabled{opacity:.55;cursor:default}
+#ask small{margin:8px 0 0}
+@media(max-width:1020px){
+ #askAtlas{width:auto;flex:none;border:0;padding:0}
+ #askAtlas input{display:none}
+ #askAtlas span{display:block}
+ #askAtlas button{padding:10px 12px}
+}
+@media(max-width:520px){#askAtlas svg{display:none}#askAtlas button{font-size:12px;padding:10px}}
+@media(min-width:901px) and (min-height:521px){
+ body:has(#aiConnection:not([hidden])){--ask-space:calc(clamp(320px,27vw,386px) + var(--gap) + 12px)}
+ body:has(#aiConnection:not([hidden])) #caption{display:none}
+ body:has(#aiConnection:not([hidden])) :is(#knowledge:not([hidden]),#viewport #atlasDock){left:var(--ask-space)}
+ body:has(#aiConnection:not([hidden])) #viewport :is(#systemMap,#diagram){left:var(--ask-space);transform:none;max-width:calc(100vw - var(--ask-space) - 32px)}
+ body:has(#aiConnection:not([hidden])):has(#inspector.open) #viewport :is(#systemMap,#diagram){max-width:calc(100vw - var(--ask-space) - 390px)}
+}
+@media(max-width:900px),(max-height:520px){
+ body:has(#aiConnection:not([hidden])) #viewTools{display:none!important}
+ #aiConnection{inset:auto 8px 8px;margin:auto;width:min(480px,calc(100% - 16px));height:min(76dvh,calc(100dvh - var(--top) - 10px));z-index:21}
+ #ask textarea{font-size:16px}
+}
+@media(max-height:600px){
+ #aiConnection .askHead,#ask{padding:5px 10px}
+ #ask textarea{height:38px;padding:6px 10px;margin-bottom:4px}
+ #aiConnection .thread{padding:10px}
+ #ask small{margin:3px 0;font-size:11px}
+ #aiConnection{height:auto}
+}
+@media(max-height:520px){#aiConnection{top:6px;z-index:26}}
 @media(max-width:760px){
  #inspector.statusPanel{width:auto}
  header .brand{display:none}

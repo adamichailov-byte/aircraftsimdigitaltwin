@@ -5,7 +5,7 @@ const words=value=>value.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase()
 const number=value=>value.toLocaleString('en-US')
 const pageSize=50
 
-export function ontologyBrowser(model,graph,{plan,feed},showModel){
+export function ontologyBrowser(model,graph,{plan,feed},showModel,onSelect){
   const root=document.querySelector('#knowledge')
   const find=selector=>root.querySelector(selector)
   const search=find('input'),filter=find('select'),body=find('tbody')
@@ -20,6 +20,7 @@ export function ontologyBrowser(model,graph,{plan,feed},showModel){
     return control
   }
   function visit(key){
+    onSelect?.(index.entity(key))
     stack.push({...state,scroll:find('.records').scrollTop})
     display({key,page:0})
     find('h2').focus()
@@ -111,7 +112,7 @@ export function ontologyBrowser(model,graph,{plan,feed},showModel){
     state.page=0
     page()
   }
-  return function open(id,focus=false){
+  return function open(id,focus=false,type='occurrence'){
     design=designFor(model,plan.configuration,graph,plan)
     index=observations(design,plan,feed).index
     const nodes=[...design.entities(),...index.entities()]
@@ -123,7 +124,7 @@ export function ontologyBrowser(model,graph,{plan,feed},showModel){
     records.sort((a,b)=>priority(a.from)-priority(b.from)||a.from.title.localeCompare(b.from.title,'en'))
     links=[...design.assertions(),...index.assertions()].map(link=>
       relation(index.entity(link.subject),link.term,index.entity(link.object)))
-    selected=nodes.find(node=>node.id===id&&node.type==='occurrence')
+    selected=nodes.find(node=>node.id===id&&node.type===type)
     overview(false)
     if(focus&&selected)visit(selected.key)
   }

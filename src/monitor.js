@@ -33,6 +33,7 @@ export function monitor(model,explorer,actions){
       if(!feed.apply(report,true))return
       warning=''
     }catch(error){warning=error.message}
+    actions.reportChanged?.()
     refresh()
   }
   if(channel)channel.onmessage=event=>receive(event.data)
@@ -461,6 +462,7 @@ export function monitor(model,explorer,actions){
     for(const row of rows){
       const b=element(list,'button',plan.tasks.get(row.id).title+' · '+captions[row.state],()=>{
         selectedTask=row.id
+        actions.taskSelected?.(row.id)
         draw()
         $('#inspector').scrollTop=0
         info.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})

@@ -11,6 +11,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import model from '../data/aircraft.json'
+import {installConnection} from './aiConnection.js'
+const connectAI=installConnection(model)
 import {network} from './network.js'
 const isSystem=view=>view==='electrical'
 const circuit=network(model)
@@ -229,6 +231,8 @@ enclosed.add(explorer.installed)
 explorer.world.environment=scene.environment
 explorer.world.environmentIntensity=.2
 const monitorView=monitor(model,explorer,{
+ reportChanged:()=>assistant?.refresh(),
+ taskSelected:id=>assistant?.select(id,'task'),
  select:id=>ui.select(id,true),
  switch:next=>{ui.remember();setMode(next)},
  fit,focus,paint:paintMonitor
@@ -328,11 +332,17 @@ function walkLook(){
  cam.lookAt(cam.position.clone().add(new T.Vector3(Math.cos(heading),Math.tan(pitch),Math.sin(heading))))
  dirty=true
 }
+let touring=false
+const assistant=connectAI?.({
+  feed:monitorView.feed,view:()=>mode,resize:()=>ui?.frameSpace(),
+  openRecord(record){setMode('ontology',false,record)},
+  isPreview:()=>touring
+})
 const browseOntology=ontologyBrowser(model,explorer.graph,monitorView,id=>{
  setMode('orbit')
  select(id,true)
-})
-function setMode(next,overview=false){
+},node=>assistant?.select(node.id,node.type))
+function setMode(next,overview=false,record){
  const space=workspaceFor(next)
  if(!modes[space].includes(next))return
  const previous=mode
@@ -414,7 +424,7 @@ function setMode(next,overview=false){
  }
  fit();update()
  ui?.sync()
- if(mode==='ontology')browseOntology(current,overview)
+ if(mode==='ontology')browseOntology(record?.id||current,!!record||overview,record?.type)
 }
 function openWorkspace(space){
  if(workspaceFor(mode)===space)return
@@ -600,6 +610,7 @@ canvas.addEventListener('pointerup',e=>{
 canvas.ondblclick=e=>ui.select(hit(e),true)
 canvas.addEventListener('wheel',e=>{if(mode==='walk'){e.preventDefault();zoom(e.deltaY<0?.8:1.2)}},{passive:false})
 window.onkeydown=e=>{
+ if(assistant?.handles(e))return
  if($('dialog[open]')||ui.escape(e)||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
  if(e.key==='Escape')setMode('orbit')
  if(mode==='walk'&&!e.target.closest?.('#explorer,#viewbar,#layerList')){
@@ -625,6 +636,7 @@ resize();setMode('systems')
 
 $('#viewbar').prepend($('#workspace'))
 ui=interfaceControls(model,explorer,cam,controls,{
+ assistant,
  get monitoring(){return monitoring()},get mode(){return mode},get space(){return workspaceFor(mode)},get current(){return current},setMode,select,fit,redraw(){dirty=true},
  reset(){current=baseSelection='mainDeck_row7L';setMode('orbit');ui.sync()},
  preview(id){
@@ -673,6 +685,8 @@ ui=interfaceControls(model,explorer,cam,controls,{
 renderer.setAnimationLoop(()=>{if(dirty){renderer.render(passengerScene()?explorer.world:scene,cam);dirty=false}})
 
 quickTour(step=>{
+  touring=true
+  assistant?.close()
   ui.clear()
   if($('#explorer').matches('.open'))$('#closeParts').click()
   explorer.geometry.state.systems.clear()
@@ -694,4 +708,5 @@ quickTour(step=>{
     if(step===5)monitorView.example()
   }
   lastView.manufacturing='status'
+  touring=false
 })

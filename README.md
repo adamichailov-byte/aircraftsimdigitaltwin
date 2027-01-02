@@ -6,6 +6,10 @@ Explore the fictional RA-52 cabin in 3D, trace power and data through a seat pai
 
 ![Cabin Atlas cutaway](docs/screenshots/systems.png)
 
+## Local AI preview
+
+Run `npm run ai:offline` and open [the local AI preview](http://127.0.0.1:5175/). Choose **Ask Cabin Atlas** in the top bar to try guided questions and follow-ups alongside the aircraft. See [free provider setup](docs/ai-setup.md) for optional cloud access. The standalone viewer and normal preview remain offline.
+
 ## Quick tour
 
 Choose **Start tour** on first opening or **Tour** in the top bar later. Follow the examples, skip ahead to exploring by selecting the model, or press Escape to leave the tour.

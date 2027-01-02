@@ -117,10 +117,10 @@ export function trace(design,subject,medium,direction='upstream',options={}){
   return freeze({subject:node,design:design.design,status:'known',medium,direction,paths,matches,truncated,boundaries,coverage,requirements,
     evidence:evidenceFor(design,paths.map(p=>p.at(-1).assertion))})
 }
-export function sharedSources(design,a,b,medium){
-  const left=trace(design,a,medium),right=trace(design,b,medium)
+export function sharedSources(design,a,b,medium,options={}){
+  const left=trace(design,a,medium,'upstream',options),right=trace(design,b,medium,'upstream',options)
   const common=left.matches.filter(n=>right.matches.includes(n))
-  const nearest=common.filter(n=>!common.some(other=>other!==n&&trace(design,other.key,medium).matches.includes(n)))
+  const nearest=common.filter(n=>!common.some(other=>other!==n&&trace(design,other.key,medium,'upstream',options).matches.includes(n)))
   return {status:common.length?'known':'unknown',nearest,common,left,right}
 }
 export function sharedSpans(design,a,b){

@@ -19,6 +19,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  const overview=()=>app.mode==='systems'&&!explorer.id
  const key=()=>app.mode==='systems'?explorer.component:app.current
  function panel(el,on){
+   if(on&&el===parts)app.assistant?.close()
    el.classList.toggle('open',on)
    $('#partsButton').setAttribute('aria-expanded',parts.classList.contains('open'))
    if(on&&narrow()){
@@ -37,7 +38,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
  }
  function frameSpace(){
    const w=innerWidth,h=innerHeight
-   const left=parts.matches('.open')&&parts.offsetWidth?parts.getBoundingClientRect().right:0
+   const left=parts.matches('.open')&&parts.offsetWidth?parts.getBoundingClientRect().right:app.assistant?.width()||0
    const right=inspector.matches('.open')&&inspector.offsetWidth?w-inspector.getBoundingClientRect().left:0
    const mobile=w<=760&&h>520
    const bottom=mobile&&(left||right)?h-(left?parts:inspector).getBoundingClientRect().top:0
@@ -80,6 +81,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
    if(history.length>40)history.shift()
  }
  function choose(item){
+   app.assistant?.select(item.id)
    remember()
    state.isolate=null
    category=null
@@ -617,6 +619,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
      const before=snapshot()
      setTimeout(()=>{
        if(key()!==active||before?.id!==explorer.id&&app.mode==='systems'||before?.mode!==app.mode){
+         app.assistant?.select(key())
          if(before)history.push(before)
          sync()
        }else if(!overview()){
@@ -644,6 +647,7 @@ export function interfaceControls(model,explorer,cam,controls,app){
      else if(item.namespace==='engineering'&&item.system&&id!=='PDU')present(item)
      else explorer.select(id,zoom)
    }else app.select(id,zoom)
+   app.assistant?.select(id?.startsWith('psu:')?id.slice(4):id?.startsWith('part:')?key():id)
    sync()
    if(segment){
      const detail=document.createElement('details')

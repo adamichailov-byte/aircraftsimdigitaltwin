@@ -2,8 +2,14 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const html = fs.readFileSync(path.join(__dirname, 'dist', 'index.html'))
-const server = http.createServer((req, res) => {
+const html = fs.readFileSync(path.join(__dirname, 'CabinAtlas.html'),'utf8')
+function createPreview(aiHandler) {
+ const page = aiHandler ? html.replace('<meta charset','<meta name="atlas-ai" content="local"><meta charset') : html
+ return http.createServer((req, res) => {
+  if (aiHandler) {
+    res.setHeader('X-Frame-Options','DENY')
+    if (req.url === '/api/ai') return aiHandler(req,res)
+  }
   const files = {
     '/publisher': 'tests/publisher.html',
     '/receipt.json': 'data/status/receipt.json',
@@ -19,7 +25,10 @@ const server = http.createServer((req, res) => {
     return
   }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
-  res.end(html)
-})
+  res.end(page)
+ })
+}
+const server=createPreview()
 if(require.main===module)server.listen(5174, '127.0.0.1', () => console.log('Cabin Atlas at http://127.0.0.1:5174/'))
 module.exports=server
+module.exports.createPreview=createPreview
